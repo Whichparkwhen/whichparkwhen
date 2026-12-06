@@ -316,6 +316,7 @@ initUI();
 home=ls("wpw.home")||DEFAULT_HOME; $("#homeIn").value=home.name; $("#homeLbl").textContent=home.name.split(",")[0];
 initMap(); applyDrive(estimateDrive()); refreshAll(); routeAll().then(refreshAll);
 const h=location.hash.replace("#",""); if(h){ const p=PARKS.find(x=>x.slug===h); if(p) setTimeout(()=>selectPark(p.id,false),400); }
+const qh=new URLSearchParams(location.search).get("home"); if(qh){ geocode(qh).then(setHome).catch(()=>toast("Couldn't find "+qh)); try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){} }
 })();
 </script>
 </body>

@@ -2,7 +2,9 @@
 Usage: python3 gen/build_site.py
 Output: site/ (publish this folder as-is on Cloudflare Pages / Netlify / any static host)
 """
-import json, re, math, os, html, datetime
+import json, re, math, os, html, datetime, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from collections_pages import build_collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 DOMAIN = "https://whichparkwhen.com"
@@ -78,7 +80,7 @@ header.site nav a{margin-left:14px;font-weight:600;text-decoration:none;font-siz
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:13px;background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
 .note{font-size:13px;color:var(--muted)}.alert{background:#fff4e5;border:1px solid #f3d9a4;border-radius:8px;padding:10px 12px;font-size:14px}
 ul.plain{padding-left:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.pk{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);display:block}.pk:hover{border-color:var(--teal)}.pk b{display:block}.pk small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.pk{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);display:block}.pk:hover{border-color:var(--teal)}.pk b{display:block}.pk small{color:var(--muted)}.pk .hook{display:block;font-style:italic;color:var(--muted);font-size:13px;margin:2px 0 3px}
 .strip{display:flex;gap:2px;margin-top:6px}.strip i{flex:1;height:7px;border-radius:2px}
 footer.site{margin-top:40px;padding:18px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}footer.site a{color:var(--muted);margin-right:14px}
 .ad{background:#fff;border:1px dashed var(--line);border-radius:8px;padding:10px;text-align:center;font-size:12px;color:var(--muted);margin:14px 0;display:none}
@@ -90,9 +92,9 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{css}</style>{extra}</head><body>
-<header class="site"><div class="wrap"><a class="brand" href="/">Which Park <span>When</span></a><nav><a href="/">Map</a><a href="/florida/">Florida parks</a><a href="/about/">About</a></nav></div></header>
+<header class="site"><div class="wrap"><a class="brand" href="/">Which Park <span>When</span></a><nav><a href="/">Map</a><a href="/florida/">All parks</a><a href="/florida/lists/">Lists</a><a href="/about/">About</a></nav></div></header>
 """
-FOOT = f"""<footer class="site"><div class="wrap"><a href="/">Map &amp; planner</a><a href="/florida/">All Florida state parks</a><a href="/about/">About &amp; data sources</a><a href="/privacy/">Privacy</a><div style="margin-top:8px">Park details come from official state park sources and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: {TODAY}.</div></div></footer></body></html>"""
+FOOT = f"""<footer class="site"><div class="wrap"><a href="/">Map &amp; planner</a><a href="/florida/">All Florida state parks</a><a href="/florida/lists/">Lists &amp; guides</a><a href="/about/">About &amp; data sources</a><a href="/privacy/">Privacy</a><div style="margin-top:8px">Park details come from official state park sources and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: {TODAY}.</div></div></footer></body></html>"""
 
 def page(path, title, desc, body, extra=""):
     url = DOMAIN + path
@@ -140,9 +142,13 @@ def heat_html(p):
             h += f'<div class="c" style="background:{ramp(v)};color:{"#fff" if v>=3.5 else "#333"}">{txt}</div>'
     return h + "</div>"
 
-def park_card(q, dist=None):
-    extra = f" · {dist:.0f} mi away" if dist is not None else ""
-    return (f'<a class="pk" href="/{STATE["slug"]}/{q["slug"]}/"><b>{esc(q["name"])}</b><small>{esc(q["region"])}{extra} · best {", ".join(q["best_months"])}</small>'
+def park_card(q, dist=None, month=None):
+    extra = f" · {dist:.0f} mi" if dist is not None else ""
+    c = CONTENT.get(q["id"])
+    hook = f'<span class="hook">{esc(c["headline"])}</span>' if c else ""
+    ms = f' · <b style="display:inline;color:var(--teal2)">{q["months"]["overall"][month]:.1f}/5</b>' if month is not None else ""
+    fee = "Free" if q["fee_num"] == 0 else (f"${q['fee_num']:g}" if q["fee_num"] is not None else "")
+    return (f'<a class="pk" href="/{STATE["slug"]}/{q["slug"]}/"><b>{esc(q["name"])}</b>{hook}<small>{esc(q["region"])}{extra}{ms} · best {", ".join(q["best_months"])}{" · "+fee if fee else ""}</small>'
             f'<div class="strip">{"".join(f"<i style=background:{ramp(v)}></i>" for v in q["months"]["overall"])}</div></a>')
 
 urls = []
@@ -198,11 +204,46 @@ for p in parks:
 order = ["Treasure Coast","South Florida","Florida Keys","Central Florida","North Florida","Panhandle"]
 body = f"""<div class="wrap"><section class="hero"><h1>All {STATE['total']} Florida State Parks — and when to visit each</h1>
 <div class="tag">Every park, scored month by month for comfort, bugs, crowds and what it's best at.</div>
-<a class="cta" href="/">Open the interactive map →</a></section>
+<a class="cta" href="/">Open the interactive map →</a><a class="cta alt" href="/florida/lists/">Lists: by month, activity &amp; city →</a></section>
 <div class="card"><h2>Florida, month by month</h2><ul class="plain">{''.join(f'<li><b>{MONTH_FULL[i]}:</b> {esc(MONTH_WHY[i])}</li>' for i in range(12))}</ul></div>
 {''.join(f'<h2 style="margin-top:28px">{esc(r)} <span class="note">({len(regions[r])} parks)</span></h2><div class="grid">{"".join(park_card(q) for q in sorted(regions[r], key=lambda q: q["name"]))}</div>' for r in order if r in regions)}
 </div>"""
 urls.append(page("/florida/", "All 175 Florida State Parks: Best Time to Visit Each One", "Every Florida state park with the best months to go, scored for weather, bugs, crowds and activities. Beaches, springs, camping, trails and historic sites.", body))
+
+# ---------------- collection pages ----------------
+COLS = build_collections(parks, MONTH_FULL, MONTH_WHY)
+for col in COLS:
+    if col["mode"] == "dist": cards = "".join(park_card(q, col["dists"][q["id"]]) for q in col["parks"])
+    elif col["mode"] == "month": cards = "".join(park_card(q, month=col["month"]) for q in col["parks"])
+    else: cards = "".join(park_card(q) for q in col["parks"])
+    extra = ""
+    if col["kind"] == "month":
+        extra = f'<div class="card"><h2>Parks to skip in {MONTH_FULL[col["month"]]}</h2><p class="note">Lowest scores this month, usually heat plus mosquitoes. Fine if you must, miserable if you have a choice.</p><div class="grid">{"".join(park_card(q, month=col["month"]) for q in col["worst"])}</div></div>'
+        extra += f'<div class="card"><h2>Other months</h2><p>{" · ".join(f"<a href=/florida/lists/best-in-{MONTH_FULL[i].lower()}/>{MONTH_FULL[i]}</a>" for i in range(12) if i != col["month"])}</p></div>'
+    if col["kind"] in ("city","combo"):
+        extra += f'<div class="card"><p><a class="cta" href="/?home={html.escape(col["city"])},+FL">Open the map with {esc(col["city"])} as home for real drive times →</a></p></div>'
+        if col["kind"] == "city":
+            combos = [c2 for c2 in COLS if c2["kind"] == "combo" and c2.get("city") == col["city"]]
+            if combos: extra += f'<div class="card"><h2>Near {esc(col["city"])}, by what you want to do</h2><p>{" · ".join(f"<a href=/florida/lists/{c2["slug"]}/>{esc(c2["h1"])}</a>" for c2 in combos)}</p></div>'
+    if col["kind"] == "feature":
+        combos = [c2 for c2 in COLS if c2["kind"] == "combo" and c2.get("feature") == col["feature"]]
+        if combos: extra += f'<div class="card"><h2>{esc(col["h1"])}, by city</h2><p>{" · ".join(f"<a href=/florida/lists/{c2["slug"]}/>{esc(c2["city"])}</a>" for c2 in combos)}</p></div>'
+    body = f"""<div class="wrap"><section class="hero"><div class="note"><a href="/florida/lists/">Lists &amp; guides</a> › Florida</div><h1>{esc(col['h1'])}</h1><div class="tag">{len(col['parks'])} parks</div><p>{esc(col['intro'])}</p></section>
+<div class="card"><div class="grid">{cards}</div></div>{extra}
+<p class="note">Scores blend comfort, bugs, crowds and activity fit for each month (1 = skip, 5 = ideal); see <a href="/about/">how they work</a>. Fees and closures change — confirm on the official page before you go.</p></div>"""
+    urls.append(page(f"/florida/lists/{col['slug']}/", col["title"], col["desc"], body))
+# hub
+def hub_group(kind, title, note=""):
+    items = [c for c in COLS if c["kind"] == kind]
+    return f'<div class="card"><h2>{title}</h2>{f"<p class=note>{note}</p>" if note else ""}<p>{" · ".join(f"<a href=/florida/lists/{c["slug"]}/>{esc(c["h1"])}</a>" for c in items)}</p></div>'
+hub = f"""<div class="wrap"><section class="hero"><h1>Florida state park lists &amp; guides</h1><div class="tag">Every list is built from the same data as the map, so it stays current.</div></section>
+{hub_group("month","Best parks by month","Ranked by that month's score; also shows the parks to avoid.")}
+{hub_group("feature","By what you want to do")}
+{hub_group("city","Near a city","Within 75 miles; nearest first.")}
+{hub_group("region","By region")}
+<div class="card"><h2>Near a city, by activity</h2><p>{" · ".join(f"<a href=/florida/lists/{c["slug"]}/>{esc(c["h1"])}</a>" for c in COLS if c["kind"]=="combo")}</p></div>
+</div>"""
+urls.append(page("/florida/lists/", "Florida State Park Lists: best by month, by activity, and near every city", "Ranked lists of Florida state parks: best in each month, parks with cabins, camping, springs, beaches, dog-friendly parks, and the parks nearest Orlando, Tampa, Miami, Jacksonville and more.", hub))
 
 # ---------------- about / privacy ----------------
 about = """<div class="wrap"><section class="hero"><h1>About Which Park When</h1><div class="tag">A planning tool built by someone trying to visit every state park in Florida.</div></section>
