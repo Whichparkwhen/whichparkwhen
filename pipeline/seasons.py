@@ -13,6 +13,8 @@ ZONES = {
                           "label":"Great Plains / semi-arid", "why":"Wind and cold rule the winter; June and September are the calm, comfortable months."},
     "hot_desert":       {"comfort":[5,5,5,4,2,1,1,1,2,4,5,5], "bugs":[5,5,5,5,5,5,4,4,5,5,5,5], "crowds":[2,2,2,3,4,5,5,5,4,3,2,2],
                           "label":"Desert Southwest", "why":"Winter and early spring are the season; summer afternoons are dangerous for hiking."},
+    "high_desert":      {"comfort":[2,2,4,5,4,3,2,2,4,5,4,2], "bugs":[5,5,5,5,5,4,4,4,5,5,5,5], "crowds":[5,5,3,2,2,2,1,1,2,2,4,5],
+                          "label":"High desert / Colorado Plateau", "why":"Spring and fall are the window; summer afternoons top 100°F and winter nights drop well below freezing."},
     "mountain_west":    {"comfort":[1,1,1,2,3,5,5,5,5,3,1,1], "bugs":[5,5,5,5,4,2,2,3,5,5,5,5], "crowds":[5,5,5,4,3,2,1,1,3,4,5,5],
                           "label":"Rocky Mountains / high country", "why":"Snow lingers into June; July–September is the window, with mosquitoes early in it."},
     "marine_west":      {"comfort":[1,2,2,3,4,5,5,5,5,3,2,1], "bugs":[5,5,5,5,4,3,3,3,4,5,5,5], "crowds":[5,5,5,4,3,2,1,1,3,4,5,5],
@@ -43,16 +45,17 @@ def zone_for(st, lat, lon):
     if st in CONTINENTAL: return "humid_continental"
     if st == "MT": return "semi_arid_plains" if lon > -110 else "mountain_west"
     if st == "WY": return "semi_arid_plains" if lon > -105.5 and lat < 43.5 else "mountain_west"
-    if st == "CO": return "semi_arid_plains" if lon > -104.8 else "mountain_west"
-    if st == "NM": return "hot_desert" if lat < 33.5 else "mountain_west"
-    if st == "AZ": return "hot_desert" if lat < 35.2 else "mountain_west"
-    if st == "NV": return "hot_desert" if lat < 37.5 else "mountain_west"
-    if st in {"UT","ID"}: return "mountain_west"
+    if st == "CO": return "semi_arid_plains" if lon > -104.8 else ("high_desert" if lon < -107.6 and lat < 39.8 else "mountain_west")
+    if st == "NM": return "hot_desert" if lat < 33.5 else ("high_desert" if lat < 36 and lon < -105.3 else "mountain_west")
+    if st == "AZ": return "hot_desert" if lat < 34.3 else ("high_desert" if lat < 36.6 else "mountain_west")
+    if st == "NV": return "hot_desert" if lat < 36.8 else ("high_desert" if lat < 39.2 else "mountain_west")
+    if st == "UT": return "high_desert" if lat < 38.6 or (lon < -109.3 and lat < 40.2) else "mountain_west"
+    if st == "ID": return "mountain_west"
     if st in {"WA","OR"}: return "mountain_west" if lon > -121.3 else "marine_west"
     if st == "CA":
         if lon > -117.2 and lat < 36: return "hot_desert"
         if lat > 39.3 and lon < -122.2: return "marine_west"
-        if lon > -118.5 and lat > 36.5 and lat < 42: return "mountain_west"
+        if lon > -118.5 and lat > 36.5 and lat < 42: return "mountain_west" if lon < -119.5 or lat > 39.5 else "high_desert"
         return "mediterranean"
     return "humid_continental"
 
@@ -85,7 +88,7 @@ def score(zone, tags, lat):
     if "fall foliage" in T or (zone in ("humid_continental",) and T & {"hiking","scenic drive"}) or (zone == "humid_subtropical" and lat > 34.5 and "hiking" in T):
         act[9] += 2; act[8] += 1; act[10] += 1
         notes.append("Peak fall color is usually early-to-mid October")
-    if "wildflowers" in T or (zone in ("hot_desert","mediterranean") and "hiking" in T):
+    if "wildflowers" in T or (zone in ("hot_desert","mediterranean","high_desert") and "hiking" in T):
         act[2] += 1; act[3] += 1
         notes.append("Wildflower bloom peaks March–April in a wet year")
     if "hot springs" in T:

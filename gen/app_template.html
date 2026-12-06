@@ -322,7 +322,7 @@ function initUI(){
   window.addEventListener("resize",()=>{ if(window.innerWidth>1000) ["aside","center","right"].forEach(id=>$("#"+id).classList.remove("mob-on")); });
 }
 // boot
-initUI();
+initUI(); try{localStorage.setItem("wpw.state",JSON.stringify({slug:STATE.slug,name:STATE.name}));}catch(e){}
 home=ls("wpw.home")||DEFAULT_HOME; $("#homeIn").value=home.name; $("#homeLbl").textContent=home.name.split(",")[0];
 initMap(); applyDrive(estimateDrive()); refreshAll(); routeAll().then(refreshAll);
 const h=location.hash.replace("#",""); if(h){ const p=PARKS.find(x=>x.slug===h); if(p) setTimeout(()=>selectPark(p.id,false),400); }

@@ -74,7 +74,7 @@ def state_month_why(st, parks):
         if b <= 2: why.append("bugs are at their worst")
         if cr <= 2: why.append("expect peak crowds and full campgrounds")
         elif cr >= 5: why.append("parks are quiet")
-        out.append(f"{MONTH_FULL[m]} is {feel} for {st['name']} state parks (statewide average {avg:.1f}/5)" + (f": {', '.join(why)}" if why else "") + f". Top picks: {', '.join(p['name'] for p in top)}.")
+        out.append(f"{MONTH_FULL[m]} is {feel} for {st['name']} {st.get('noun','state parks')} ({'statewide' if st['abbr']!='NP' else 'systemwide'} average {avg:.1f}/5)" + (f": {', '.join(why)}" if why else "") + f". Top picks: {', '.join(p['name'] for p in top)}.")
     return out
 
 def load_state(path):
@@ -87,6 +87,8 @@ def load_state(path):
     st = {"slug": d["slug"], "abbr": d["abbr"], "name": name, "agency": f"{name} state parks",
           "default_home": {"name": f"{d['default_home']}, {d['abbr']}", "lat": home[0], "lon": home[1]} if home else {"name": "Denver, CO", "lat": 39.74, "lon": -104.99},
           "parks": parks, "content": {}, "outline": OUTLINES.get(name), "cities": cities, "region_blurb": {}, "region_order": None}
+    if d["abbr"] == "NP":
+        st.update({"noun": "national park sites", "noun1": "national park site", "agency": "National Park Service", "outline": None})
     cpath = os.path.join(ROOT, "content", f"{d['abbr'].lower()}.json")
     if os.path.exists(cpath): st["content"] = {c["id"]: c for c in json.load(open(cpath))}
     st["month_why"] = state_month_why(st, parks)
@@ -198,6 +200,7 @@ def acres_txt(p): return f"{int(round(p['acres'])):,} acres" if p.get("acres") e
 
 def build_state(st):
     parks = st["parks"]; S = st["name"]; slug = st["slug"]; CONTENT = st["content"]
+    N = st.get("noun","state parks"); N1 = st.get("noun1","state park"); NT = N.title(); NT1 = N1.title()
     slugs = set()
     for p in parks:
         s = slugify(p["name"], legacy=(st["abbr"] == "FL"))
@@ -219,14 +222,14 @@ def build_state(st):
         if p.get("image"): ld["image"] = p["image"]
         intro_html = ("".join(f"<p>{esc(par)}</p>" for par in c["summary"].split(chr(10)+chr(10))) if c
                       else (f"<p>{esc(p['intro'])}</p>" + ('<p class="note">Description adapted from <a href="'+esc(p.get("wikipedia",""))+'" rel="noopener">Wikipedia</a> (CC BY-SA).</p>' if p.get("intro_src") == "wikipedia" and p.get("wikipedia") else "")) if p.get("intro")
-                      else f"<p>{esc(p['name'])} is a {S} state park in the {esc(p['region'])}. The official page below has the current description, hours and fees; our month scores are based on its climate zone ({esc(p.get('zone_label',''))}) and what the park offers.</p>")
+                      else f"<p>{esc(p['name'])} is a {S} {N1} in the {esc(p['region'])}. The official page below has the current description, hours and fees; our month scores are based on its climate zone ({esc(p.get('zone_label',''))}) and what the park offers.</p>")
         ref = p.get("ref_drive")
         drive_fact = (f"<div><b>Drive from {esc(ref['from'])}</b>{hm(ref['min'])} · {ref['miles']} mi <span class=note>(set your own home base on the <a href=\"/{slug}/map/#{p['slug']}\">map</a>)</span></div>" if ref and ref.get("min") is not None
                       else (f"<div><b>Distance from {esc(st['default_home']['name'].split(',')[0])}</b>about {p['drive_miles']} road miles <span class=note>(set your own home base on the <a href=\"/{slug}/map/#{p['slug']}\">map</a>)</span></div>" if p.get("drive_miles") else ""))
         hero_img = f'<img class="heroimg" src="{esc(p["image"])}" alt="{esc(p["name"])}" loading="lazy">' if p.get("image") else ""
         body = f"""
 <div class="wrap">
-<section class="hero"><div class="note"><a href="/{slug}/">{S} state parks</a> › {esc(p['region'])}</div>
+<section class="hero"><div class="note"><a href="/{slug}/">{S} {N}</a> › {esc(p['region'])}</div>
 <h1>{esc(p['name'])}</h1><div class="tag">{esc(c['headline'] if c else p.get('tagline',''))}</div>
 <p><b>Best months: {', '.join(p['best_months'])}</b>{' · ' + esc(p['county']) + ' County' if p.get('county') else ''}{' · ' + acres_txt(p) if acres_txt(p) else ''} · {esc(p['fees'].split('.')[0]) if p['fees'] else 'Fee not listed'}</p>
 <a class="cta" href="/{slug}/map/#{p['slug']}">See it on the map &amp; get your drive time →</a>{f'<a class="cta alt" href="{esc(p["url"])}" rel="noopener">Official page ↗</a>' if p.get('url') else ''}{hero_img}</section>
@@ -252,10 +255,10 @@ def build_state(st):
 <div class="card"><h2>What you can do here</h2>
 <h3 style="font-size:16px">Experiences</h3><div class="tags">{''.join(f'<span class="tag">{esc(t)}</span>' for t in p['experiences']) or '<span class="note">Not listed by the park</span>'}</div>
 <h3 style="font-size:16px;margin-top:14px">Amenities</h3><div class="tags">{''.join(f'<span class="tag">{esc(t)}</span>' for t in p['amenities']) or '<span class="note">Not listed by the park</span>'}</div>
-{f'<p class="note" style="margin-top:10px">Camping available — reserve through the official {esc(S)} state parks reservation system; peak-season sites can book months ahead.</p>' if 'camping' in p['tags'] else ''}
+{f'<p class="note" style="margin-top:10px">Camping available — reserve through the official {esc(st["agency"])} reservation system; peak-season sites can book months ahead.</p>' if 'camping' in p['tags'] else ''}
 </div>
 
-<div class="card"><h2>Nearby state parks</h2><div class="grid">{''.join(park_card(st, q, d) for d, q in near)}</div></div>
+<div class="card"><h2>Nearby {esc(N)}</h2><div class="grid">{''.join(park_card(st, q, d) for d, q in near)}</div></div>
 </div>"""
         thin = st["abbr"] != "FL" and not p.get("intro") and len(p["tags"]) < 4
         page(f"/{slug}/{p['slug']}/", title, desc, body, extra=f'<script type="application/ld+json">{json.dumps(ld)}</script>' + ('<meta name="robots" content="noindex,follow">' if thin else ''), st=st, og_image=p.get("image",""), index=not thin)
@@ -265,13 +268,13 @@ def build_state(st):
     for p in live: regions.setdefault(p["region"], []).append(p)
     order = st["region_order"] or sorted(regions, key=lambda r: -len(regions[r]))
     n = len(live)
-    body = f"""<div class="wrap"><section class="hero"><h1>All {n} {S} State Parks — and when to visit each</h1>
+    body = f"""<div class="wrap"><section class="hero"><h1>{f"All {n} {S} {NT}" if st["abbr"] != "NP" else f"All {len(parks)} National Park Service sites"} — and when to visit each</h1>
 <div class="tag">Every park, scored month by month for comfort, bugs, crowds and what it's best at.</div>
 <a class="cta" href="/{slug}/map/">Open the interactive map →</a><a class="cta alt" href="/{slug}/lists/">Lists: by month, activity &amp; city →</a></section>
 <div class="card"><h2>{S}, month by month</h2><ul class="plain">{''.join(f'<li><b>{MONTH_FULL[i]}:</b> {esc(MW[i])}</li>' for i in range(12))}</ul></div>
 {''.join(f'<h2 style="margin-top:28px">{esc(r)} <span class="note">({len(regions[r])} parks)</span></h2><div class="grid">{"".join(park_card(st, q) for q in sorted(regions[r], key=lambda q: q["name"]))}</div>' for r in order if r in regions)}
 </div>"""
-    page(f"/{slug}/", f"All {n} {S} State Parks: Best Time to Visit Each One", f"Every {S} state park with the best months to go, scored for weather, bugs, crowds and activities. Camping, trails, water, historic sites and more.", body, st=st)
+    page(f"/{slug}/", f"All {n} {S} {NT}: Best Time to Visit Each One", f"Every {S} {N1} with the best months to go, scored for weather, bugs, crowds and activities. Camping, trails, water, historic sites and more.", body, st=st)
 
     # ---- collections ----
     COLS = build_collections(parks, MONTH_FULL, MW, st)
@@ -300,7 +303,7 @@ def build_state(st):
         if not items: return ""
         return f'<div class="card"><h2>{title}</h2>{f"<p class=note>{note}</p>" if note else ""}<p>{" · ".join(f"<a href=/{slug}/lists/{c["slug"]}/>{esc(c["h1"])}</a>" for c in items)}</p></div>'
     combos = [c for c in COLS if c["kind"]=="combo"]
-    hub = f"""<div class="wrap"><section class="hero"><h1>{S} state park lists &amp; guides</h1><div class="tag">Every list is built from the same data as the map, so it stays current.</div></section>
+    hub = f"""<div class="wrap"><section class="hero"><h1>{S} {N1} lists &amp; guides</h1><div class="tag">Every list is built from the same data as the map, so it stays current.</div></section>
 {hub_group("month","Best parks by month","Ranked by that month's score; also shows the parks to avoid.")}
 {hub_group("feature","By what you want to do")}
 {hub_group("city","Near a city","Within 75 miles; nearest first.")}
@@ -308,7 +311,7 @@ def build_state(st):
 {f'<div class="card"><h2>Near a city, by activity</h2><p>{" · ".join(f"<a href=/{slug}/lists/{c["slug"]}/>{esc(c["h1"])}</a>" for c in combos)}</p></div>' if combos else ''}
 </div>"""
     cities_txt = ", ".join(c[1] for c in st["cities"][:5])
-    page(f"/{slug}/lists/", f"{S} State Park Lists: best by month, by activity, and near every city", f"Ranked lists of {S} state parks: best in each month, parks with cabins, camping, swimming, trails, dog-friendly parks, and the parks nearest {cities_txt}.", hub, st=st)
+    page(f"/{slug}/lists/", f"{S} {NT1} Lists: best by month, by activity, and near every city", f"Ranked lists of {S} {N}: best in each month, parks with cabins, camping, swimming, trails, dog-friendly parks, and the parks nearest {cities_txt}.", hub, st=st)
 
     # ---- app ----
     app_fields = ["id","slug","name","county","region","lat","lon","address","url","acres","access","tagline","hours","fees","fee_num","alert","intro","experiences","amenities","tags","months","best_months","season_notes","counts","image"]
@@ -321,9 +324,9 @@ def build_state(st):
     outline = st["outline"]
     bb = bbox(outline) if outline else [[-125, 24], [-66, 49]]
     state_obj = {"slug": slug, "abbr": st["abbr"], "name": S, "total": n, "agency": st["agency"], "default_home": st["default_home"]}
-    options = "".join(f'<option value="/{s["slug"]}/map/"{" selected" if s["slug"]==slug else ""}>Every {s["name"]} state park</option>' for s in ALL_STATES)
-    app = (TPL.replace("{{TITLE}}", f"Which Park When — every {S} state park, when to go, how far from you")
-              .replace("{{DESC}}", f"Interactive map of all {n} {S} state parks with the best month to visit each one, real drive times from your home, filters for camping, water, trails and more, and a checklist to track your visits.")
+    options = "".join(f'<option value="/{s["slug"]}/map/"{" selected" if s["slug"]==slug else ""}>{"Every " + s["name"] + " state park" if s["abbr"] != "NP" else "National parks (NPS)"}</option>' for s in ALL_STATES)
+    app = (TPL.replace("{{TITLE}}", (f"Which Park When — every {S} state park, when to go, how far from you" if st["abbr"] != "NP" else "Which Park When — every National Park Service site, when to go, how far from you"))
+              .replace("{{DESC}}", f"Interactive map of all {n} {S} {N} with the best month to visit each one, real drive times from your home, filters for camping, water, trails and more, and a checklist to track your visits.")
               .replace("{{STATE}}", json.dumps(state_obj)).replace("{{OUTLINE}}", json.dumps(outline, separators=(",",":")) if outline else "null")
               .replace("{{PARKS}}", json.dumps(app_parks, separators=(",",":")).replace("</script", "<\\/script"))
               .replace("{{MONTH_WHY}}", json.dumps(MW)).replace("{{ADSENSE}}", ADSENSE_CLIENT).replace("{{ADS_HEAD}}", ADS_HEAD).replace("{{DEFAULT_HOME}}", json.dumps(st["default_home"]))
@@ -332,7 +335,7 @@ def build_state(st):
     open(os.path.join(SITE, slug, "map", "index.html"), "w").write(app)
     urls.append(DOMAIN + f"/{slug}/map/")
     json.dump(app_parks, open(os.path.join(SITE, "data", f"{st['abbr'].lower()}.json"), "w"), separators=(",",":"))
-    return {"slug": slug, "abbr": st["abbr"], "name": S, "n": n, "parks": live, "month_why": MW, "cols": len(COLS)}
+    return {"slug": slug, "abbr": st["abbr"], "name": S, "n": n, "units": len(parks), "parks": live, "month_why": MW, "cols": len(COLS)}
 
 # ---------------- main ----------------
 want = set(a.upper() for a in sys.argv[1:])
@@ -355,15 +358,16 @@ def best_now(s):
     m = datetime.date.today().month - 1
     return sorted(s["parks"], key=lambda p: -p["months"]["overall"][m])[:3]
 m_now = datetime.date.today().month - 1
-cards = "".join(f'<a href="/{s["slug"]}/map/"><b>{esc(s["name"])}</b><small>{s["n"]} state parks · best in {MONTH_FULL[m_now]}: {esc(best_now(s)[0]["name"]) if s["parks"] else "—"}</small></a>' for s in summaries)
-home_body = f"""<div class="wrap"><section class="hero"><h1>Every state park in America — and the right month to go</h1>
-<div class="tag">{total_parks:,} parks in {len(summaries)} states, each scored for comfort, bugs, crowds and what it's best at, with real drive times from your door.</div>
-<p>Pick your state to open the map. Set your home base once and every park shows its drive time; check parks off as you visit them.</p></section>
+summaries.sort(key=lambda s: (s["abbr"] != "NP", s["name"]))
+cards = "".join(f'<a href="/{s["slug"]}/map/"><b>{esc(s["name"])}</b><small>{s["n"]} {"state parks" if s["abbr"] != "NP" else "national parks (" + str(s["units"]) + " NPS sites)"} · best in {MONTH_FULL[m_now]}: {esc(best_now(s)[0]["name"]) if s["parks"] else "—"}</small></a>' for s in summaries)
+home_body = f"""<div class="wrap"><section class="hero"><h1>Every state park and national park in America — and the right month to go</h1>
+<div class="tag">{total_parks:,} parks in {len(summaries)-1} states plus the National Park Service, each scored for comfort, bugs, crowds and what it's best at, with real drive times from your door.</div>
+<p>Pick your state to open the map. Set your home base once and every park shows its drive time; check parks off as you visit them.</p><p id="resume"></p></section>
 <div class="states">{cards}</div>
 <div class="card"><h2>How it works</h2><p>Official park pages tell you what a park has. They don't tell you when it's worth the drive. Which Park When scores every park for every month — comfort, biting insects, crowds, and whether the thing the park is famous for is actually happening — using its climate zone and its features. Then it measures the drive from wherever you live. <a href="/about/">More on the data and the scoring.</a></p></div>
 </div>"""
 # the root is the national landing; old links to /#slug and /?home= are forwarded to the Florida map
-redirect_js = """<script>(function(){var h=location.hash,q=location.search;if((h&&h.length>1)||/[?&]home=/.test(q)){location.replace('/florida/map/'+q+h);}})();</script>"""
+redirect_js = """<script>(function(){var h=location.hash,q=location.search;if((h&&h.length>1)||/[?&]home=/.test(q)){location.replace('/florida/map/'+q+h);}document.addEventListener('DOMContentLoaded',function(){try{var s=JSON.parse(localStorage.getItem('wpw.state')||'null');if(s){var el=document.getElementById('resume');el.innerHTML='<a class="cta" href="/'+s.slug+'/map/">Back to your '+s.name+' map →</a>';}}catch(e){}});})();</script>"""
 page("/", f"Which Park When — {total_parks:,} state parks in {len(summaries)} states, and when to visit each", f"Interactive maps of every state park in {len(summaries)} states with the best month to visit each one, real drive times from your home, filters for camping, water, trails and more.", home_body, extra=redirect_js, st={"slug":"florida","name":"Florida"})
 
 # ---------------- about / privacy / terms ----------------
