@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Florida State Parks Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+{{LEAFLET_CSS}}
+</style>
+<style>
+:root{
+  --sand:#f6f1e7; --sand-2:#ece4d4; --ink:#1e2a2b; --muted:#5f6b6c; --line:#d9d0bf;
+  --teal:#0f766e; --teal-2:#115e59; --palm:#2f5d3a; --coral:#d9644a; --gold:#e0a53a; --sky:#dbeaf2;
+  --t1:#1f8a70; --t2:#3f9d8a; --t3:#e0a53a; --t4:#c0504d;
+  --card:#fffdf9; --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sand);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+a{color:var(--teal-2)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+#app{display:grid;grid-template-rows:auto 1fr;height:100vh}
+header{display:flex;align-items:center;gap:18px;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
+header h1 span{color:var(--teal);font-style:italic;font-weight:500}
+.home{font-size:12px;color:var(--muted)}
+.progress{display:flex;align-items:center;gap:10px;min-width:220px}
+.bar{flex:1;height:10px;background:var(--sand-2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--palm));width:0;transition:width .4s}
+.progress b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabs{display:flex;gap:4px;margin-left:auto;background:var(--sand-2);padding:4px;border-radius:10px}
+.tabs button{border:0;background:transparent;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--muted);font-weight:600}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.monthpick{display:flex;align-items:center;gap:8px}
+.monthpick select{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+main{display:grid;grid-template-columns:290px 1fr 400px;min-height:0}
+aside{border-right:1px solid var(--line);background:var(--card);overflow:auto;padding:14px}
+aside h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-family:Inter;margin:14px 0 8px;font-weight:700}
+aside h3:first-child{margin-top:0}
+.search{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;cursor:pointer;font-size:12.5px;color:var(--ink)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.tier1.on{background:var(--t1);border-color:var(--t1)}.chip.tier2.on{background:var(--t2);border-color:var(--t2)}.chip.tier3.on{background:var(--t3);border-color:var(--t3);color:#222}.chip.tier4.on{background:var(--t4);border-color:var(--t4)}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.row label{display:flex;align-items:center;gap:6px;cursor:pointer}
+select.sort{width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.count{font-size:12px;color:var(--muted);margin-top:10px}
+#center{position:relative;min-height:0;display:flex;flex-direction:column}
+#map{flex:1;background:var(--sky);min-height:300px}
+.legend{position:absolute;left:12px;bottom:12px;background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;z-index:500;max-width:260px}
+.legend .k{display:flex;align-items:center;gap:7px;margin:3px 0}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.dot.hollow{background:#fff !important}
+.ramp{display:flex;height:10px;border-radius:4px;overflow:hidden;margin:4px 0}
+.ramp i{flex:1}
+#right{border-left:1px solid var(--line);background:var(--card);overflow:auto;min-height:0;display:flex;flex-direction:column}
+#list{overflow:auto;padding:10px;flex:1}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px;background:#fff;cursor:pointer;transition:box-shadow .15s}
+.card:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card.sel{outline:2px solid var(--teal)}
+.card.visited{background:#f3f8f3}
+.card .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card .name{font-weight:600;font-size:14px;line-height:1.25}
+.card .name .vis{color:var(--palm);margin-right:4px}
+.card .meta{font-size:12px;color:var(--muted);margin-top:3px}
+.badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:600;color:#fff;white-space:nowrap}
+.badge.t1{background:var(--t1)}.badge.t2{background:var(--t2)}.badge.t3{background:var(--t3);color:#222}.badge.t4{background:var(--t4)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{font-size:11px;background:var(--sand-2);border-radius:5px;padding:1px 6px;color:#3b4748}
+.tag.warn{background:#fde2dc;color:#8a2d1d}
+.strip{display:flex;gap:2px;margin-top:7px;align-items:center}
+.strip i{flex:1;height:9px;border-radius:2px}
+.strip i.now{outline:2px solid var(--ink);outline-offset:1px}
+.strip-lbl{font-size:10px;color:var(--muted);display:flex;gap:2px;margin-top:2px}
+.strip-lbl span{flex:1;text-align:center}
+.group-h{font-family:Fraunces,serif;font-size:16px;margin:12px 4px 6px;color:var(--teal-2)}
+/* detail */
+#detail{display:none;flex-direction:column;overflow:auto;flex:1}
+#detail.on{display:flex}
+#detail .top{padding:14px 16px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:2}
+#detail .top h2{font-size:20px;line-height:1.2}
+#detail .top .tag-line{font-style:italic;color:var(--muted);margin-top:4px;font-family:Fraunces,serif;font-size:14px}
+.back{border:0;background:transparent;color:var(--teal-2);cursor:pointer;padding:0;margin-bottom:8px;font-weight:600}
+.body{padding:12px 16px}
+.kv{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;font-size:13px;margin:10px 0}
+.kv b{color:var(--muted);font-weight:600}
+.sec{margin:14px 0}
+.sec h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.alert{background:#fff4e5;border:1px solid #f3d9a4;border-radius:8px;padding:8px 10px;font-size:12.5px}
+.heat{display:grid;grid-template-columns:70px repeat(12,1fr);gap:2px;font-size:10.5px;align-items:center}
+.heat .lbl{color:var(--muted)}
+.heat .c{height:18px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:10px}
+.heat .m{text-align:center;color:var(--muted)}
+.heat .c.now{outline:2px solid var(--ink);outline-offset:1px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;cursor:pointer;text-decoration:none;color:var(--ink);font-weight:600;font-size:13px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.good{background:var(--palm);border-color:var(--palm);color:#fff}
+.visitbox{background:var(--sand);border:1px solid var(--line);border-radius:10px;padding:12px}
+.visitbox .row input[type=date]{padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.stars{display:flex;gap:2px}
+.stars button{border:0;background:transparent;font-size:20px;cursor:pointer;color:#cbd5d4;padding:0 2px}
+.stars button.on{color:var(--gold)}
+.visitbox textarea{width:100%;min-height:60px;border:1px solid var(--line);border-radius:7px;padding:7px;background:#fff;resize:vertical}
+.note{font-size:12px;color:var(--muted)}
+.notes-list{margin:0;padding-left:18px;font-size:12.5px}
+.notes-list li{margin:3px 0}
+/* calendar + table views */
+#calendar,#table{display:none;overflow:auto;padding:16px;grid-column:2 / span 2}
+#calendar.on,#table.on{display:block}
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.mcard h3{font-size:18px;display:flex;justify-content:space-between;align-items:baseline}
+.mcard h3 small{font-family:Inter;font-size:11px;color:var(--muted);font-weight:500}
+.mcard .why{font-size:12px;color:var(--muted);margin:4px 0 8px;line-height:1.35}
+.mcard ol{margin:0;padding-left:18px;font-size:12.5px}
+.mcard li{margin:3px 0;cursor:pointer}
+.mcard li:hover{color:var(--teal-2)}
+.mcard li .sc{color:var(--muted);font-size:11px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:12.5px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--sand-2);cursor:pointer;white-space:nowrap;user-select:none}
+tr:hover td{background:#f9f6ef}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.io{display:none;margin:8px 0}
+.io.on{display:block}
+.io textarea{width:100%;height:80px;font-family:ui-monospace,monospace;font-size:11px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;z-index:999;display:none}
+.mobile-nav{display:none}
+@media (max-width:1000px){
+  main{grid-template-columns:1fr}
+  aside,#center,#right{display:none}
+  aside.mob-on,#center.mob-on,#right.mob-on{display:flex;flex-direction:column}
+  #calendar,#table{grid-column:1}
+  .mobile-nav{display:flex;gap:4px;background:var(--sand-2);padding:4px;border-radius:10px}
+  .mobile-nav button{border:0;background:transparent;padding:6px 10px;border-radius:7px;font-weight:600;color:var(--muted)}
+  .mobile-nav button.on{background:var(--card);color:var(--ink)}
+  header{gap:10px}
+  .tabs{margin-left:0}
+}
+.leaflet-container{font-family:Inter,sans-serif}
+.leaflet-tooltip.ring{background:transparent;border:0;box-shadow:none;color:#5b6b76;font-size:11px;font-weight:600}
+.leaflet-popup-content{margin:10px 12px;font-size:13px}
+.leaflet-popup-content b{font-size:14px}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div>
+    <h1>Florida State Parks <span>Quest</span></h1>
+    <div class="home">Home base: Jensen Beach · 175 parks · drive times are real road routes from Jensen Beach</div>
+  </div>
+  <div class="progress"><div class="bar"><i id="pbar"></i></div><b id="pcount">0 / 175</b></div>
+  <div class="monthpick"><label for="month">Plan for</label>
+    <select id="month"><option value="-1">Any month</option></select>
+  </div>
+  <div class="tabs" id="views">
+    <button data-v="map" class="on">Map</button><button data-v="calendar">By month</button><button data-v="table">Table</button>
+  </div>
+  <div class="mobile-nav" id="mnav"><button data-p="aside">Filters</button><button data-p="center" class="on">Map</button><button data-p="right">Parks</button></div>
+</header>
+<main>
+  <aside id="aside">
+    <h3>Search</h3>
+    <input class="search" id="q" placeholder="Park name, county, feature…">
+    <h3>Trip length from Jensen</h3>
+    <div class="chips" id="tiers">
+      <span class="chip tier1" data-t="Day trip">Day trip · ≤1.5h</span>
+      <span class="chip tier2" data-t="Long day / overnight">Long day · ≤3h</span>
+      <span class="chip tier3" data-t="Weekend">Weekend · ≤5h</span>
+      <span class="chip tier4" data-t="Road trip">Road trip · 5h+</span>
+    </div>
+    <h3>Region</h3>
+    <div class="chips" id="regions"></div>
+    <h3>What it offers</h3>
+    <div class="chips" id="tags"></div>
+    <h3>Status</h3>
+    <div class="row"><label><input type="checkbox" id="hideVisited"> Hide visited</label></div>
+    <div class="row"><label><input type="checkbox" id="onlyVisited"> Only visited</label></div>
+    <div class="row"><label><input type="checkbox" id="hideClosed" checked> Hide closed / restricted-access</label></div>
+    <h3>Sort</h3>
+    <select class="sort" id="sort">
+      <option value="drive">Drive time (nearest first)</option>
+      <option value="month">Best for selected month</option>
+      <option value="name">Name A–Z</option>
+      <option value="acres">Size (largest first)</option>
+      <option value="region">Group by region</option>
+    </select>
+    <div class="count" id="count"></div>
+    <h3>Your visit data</h3>
+    <div class="btns"><button class="btn" id="exportBtn">Copy backup</button><button class="btn" id="importBtn">Restore…</button><button class="btn" id="clearF">Reset filters</button></div>
+    <div class="io" id="io"><textarea id="ioText" placeholder="Paste a backup here"></textarea><button class="btn" id="ioApply">Apply</button></div>
+    <div class="note" id="storeNote">Visits save to this page's database when you're signed in; otherwise to this browser.</div>
+  </aside>
+  <div id="center" class="mob-on">
+    <div id="map"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div id="right">
+    <div id="list"></div>
+    <div id="detail"></div>
+  </div>
+  <div id="calendar"></div>
+  <div id="table"></div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+{{LEAFLET_JS}}
+</script>
+<script>
+const GEO = {{GEO}};
+const PARKS = {{PARKS}};
+</script>
+<script>
+(function(){
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTH_FULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MONTH_WHY={
+ 0:"Cool, dry, bug-free. Manatee season. South Florida and the Keys are at their best — and busiest (snowbirds).",
+ 1:"Prime month almost everywhere. Manatees still in the springs. Olustee Civil War reenactment. Campgrounds are full — reserve far ahead.",
+ 2:"Wildflowers, spring bird migration, comfortable statewide. Spring-break crowds hit Panhandle beaches and springs on weekends.",
+ 3:"Last reliably comfortable month in South Florida. Springs start to feel good. Sea-turtle nesting begins on the Atlantic coast.",
+ 4:"Beach season opens; water warms. Bugs ramp up inland and in the Everglades/Keys. Springs are excellent before summer crowds.",
+ 5:"Springs & tubing season. Hot and humid; afternoon storms. Hurricane season starts. Panhandle beaches at peak crowds.",
+ 6:"Peak heat. Springs are the move (72°F water). Avoid the Everglades, prairies and mangrove parks — mosquitoes own them.",
+ 7:"Hottest, buggiest month. Springs and shaded rivers only. Watch the tropics.",
+ 8:"Peak hurricane month, still hot. Quietest crowds of the year. Good for springs; keep coastal plans flexible.",
+ 9:"Turns the corner: Panhandle and North Florida become excellent, bugs fade, fall bird migration, campgrounds open up.",
+ 10:"Best all-around month. Dry season begins, manatees return, comfortable from Pensacola to Key West.",
+ 11:"Cool and dry. Manatees, clear skies, stargazing. Holiday weeks fill campgrounds and the Keys."
+};
+const TIER_CLASS={"Day trip":"t1","Long day / overnight":"t2","Weekend":"t3","Road trip":"t4"};
+const TIER_COLOR={"Day trip":"#1f8a70","Long day / overnight":"#3f9d8a","Weekend":"#e0a53a","Road trip":"#c0504d","Unknown":"#999"};
+const RAMP=["#e5e1d6","#c9ddd3","#93c6b2","#4faa8d","#0f766e"];
+const HOME=[27.2542,-80.2298];
+const TOTAL=PARKS.filter(p=>p.counts_toward_175).length;
+const byId={}; PARKS.forEach(p=>byId[p.id]=p);
+
+// ---------- state ----------
+const S={q:"",tiers:new Set(),regions:new Set(),tags:new Set(),hideVisited:false,onlyVisited:false,hideClosed:true,sort:"drive",month:-1,view:"map",sel:null};
+let visits={};           // id -> {visited,date,rating,notes}
+let store={kind:"local"}; // or {kind:"db", db}
+const $=s=>document.querySelector(s);
+
+// ---------- storage ----------
+function loadLocal(){ try{ const v=localStorage.getItem("flparks.visits"); if(v) visits=JSON.parse(v)||{}; }catch(e){} }
+function saveLocal(){ try{ localStorage.setItem("flparks.visits",JSON.stringify(visits)); }catch(e){} }
+async function saveVisit(id,rec){
+  visits[id]=rec; saveLocal(); refreshAll();
+  if(store.kind==="db"){ try{ await store.db.collection("visits").doc(id).set(rec); toast("Saved"); }catch(e){ toast("Saved locally (database write failed)"); } }
+  else toast("Saved to this browser");
+}
+async function initDb(){
+  try{
+    if(!window.claude||!window.claude.use) return;
+    const db=await window.claude.use("db");
+    if(!db) return;
+    store={kind:"db",db};
+    $("#storeNote").textContent="Visits are saved to this page's database (synced across your devices).";
+    let timer=setTimeout(()=>{$("#storeNote").textContent="Database slow to answer — showing locally saved visits.";},10000);
+    db.collection("visits").onSnapshot(snap=>{
+      if(!snap.metadata.fromCache) clearTimeout(timer);
+      const v={}; snap.docs.forEach(d=>{ if(d.exists) v[d.id]=d.data(); });
+      // merge: db wins when present; keep local-only entries
+      visits=Object.assign({},visits,v); saveLocal(); refreshAll();
+    },err=>{ clearTimeout(timer); $("#storeNote").textContent="Database unavailable — visits saved in this browser only."; store={kind:"local"}; });
+  }catch(e){}
+}
+
+// ---------- helpers ----------
+const isVisited=p=>!!(visits[p.id]&&visits[p.id].visited);
+const hrs=m=>m==null?"?":(m<60?m+" min":Math.floor(m/60)+"h "+(m%60?String(m%60).padStart(2,"0")+"m":""));
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rampColor=v=>RAMP[Math.max(0,Math.min(4,Math.round(v)-1))];
+const isClosedish=p=>p.tags.includes("CLOSED")||p.tags.includes("call ahead / restricted")||!p.counts_toward_175;
+function toast(t){ const el=$("#toast"); el.textContent=t; el.style.display="block"; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display="none",1800); }
+function monthScore(p,m){ return m<0?null:p.months.overall[m]; }
+function dirLink(p){ return "https://www.google.com/maps/dir/?api=1&origin=Jensen+Beach,+FL&destination="+p.lat+","+p.lon; }
+
+// ---------- filtering ----------
+function filtered(){
+  const q=S.q.trim().toLowerCase();
+  let out=PARKS.filter(p=>{
+    if(S.hideClosed&&isClosedish(p)) return false;
+    if(S.hideVisited&&isVisited(p)) return false;
+    if(S.onlyVisited&&!isVisited(p)) return false;
+    if(S.tiers.size&&!S.tiers.has(p.tier)) return false;
+    if(S.regions.size&&!S.regions.has(p.region)) return false;
+    for(const t of S.tags){ if(!p.tags.includes(t)) return false; }
+    if(q){ const hay=(p.name+" "+p.county+" "+p.region+" "+p.tags.join(" ")+" "+p.experiences.join(" ")+" "+p.amenities.join(" ")).toLowerCase(); if(!hay.includes(q)) return false; }
+    return true;
+  });
+  const sort=S.sort==="month"&&S.month<0?"drive":S.sort;
+  out.sort((a,b)=>{
+    if(sort==="drive") return (a.drive_min??9e9)-(b.drive_min??9e9);
+    if(sort==="month") return monthScore(b,S.month)-monthScore(a,S.month)||(a.drive_min-b.drive_min);
+    if(sort==="name") return a.name.localeCompare(b.name);
+    if(sort==="acres") return b.acres-a.acres;
+    if(sort==="region") return a.region.localeCompare(b.region)||(a.drive_min-b.drive_min);
+    return 0;
+  });
+  return out;
+}
+
+// ---------- map ----------
+let map,markers={},rings=[];
+function initMap(){
+  map=L.map("map",{zoomControl:true,attributionControl:false,minZoom:5,maxZoom:12});
+  L.geoJSON(GEO.neighbors,{style:{color:"#c9c2b4",weight:1,fillColor:"#ebe6dc",fillOpacity:1}}).addTo(map);
+  L.geoJSON(GEO.florida,{style:{color:"#9c9484",weight:1.2,fillColor:"#f2ecdf",fillOpacity:1}}).addTo(map);
+  L.geoJSON(GEO.counties,{style:{color:"#d5ccba",weight:.7,fill:false}}).addTo(map);
+  [50,100,200,300].forEach(mi=>{
+    const c=L.circle(HOME,{radius:mi*1609.34,color:"#7a8a94",weight:1,dashArray:"4 6",fill:false,interactive:false}).addTo(map);
+    const lat=HOME[0]+mi/69; L.marker([lat,HOME[1]],{icon:L.divIcon({className:"",html:""}),interactive:false}).addTo(map)
+      .bindTooltip(mi+" mi",{permanent:true,direction:"top",className:"ring",offset:[0,6]});
+    rings.push(c);
+  });
+  L.marker(HOME,{icon:L.divIcon({className:"",html:'<div style="font-size:22px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))">🏠</div>',iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:1000}).addTo(map).bindTooltip("Jensen Beach (home)",{direction:"top"});
+  PARKS.forEach(p=>{
+    const m=L.circleMarker([p.lat,p.lon],{radius:7,weight:2,color:"#fff",fillOpacity:.95});
+    m.on("click",()=>selectPark(p.id,true));
+    m.bindTooltip(p.name,{direction:"top",offset:[0,-6]});
+    markers[p.id]=m; m.addTo(map);
+  });
+  map.fitBounds([[24.4,-87.7],[31.1,-79.9]]);
+}
+function styleMarkers(list){
+  const vis=new Set(list.map(p=>p.id));
+  PARKS.forEach(p=>{
+    const m=markers[p.id]; if(!m) return;
+    const show=vis.has(p.id);
+    const col=S.month<0?TIER_COLOR[p.tier]:rampColor(monthScore(p,S.month));
+    const v=isVisited(p);
+    m.setStyle({fillColor:v?"#fff":col,color:v?col:"#fff",weight:v?2.5:2,fillOpacity:show?.95:.1,opacity:show?1:.15,radius:S.sel===p.id?10:(v?6:7)});
+    if(S.sel===p.id) m.bringToFront();
+  });
+  renderLegend();
+}
+function renderLegend(){
+  let h="";
+  if(S.month<0){ h+='<div style="font-weight:600;margin-bottom:4px">Trip length from Jensen Beach</div>';
+    [["Day trip","≤ 1.5 h"],["Long day / overnight","1.5–3 h"],["Weekend","3–5 h"],["Road trip","5 h +"]].forEach(([t,d])=>h+=`<div class="k"><i class="dot" style="background:${TIER_COLOR[t]}"></i>${t} <span style="color:#777">· ${d}</span></div>`);
+  } else { h+=`<div style="font-weight:600;margin-bottom:4px">How good is ${MONTH_FULL[S.month]}?</div><div class="ramp">${RAMP.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div style="display:flex;justify-content:space-between;color:#777"><span>skip it</span><span>perfect</span></div>`; }
+  h+='<div class="k" style="margin-top:6px"><i class="dot hollow" style="border-color:#1f8a70;box-shadow:0 0 0 2px #1f8a70"></i>Visited (hollow)</div>';
+  h+='<div style="color:#777;margin-top:4px">Rings = straight-line miles</div>';
+  $("#legend").innerHTML=h;
+}
+
+// ---------- list ----------
+function strip(p){
+  return `<div class="strip">${p.months.overall.map((v,i)=>`<i class="${i===S.month?'now':''}" style="background:${rampColor(v)}" title="${MONTHS[i]}: ${v.toFixed(1)}/5"></i>`).join("")}</div>`;
+}
+function cardHtml(p){
+  const v=isVisited(p);
+  const ms=S.month>=0?`<span class="badge" style="background:${rampColor(monthScore(p,S.month))};color:${monthScore(p,S.month)>=3.5?'#fff':'#333'}">${MONTHS[S.month]} ${monthScore(p,S.month).toFixed(1)}</span> `:"";
+  const warn=p.tags.filter(t=>t==="CLOSED"||t==="call ahead / restricted"||t==="boat access only");
+  return `<div class="card ${v?'visited':''} ${S.sel===p.id?'sel':''}" data-id="${p.id}">
+    <div class="t"><div class="name">${v?'<span class="vis">✓</span>':''}${esc(p.name)}</div><div>${ms}<span class="badge ${TIER_CLASS[p.tier]}">${hrs(p.drive_min)}</span></div></div>
+    <div class="meta">${esc(p.region)} · ${esc(p.county)} · ${p.drive_miles??'?'} mi · ${p.fee_num==null?esc(p.fees.slice(0,30)):(p.fee_num===0?'Free':'$'+p.fee_num)}</div>
+    <div class="tags">${warn.map(t=>`<span class="tag warn">${t}</span>`).join("")}${p.tags.filter(t=>!warn.includes(t)).slice(0,7).map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    ${strip(p)}<div class="meta" style="margin-top:3px">Best: ${p.best_months.join(", ")}</div>
+  </div>`;
+}
+function renderList(list){
+  const el=$("#list");
+  if(S.sort==="region"){
+    let h="",cur=null; list.forEach(p=>{ if(p.region!==cur){cur=p.region;h+=`<div class="group-h">${cur}</div>`;} h+=cardHtml(p); }); el.innerHTML=h;
+  } else el.innerHTML=list.map(cardHtml).join("")||'<div class="note" style="padding:20px">No parks match these filters.</div>';
+  el.querySelectorAll(".card").forEach(c=>c.onclick=()=>selectPark(c.dataset.id,false));
+  $("#count").textContent=`${list.length} of ${PARKS.length} parks shown · ${list.filter(isVisited).length} visited`;
+}
+
+// ---------- detail ----------
+function selectPark(id,fromMap){
+  S.sel=id; const p=byId[id];
+  styleMarkers(filtered());
+  if(!fromMap&&map){ map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),8),{duration:.6}); }
+  renderDetail(p);
+  if(window.innerWidth<=1000){ showMobile("right"); }
+}
+function heat(p){
+  const rows=[["Overall","overall"],["Comfort","comfort"],["Few bugs","bugs"],["Few crowds","crowds"],["Activity fit","activity"]];
+  let h='<div class="heat"><div></div>'+MONTHS.map(m=>`<div class="m">${m}</div>`).join("");
+  rows.forEach(([l,k])=>{ h+=`<div class="lbl">${l}</div>`+p.months[k].map((v,i)=>`<div class="c ${i===S.month?'now':''}" style="background:${rampColor(v)};color:${v>=3.5?'#fff':'#333'}">${k==='overall'?v.toFixed(1):v}</div>`).join(""); });
+  return h+"</div>";
+}
+function renderDetail(p){
+  const d=$("#detail"); $("#list").style.display="none"; d.classList.add("on");
+  const v=visits[p.id]||{visited:false,date:"",rating:0,notes:""};
+  d.innerHTML=`<div class="top"><button class="back" id="back">← All parks</button>
+    <h2>${esc(p.name)}</h2><div class="tag-line">${esc(p.tagline)}</div>
+    <div style="margin-top:8px"><span class="badge ${TIER_CLASS[p.tier]}">${p.tier} · ${hrs(p.drive_min)} · ${p.drive_miles} mi</span> <span class="badge" style="background:#5f6b6c">${esc(p.region)}</span></div></div>
+  <div class="body">
+    <div class="visitbox">
+      <div class="row" style="justify-content:space-between"><label style="font-weight:700;font-size:15px"><input type="checkbox" id="vchk" ${v.visited?"checked":""}> Visited</label>
+        <input type="date" id="vdate" value="${esc(v.date)}"></div>
+      <div class="row"><span class="note">Rating</span><div class="stars" id="stars">${[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${v.rating>=n?'on':''}">★</button>`).join("")}</div></div>
+      <textarea id="vnotes" placeholder="Notes: what you did, campsite #, would go back?">${esc(v.notes)}</textarea>
+      <div class="btns" style="margin:8px 0 0"><button class="btn good" id="vsave">Save visit</button></div>
+    </div>
+    ${p.alert?`<div class="sec"><h4>Know before you go</h4><div class="alert">${esc(p.alert)}…</div></div>`:""}
+    <div class="btns">${p.url?`<a class="btn primary" href="${p.url}" target="_blank" rel="noopener">Official park page ↗</a>`:""}<a class="btn" href="${dirLink(p)}" target="_blank" rel="noopener">Directions from Jensen ↗</a></div>
+    <div class="kv"><b>Hours</b><span>${esc(p.hours)||"—"}</span><b>Fees</b><span>${esc(p.fees)||"—"}</span><b>Address</b><span>${esc(p.address)}</span><b>Size</b><span>${Math.round(p.acres).toLocaleString()} acres</span><b>Access</b><span>${esc(p.access)}</span></div>
+    <div class="sec"><p style="margin:0;line-height:1.5">${esc(p.intro)}…</p></div>
+    <div class="sec"><h4>When to go</h4>${heat(p)}<div class="note" style="margin-top:6px">Best months: <b>${p.best_months.join(", ")}</b>. Scores blend comfort (35%), bugs (25%), activity fit (25%) and crowds (15%) — rules of thumb, not forecasts.</div>
+      ${p.season_notes.length?`<ul class="notes-list" style="margin-top:6px">${p.season_notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</div>
+    <div class="sec"><h4>Experiences</h4><div class="tags">${p.experiences.map(t=>`<span class="tag">${esc(t)}</span>`).join("")||"<span class='note'>Not listed</span>"}</div></div>
+    <div class="sec"><h4>Amenities</h4><div class="tags">${p.amenities.map(t=>`<span class="tag">${esc(t)}</span>`).join("")||"<span class='note'>Not listed</span>"}</div></div>
+    ${!p.counts_toward_175?`<div class="note">This is a managed sub-unit, not counted toward the 175.</div>`:""}
+  </div>`;
+  $("#back").onclick=()=>{ S.sel=null; d.classList.remove("on"); $("#list").style.display="block"; refreshAll(); };
+  let rating=v.rating||0;
+  d.querySelectorAll("#stars button").forEach(b=>b.onclick=()=>{ rating=+b.dataset.n; d.querySelectorAll("#stars button").forEach(x=>x.classList.toggle("on",+x.dataset.n<=rating)); });
+  $("#vsave").onclick=()=>saveVisit(p.id,{visited:$("#vchk").checked,date:$("#vdate").value,rating,notes:$("#vnotes").value,name:p.name});
+  $("#vchk").onchange=()=>{ if($("#vchk").checked&&!$("#vdate").value) $("#vdate").value=new Date().toISOString().slice(0,10); };
+}
+
+// ---------- calendar ----------
+function renderCalendar(){
+  const el=$("#calendar"); let h='<div class="toolbar"><h2 style="font-size:20px">What to visit, month by month</h2><span class="note">Top unvisited parks for each month (respects your filters). Click a park to open it on the map.</span></div><div class="cal-grid">';
+  const base=filtered().filter(p=>!isVisited(p));
+  for(let m=0;m<12;m++){
+    const top=base.slice().sort((a,b)=>b.months.overall[m]-a.months.overall[m]||a.drive_min-b.drive_min).slice(0,10);
+    h+=`<div class="mcard"><h3>${MONTH_FULL[m]} <small>${new Date().getMonth()===m?'this month':''}</small></h3><div class="why">${MONTH_WHY[m]}</div><ol>${top.map(p=>`<li data-id="${p.id}"><span class="badge ${TIER_CLASS[p.tier]}" style="font-size:9px;padding:1px 5px">${hrs(p.drive_min)}</span> ${esc(p.name)} <span class="sc">${p.months.overall[m].toFixed(1)}</span></li>`).join("")}</ol></div>`;
+  }
+  el.innerHTML=h+"</div>";
+  el.querySelectorAll("li").forEach(li=>li.onclick=()=>{ setView("map"); selectPark(li.dataset.id,false); });
+}
+
+// ---------- table ----------
+let tsort={k:"drive_min",d:1};
+function renderTable(){
+  const cols=[["name","Park"],["region","Region"],["tier","Trip"],["drive_min","Drive"],["drive_miles","Miles"],["fee_num","Fee"],["camping","Camp"],["cabins","Cabins"],["beach","Beach"],["springs","Springs"],["pets","Pets"],["best","Best months"],["visited","Visited"]];
+  const rows=filtered().map(p=>({p,name:p.name,region:p.region,tier:p.tier,drive_min:p.drive_min,drive_miles:p.drive_miles,fee_num:p.fee_num,camping:p.tags.includes("camping")?1:0,cabins:p.tags.includes("cabins")?1:0,beach:p.tags.includes("beach")?1:0,springs:p.tags.includes("springs")?1:0,pets:p.tags.includes("pet friendly")?1:0,best:p.best_months.join(" "),visited:isVisited(p)?1:0}));
+  rows.sort((a,b)=>{const x=a[tsort.k],y=b[tsort.k]; if(x==null)return 1; if(y==null)return -1; return (typeof x==="string"?x.localeCompare(y):x-y)*tsort.d;});
+  const yn=v=>v?"✓":"";
+  $("#table").innerHTML=`<div class="toolbar"><h2 style="font-size:20px">All parks</h2><span class="note">Click a header to sort · click a row to open</span></div><table><thead><tr>${cols.map(([k,l])=>`<th data-k="${k}">${l}${tsort.k===k?(tsort.d>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr data-id="${r.p.id}"><td>${esc(r.name)}</td><td>${r.region}</td><td><span class="badge ${TIER_CLASS[r.tier]}">${r.tier}</span></td><td class="num">${hrs(r.drive_min)}</td><td class="num">${r.drive_miles??""}</td><td class="num">${r.fee_num==null?"":(r.fee_num===0?"Free":"$"+r.fee_num)}</td><td>${yn(r.camping)}</td><td>${yn(r.cabins)}</td><td>${yn(r.beach)}</td><td>${yn(r.springs)}</td><td>${yn(r.pets)}</td><td>${r.best}</td><td>${yn(r.visited)}</td></tr>`).join("")}</tbody></table>`;
+  $("#table").querySelectorAll("th").forEach(th=>th.onclick=()=>{ const k=th.dataset.k; tsort=tsort.k===k?{k,d:-tsort.d}:{k,d:1}; renderTable(); });
+  $("#table").querySelectorAll("tbody tr").forEach(tr=>tr.onclick=()=>{ setView("map"); selectPark(tr.dataset.id,false); });
+}
+
+// ---------- views ----------
+function setView(v){
+  S.view=v; document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  const mapOn=v==="map";
+  $("#center").style.display=mapOn?"":"none"; $("#right").style.display=mapOn?"":"none";
+  $("#calendar").classList.toggle("on",v==="calendar"); $("#table").classList.toggle("on",v==="table");
+  if(mapOn){ showMobile(window.innerWidth<=1000?"center":null); setTimeout(()=>map&&map.invalidateSize(),50); }
+  refreshAll();
+}
+function showMobile(p){
+  if(window.innerWidth>1000){ ["aside","center","right"].forEach(id=>$("#"+id).style.display=""); return; }
+  ["aside","center","right"].forEach(id=>{ $("#"+id).classList.toggle("mob-on",id===p); });
+  document.querySelectorAll("#mnav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+  if(p==="center") setTimeout(()=>map&&map.invalidateSize(),50);
+}
+function refreshAll(){
+  const list=filtered();
+  const n=PARKS.filter(p=>p.counts_toward_175&&isVisited(p)).length;
+  $("#pcount").textContent=`${n} / ${TOTAL}`; $("#pbar").style.width=(100*n/TOTAL)+"%";
+  if(S.view==="map"){ styleMarkers(list); if(S.sel){ renderDetail(byId[S.sel]); } else renderList(list); }
+  if(S.view==="calendar") renderCalendar();
+  if(S.view==="table") renderTable();
+}
+
+// ---------- init UI ----------
+function initUI(){
+  const ms=$("#month"); MONTHS.forEach((m,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=MONTH_FULL[i]; ms.appendChild(o); });
+  ms.onchange=()=>{ S.month=+ms.value; if(S.month>=0&&S.sort==="drive") { S.sort="month"; $("#sort").value="month"; } refreshAll(); };
+  const regions=[...new Set(PARKS.map(p=>p.region))].sort(); const rc=$("#regions");
+  regions.forEach(r=>{ const c=document.createElement("span"); c.className="chip"; c.textContent=r; c.onclick=()=>{ S.regions.has(r)?S.regions.delete(r):S.regions.add(r); c.classList.toggle("on"); refreshAll(); }; rc.appendChild(c); });
+  const tagCount={}; PARKS.forEach(p=>p.tags.forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
+  const tagOrder=["beach","springs","camping","cabins","RV","pet friendly","paddling","swimming","snorkel/dive","fishing","hiking","biking","equestrian","tubing","tours","historic","trail","preserve","manatees","keys","boat access only"];
+  const tc=$("#tags"); tagOrder.filter(t=>tagCount[t]).forEach(t=>{ const c=document.createElement("span"); c.className="chip"; c.textContent=`${t} · ${tagCount[t]}`; c.onclick=()=>{ S.tags.has(t)?S.tags.delete(t):S.tags.add(t); c.classList.toggle("on"); refreshAll(); }; tc.appendChild(c); });
+  document.querySelectorAll("#tiers .chip").forEach(c=>c.onclick=()=>{ const t=c.dataset.t; S.tiers.has(t)?S.tiers.delete(t):S.tiers.add(t); c.classList.toggle("on"); refreshAll(); });
+  $("#q").oninput=e=>{ S.q=e.target.value; refreshAll(); };
+  $("#hideVisited").onchange=e=>{ S.hideVisited=e.target.checked; refreshAll(); };
+  $("#onlyVisited").onchange=e=>{ S.onlyVisited=e.target.checked; refreshAll(); };
+  $("#hideClosed").onchange=e=>{ S.hideClosed=e.target.checked; refreshAll(); };
+  $("#sort").onchange=e=>{ S.sort=e.target.value; refreshAll(); };
+  $("#clearF").onclick=()=>{ S.q="";S.tiers.clear();S.regions.clear();S.tags.clear();S.hideVisited=false;S.onlyVisited=false; $("#q").value=""; document.querySelectorAll(".chip.on").forEach(c=>c.classList.remove("on")); $("#hideVisited").checked=false; $("#onlyVisited").checked=false; refreshAll(); };
+  document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+  document.querySelectorAll("#mnav button").forEach(b=>b.onclick=()=>showMobile(b.dataset.p));
+  $("#exportBtn").onclick=async()=>{ const txt=JSON.stringify(visits); try{ await navigator.clipboard.writeText(txt); toast("Backup copied to clipboard"); }catch(e){ $("#io").classList.add("on"); $("#ioText").value=txt; toast("Copy the text below"); } };
+  $("#importBtn").onclick=()=>{ $("#io").classList.toggle("on"); };
+  $("#ioApply").onclick=async()=>{ try{ const v=JSON.parse($("#ioText").value); if(typeof v!=="object") throw 0; for(const id of Object.keys(v)){ if(byId[id]) await saveVisit(id,v[id]); } toast("Restored "+Object.keys(v).length+" parks"); }catch(e){ toast("That didn't look like a backup"); } };
+  window.addEventListener("resize",()=>{ if(window.innerWidth>1000) ["aside","center","right"].forEach(id=>$("#"+id).classList.remove("mob-on")); });
+}
+loadLocal(); initUI(); initMap(); refreshAll(); initDb();
+})();
+</script>
+</body>
+</html>

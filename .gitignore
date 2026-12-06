@@ -1,0 +1,4 @@
+vendor/node_modules/
+*.png
+shot.js
+__pycache__/
