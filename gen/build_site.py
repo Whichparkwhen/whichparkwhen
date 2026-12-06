@@ -27,6 +27,7 @@ MONTH_WHY = {
  11:"Cool and dry. Manatees, clear skies, stargazing. Holiday weeks fill campgrounds and the Keys."}
 RAMP = ["#e5e1d6","#c9ddd3","#93c6b2","#4faa8d","#0f766e"]
 TODAY = datetime.date.today().isoformat()
+ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")  # e.g. ca-pub-1234567890123456 once approved
 
 def slugify(s):
     s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
@@ -91,16 +92,16 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{url}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>{css}</style>{extra}</head><body>
+<style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script><script src="/assets/consent.js" defer></script>{extra}</head><body>
 <header class="site"><div class="wrap"><a class="brand" href="/">Which Park <span>When</span></a><nav><a href="/">Map</a><a href="/florida/">All parks</a><a href="/florida/lists/">Lists</a><a href="/about/">About</a></nav></div></header>
 """
-FOOT = f"""<footer class="site"><div class="wrap"><a href="/">Map &amp; planner</a><a href="/florida/">All Florida state parks</a><a href="/florida/lists/">Lists &amp; guides</a><a href="/about/">About &amp; data sources</a><a href="/privacy/">Privacy</a><div style="margin-top:8px">Park details come from official state park sources and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: {TODAY}.</div></div></footer></body></html>"""
+FOOT = f"""<footer class="site"><div class="wrap"><a href="/">Map &amp; planner</a><a href="/florida/">All Florida state parks</a><a href="/florida/lists/">Lists &amp; guides</a><a href="/about/">About &amp; data sources</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><div style="margin-top:8px">Park details come from official state park sources and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: {TODAY}.</div></div></footer></body></html>"""
 
 def page(path, title, desc, body, extra=""):
     url = DOMAIN + path
     os.makedirs(os.path.join(SITE, path.strip("/")), exist_ok=True)
     with open(os.path.join(SITE, path.strip("/"), "index.html"), "w") as f:
-        f.write(HEAD.format(title=esc(title), desc=esc(desc), url=url, css=CSS, extra=extra) + body + FOOT)
+        f.write(HEAD.format(title=esc(title), desc=esc(desc), url=url, css=CSS, extra=extra, adsense=ADSENSE_CLIENT) + body + FOOT)
     return url
 
 # ---------------- park page content ----------------
@@ -256,11 +257,19 @@ about = """<div class="wrap"><section class="hero"><h1>About Which Park When</h1
 <li><b>Map:</b> OpenFreeMap tiles, © OpenStreetMap contributors.</li></ul></div>
 <div class="card"><h2>Corrections</h2><p>Found something wrong or out of date? Email hello@whichparkwhen.com and it'll be fixed in the next data refresh.</p></div></div>"""
 urls.append(page("/about/", "About Which Park When — data sources and how the month scores work", "How Which Park When scores every state park by month, where the park data comes from, and how drive times are computed.", about))
-privacy = """<div class="wrap"><section class="hero"><h1>Privacy</h1></section><div class="card">
-<p>Which Park When does not require an account. Your visited parks, ratings and notes are stored only in your own browser (localStorage) and are never sent to us.</p>
-<p>When you set a home base, the place name you type is sent to OpenStreetMap's Nominatim geocoder, and the resulting coordinates are sent to the OSRM routing service to compute drive times. Map tiles are loaded from OpenFreeMap. Fonts are loaded from Google Fonts. These services receive your IP address as part of normal web requests.</p>
-<p>We may use privacy-respecting analytics and may display advertising in the future; this page will be updated before either is enabled, including any cookie consent required.</p>
-<p>Questions: hello@whichparkwhen.com</p></div></div>"""
+privacy = """<div class="wrap"><section class="hero"><h1>Privacy policy</h1><div class="tag">Last updated """+TODAY+"""</div></section><div class="card">
+<h2>What we collect</h2><p>Which Park When does not require an account. Parks you mark as visited, your ratings, notes and your chosen home base are stored only in your own browser (localStorage) and are never sent to our servers.</p>
+<h2>Third-party services</h2><p>When you set a home base, the place name you type is sent to OpenStreetMap's Nominatim geocoder and the resulting coordinates to the OSRM routing service, to compute drive times. Map tiles load from OpenFreeMap; fonts from Google Fonts. These services receive your IP address as part of a normal web request.</p>
+<h2>Cookies, analytics and advertising</h2><p>We may use Google AdSense to show advertising. Google and its partners use cookies to serve ads based on your prior visits to this and other websites; you can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. If you choose "Essential only" in our cookie banner, ads are requested in non-personalized mode. We may use privacy-respecting analytics that do not use cookies. Third-party vendors' use of cookies is governed by their own privacy policies, including <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google's</a>.</p>
+<h2>Your choices</h2><p>You can clear everything we store by clearing your browser's site data for whichparkwhen.com. You can change your cookie choice by clearing that data, which brings the banner back.</p>
+<h2>Children</h2><p>This site is not directed at children under 13 and we do not knowingly collect information from them.</p>
+<h2>Contact</h2><p>hello@whichparkwhen.com</p></div></div>"""
+terms = """<div class="wrap"><section class="hero"><h1>Terms of use</h1><div class="tag">Last updated """+TODAY+"""</div></section><div class="card">
+<p>Which Park When is a planning aid. Park hours, fees, closures, conditions and drive times change and can be wrong here; confirm with the park before you travel. Month scores are opinions generated from climate and park data, not forecasts or guarantees. Use the site at your own risk; we are not liable for trips planned with it.</p>
+<p>Park names, official descriptions and data belong to their respective agencies. Our original text, scores and design are © Which Park When; you may link to and quote briefly with attribution, but not republish pages wholesale.</p>
+<p>Some links may be affiliate links, meaning we may earn a commission if you book or buy through them at no extra cost to you. Sponsored listings, where present, are labeled.</p>
+<p>Contact: hello@whichparkwhen.com</p></div></div>"""
+urls.append(page("/terms/", "Terms of use — Which Park When", "Terms of use for whichparkwhen.com.", terms))
 urls.append(page("/privacy/", "Privacy — Which Park When", "Privacy policy for whichparkwhen.com.", privacy))
 
 # ---------------- app ----------------
@@ -269,7 +278,7 @@ app = (tpl.replace("{{TITLE}}", "Which Park When — every Florida state park, w
           .replace("{{DESC}}", "Interactive map of all 175 Florida state parks with the best month to visit each one, real drive times from your home, filters for camping, beaches, springs and more, and a checklist to track your visits.")
           .replace("{{STATE}}", json.dumps(STATE)).replace("{{OUTLINE}}", json.dumps(outline, separators=(",",":")))
           .replace("{{PARKS}}", json.dumps(app_parks, separators=(",",":")).replace("</script", "<\\/script"))
-          .replace("{{MONTH_WHY}}", json.dumps(MONTH_WHY)).replace("{{DEFAULT_HOME}}", json.dumps(STATE["default_home"])))
+          .replace("{{MONTH_WHY}}", json.dumps(MONTH_WHY)).replace("{{ADSENSE}}", ADSENSE_CLIENT).replace("{{DEFAULT_HOME}}", json.dumps(STATE["default_home"])))
 os.makedirs(SITE, exist_ok=True)
 open(os.path.join(SITE, "index.html"), "w").write(app)
 import shutil; shutil.copytree(os.path.join(ROOT, "gen", "assets"), os.path.join(SITE, "assets"), dirs_exist_ok=True)
@@ -280,6 +289,7 @@ json.dump(app_parks, open(os.path.join(SITE, "data", f"{STATE['abbr'].lower()}.j
 urls.insert(0, DOMAIN + "/")
 open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls) + "</urlset>")
 open(os.path.join(SITE, "404.html"), "w").write(open(os.path.join(ROOT, "gen", "404.html")).read()) if os.path.exists(os.path.join(ROOT, "gen", "404.html")) else None
+open(os.path.join(SITE, "ads.txt"), "w").write(f"google.com, {ADSENSE_CLIENT.replace(chr(99)+chr(97)+chr(45),chr(0)) if False else ADSENSE_CLIENT.replace('ca-','')}, DIRECT, f08c47fec0942fa0\n" if ADSENSE_CLIENT else "")
 open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 open(os.path.join(SITE, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/data/*\n  Cache-Control: public, max-age=3600\n")
 print(f"built {len(urls)} pages → {SITE}")
