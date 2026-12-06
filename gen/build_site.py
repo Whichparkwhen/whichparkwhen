@@ -75,7 +75,7 @@ footer.site{margin-top:40px;padding:18px 0 30px;border-top:1px solid var(--line)
 @media (max-width:640px){.heat{grid-template-columns:70px repeat(12,1fr);font-size:10px}.heat .c{height:20px;font-size:9px}}
 """
 HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
+<title>{title}</title><meta name="description" content="{desc}"><meta name="google-site-verification" content="AvQ6W6nyFdJJZsQFfB3b9cvjxQdUViKacZWGEDTQn34"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{url}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
