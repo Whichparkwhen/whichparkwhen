@@ -15,6 +15,7 @@
 <script>window.WPW_ADSENSE_CLIENT="{{ADSENSE}}";</script>{{ADS_HEAD}}
 <script src="/assets/consent.js" defer></script>
 <style>
+#stateSel{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:1px 4px;max-width:200px}
 :root{--sand:#f6f1e7;--sand-2:#ece4d4;--ink:#1e2a2b;--muted:#5f6b6c;--line:#d9d0bf;--teal:#0f766e;--teal-2:#115e59;--palm:#2f5d3a;--coral:#d9644a;--gold:#e0a53a;
 --t1:#1f8a70;--t2:#3f9d8a;--t3:#e0a53a;--t4:#c0504d;--card:#fffdf9;--radius:12px}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--sand);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px}
@@ -84,7 +85,7 @@ footer a{color:var(--muted)}
 <body>
 <div id="app">
 <header>
-  <div><h1><a href="/">Which Park <span>When</span></a></h1><div class="sub" id="subtitle">Every Florida state park · when to go · how far from you</div></div>
+  <div><h1><a href="/">Which Park <span>When</span></a></h1><div class="sub" id="subtitle"><select id="stateSel" title="Switch state">{{STATE_OPTIONS}}</select> · when to go · how far from you</div></div>
   <div class="homebox">🏠 <input id="homeIn" placeholder="Your city or ZIP" title="Drive times are measured from here"><button id="homeGo">Set</button><button class="geo" id="homeGeo" title="Use my location">📍</button></div>
   <div class="progress"><div class="bar"><i id="pbar"></i></div><b id="pcount">0 / 0</b></div>
   <div class="monthpick"><label for="month">Plan for</label><select id="month"><option value="-1">Any month</option></select><span class="chips" id="mthresh" style="display:none"><span class="chip on" data-m="top">Top 30</span><span class="chip" data-m="4">4.0+</span><span class="chip" data-m="0">All</span></span></div>
@@ -117,7 +118,7 @@ footer a{color:var(--muted)}
   <div id="calendar"></div><div id="table"></div>
 </main>
 </div>
-<footer><span>© Which Park When</span><a href="/florida/">All Florida parks</a><a href="/about/">About & data sources</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><span id="homeNote"></span></footer>
+<footer><span>© Which Park When</span><a href="/">All states</a><a href="/{{STATE_SLUG}}/">All {{STATE_NAME}} parks</a><a href="/{{STATE_SLUG}}/lists/">Lists</a><a href="/about/">About & data sources</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><span id="homeNote"></span></footer>
 <div class="toast" id="toast"></div>
 <script>
 const STATE={{STATE}};
@@ -200,7 +201,7 @@ function circlePoly(lat,lon,mi){ const pts=[]; for(let i=0;i<=72;i++){ const a=i
 function drawRings(){ if(!map||!home||!map.getSource("rings")) return; map.getSource("rings").setData({type:"FeatureCollection",features:[50,100,200,300].map(mi=>({type:"Feature",properties:{label:mi+" mi"},geometry:{type:"LineString",coordinates:circlePoly(home.lat,home.lon,mi)}}))}); }
 function initMap(){
   if(typeof maplibregl==="undefined"){ $("#map").innerHTML='<div class="note" style="padding:30px">Map failed to load — the park list still works.</div>'; return; }
-  const b=OUTLINE?bbox(OUTLINE):[[-87.7,24.4],[-79.9,31.1]];
+  const b=OUTLINE?bbox(OUTLINE):{{BBOX}};
   map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/positron",bounds:b,fitBoundsOptions:{padding:20},attributionControl:{compact:true}});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-left");
   let fallback=false;
@@ -227,7 +228,7 @@ function styleMarkers(list){
   const vis=new Set(list.map(p=>p.id));
   PARKS.forEach(p=>{ const mk=markers[p.id]; if(!mk) return; const col=S.month<0?TIER_COLOR[p.tier]:rampColor(monthScore(p,S.month)); const v=isVisited(p);
     mk.el.style.background=col; mk.el.style.borderColor=v?col:"#fff"; mk.el.classList.toggle("visited",v); mk.el.style.display=vis.has(p.id)?"":"none"; mk.el.classList.toggle("sel",S.sel===p.id); });
-  if(S.fitPending&&map){ S.fitPending=false; if(list.length&&list.length<PARKS.length){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; list.forEach(p=>{ if(p.lon<x0)x0=p.lon; if(p.lon>x1)x1=p.lon; if(p.lat<y0)y0=p.lat; if(p.lat>y1)y1=p.lat; }); if(home){ /* keep home in view only if it's reasonably close */ } map.fitBounds([[x0-.15,y0-.15],[x1+.15,y1+.15]],{padding:40,maxZoom:10,duration:700}); } else if(list.length===PARKS.length){ map.fitBounds(OUTLINE?bbox(OUTLINE):[[-87.7,24.4],[-79.9,31.1]],{padding:20,duration:700}); } }
+  if(S.fitPending&&map){ S.fitPending=false; if(list.length&&list.length<PARKS.length){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; list.forEach(p=>{ if(p.lon<x0)x0=p.lon; if(p.lon>x1)x1=p.lon; if(p.lat<y0)y0=p.lat; if(p.lat>y1)y1=p.lat; }); if(home){ /* keep home in view only if it's reasonably close */ } map.fitBounds([[x0-.15,y0-.15],[x1+.15,y1+.15]],{padding:40,maxZoom:10,duration:700}); } else if(list.length===PARKS.length){ map.fitBounds(OUTLINE?bbox(OUTLINE):{{BBOX}},{padding:20,duration:700}); } }
   renderLegend();
 }
 function renderLegend(){
@@ -299,13 +300,14 @@ function setView(v){ S.view=v; document.querySelectorAll("#views button").forEac
 function showMobile(p){ if(window.innerWidth>1000){ ["aside","center","right"].forEach(id=>$("#"+id).style.display=""); return; } ["aside","center","right"].forEach(id=>$("#"+id).classList.toggle("mob-on",id===p)); document.querySelectorAll("#mnav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p)); if(p==="center") setTimeout(()=>map&&map.resize(),50); }
 function refreshAll(){ const list=filtered(); const n=PARKS.filter(p=>p.counts&&isVisited(p)).length; $("#pcount").textContent=`${n} / ${TOTAL}`; $("#pbar").style.width=(100*n/TOTAL)+"%"; if(S.view==="map"){ styleMarkers(list); if(S.sel) renderDetail(byId[S.sel]); else renderList(list); } if(S.view==="calendar") renderCalendar(); if(S.view==="table") renderTable(); }
 function initUI(){
+  const ss=$("#stateSel"); if(ss) ss.onchange=()=>{ location.href=ss.value; };
   const ms=$("#month"); MONTHS.forEach((m,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=MONTH_FULL[i]; ms.appendChild(o); });
   ms.onchange=()=>{ S.month=+ms.value; $("#mthresh").style.display=S.month>=0?"inline-flex":"none"; if(S.month>=0&&S.sort==="drive"){ S.sort="month"; $("#sort").value="month"; } S.fitPending=true; refreshAll(); };
   document.querySelectorAll("#mthresh .chip").forEach(c=>c.onclick=()=>{ S.mthresh=c.dataset.m==="top"?"top":+c.dataset.m; document.querySelectorAll("#mthresh .chip").forEach(x=>x.classList.toggle("on",x===c)); S.fitPending=true; refreshAll(); });
   const regions=[...new Set(PARKS.map(p=>p.region))].sort(); const rc=$("#regions");
   regions.forEach(r=>{ const c=document.createElement("span"); c.className="chip"; c.textContent=r; c.onclick=()=>{ S.regions.has(r)?S.regions.delete(r):S.regions.add(r); c.classList.toggle("on"); S.fitPending=true; refreshAll(); }; rc.appendChild(c); });
   const tagCount={}; PARKS.forEach(p=>p.tags.forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
-  const tagOrder=["family friendly","stroller friendly","water views","beach","springs","camping","cabins","RV","pet friendly","paddling","swimming","snorkel/dive","fishing","hiking","biking","equestrian","tubing","tours","historic","trail","preserve","manatees","keys","boat access only"];
+  const tagOrder=["family friendly","stroller friendly","water views","beach","springs","hot springs","waterfall","cave","camping","cabins","RV","lodge","pet friendly","paddling","swimming","snorkel/dive","fishing","boat ramp","marina","hiking","biking","mountain biking","equestrian","climbing","tubing","winter sports","OHV","hunting","tours","boat tours","historic","museum","lighthouse","visitor center","playground","disc golf","golf","scenic drive","dark skies","wildlife viewing","fall foliage","wildflowers","trail","preserve","manatees","keys","boat access only"];
   const tc=$("#tags"); tagOrder.filter(t=>tagCount[t]).forEach(t=>{ const c=document.createElement("span"); c.className="chip"; c.textContent=`${t} · ${tagCount[t]}`; c.onclick=()=>{ S.tags.has(t)?S.tags.delete(t):S.tags.add(t); c.classList.toggle("on"); S.fitPending=true; refreshAll(); }; tc.appendChild(c); });
   document.querySelectorAll("#tiers .chip").forEach(c=>c.onclick=()=>{ const t=c.dataset.t; S.tiers.has(t)?S.tiers.delete(t):S.tiers.add(t); c.classList.toggle("on"); S.fitPending=true; refreshAll(); });
   $("#q").oninput=e=>{ S.q=e.target.value; S.fitPending=true; refreshAll(); }; $("#hideVisited").onchange=e=>{ S.hideVisited=e.target.checked; S.fitPending=true; refreshAll(); }; $("#onlyVisited").onchange=e=>{ S.onlyVisited=e.target.checked; S.fitPending=true; refreshAll(); }; $("#hideClosed").onchange=e=>{ S.hideClosed=e.target.checked; refreshAll(); }; $("#sort").onchange=e=>{ S.sort=e.target.value; refreshAll(); };

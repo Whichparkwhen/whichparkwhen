@@ -1,0 +1,2934 @@
+{
+"Virginia": [
+{
+"name": "Virginia Beach",
+"lat": 36.8529,
+"lon": -75.978,
+"pop": 454808
+},
+{
+"name": "Norfolk",
+"lat": 36.8468,
+"lon": -76.2852,
+"pop": 238005
+},
+{
+"name": "Chesapeake",
+"lat": 36.819,
+"lon": -76.2749,
+"pop": 235429
+},
+{
+"name": "Richmond",
+"lat": 37.5538,
+"lon": -77.4603,
+"pop": 226610
+},
+{
+"name": "Arlington",
+"lat": 38.881,
+"lon": -77.1043,
+"pop": 207627
+},
+{
+"name": "Newport News",
+"lat": 36.9804,
+"lon": -76.4297,
+"pop": 186247
+},
+{
+"name": "Alexandria",
+"lat": 38.8048,
+"lon": -77.0469,
+"pop": 159467
+},
+{
+"name": "East Hampton",
+"lat": 37.0374,
+"lon": -76.3316,
+"pop": 147993
+},
+{
+"name": "Hampton",
+"lat": 37.0299,
+"lon": -76.3452,
+"pop": 137148
+},
+{
+"name": "Roanoke",
+"lat": 37.271,
+"lon": -79.9414,
+"pop": 100011
+}
+],
+"Alabama": [
+{
+"name": "Huntsville",
+"lat": 34.7304,
+"lon": -86.5859,
+"pop": 215006
+},
+{
+"name": "Birmingham",
+"lat": 33.5207,
+"lon": -86.8025,
+"pop": 196357
+},
+{
+"name": "Montgomery",
+"lat": 32.3668,
+"lon": -86.3,
+"pop": 195287
+},
+{
+"name": "Mobile",
+"lat": 30.6944,
+"lon": -88.043,
+"pop": 183289
+},
+{
+"name": "Tuscaloosa",
+"lat": 33.2098,
+"lon": -87.5692,
+"pop": 111338
+},
+{
+"name": "Hoover",
+"lat": 33.4054,
+"lon": -86.8114,
+"pop": 84848
+},
+{
+"name": "Dothan",
+"lat": 31.2232,
+"lon": -85.3905,
+"pop": 68567
+},
+{
+"name": "Auburn",
+"lat": 32.6099,
+"lon": -85.4808,
+"pop": 62059
+},
+{
+"name": "Decatur",
+"lat": 34.6059,
+"lon": -86.9833,
+"pop": 55437
+},
+{
+"name": "Madison",
+"lat": 34.6993,
+"lon": -86.7483,
+"pop": 46962
+}
+],
+"Kentucky": [
+{
+"name": "Louisville",
+"lat": 38.2542,
+"lon": -85.7594,
+"pop": 624444
+},
+{
+"name": "Lexington",
+"lat": 37.9887,
+"lon": -84.4777,
+"pop": 320347
+},
+{
+"name": "Lexington-Fayette",
+"lat": 38.0498,
+"lon": -84.4586,
+"pop": 314488
+},
+{
+"name": "Meads",
+"lat": 38.4126,
+"lon": -82.7091,
+"pop": 288649
+},
+{
+"name": "Bowling Green",
+"lat": 36.9903,
+"lon": -86.4436,
+"pop": 63616
+},
+{
+"name": "Owensboro",
+"lat": 37.7742,
+"lon": -87.1133,
+"pop": 59042
+},
+{
+"name": "Covington",
+"lat": 39.0837,
+"lon": -84.5085,
+"pop": 40997
+},
+{
+"name": "Richmond",
+"lat": 37.7479,
+"lon": -84.2947,
+"pop": 33533
+},
+{
+"name": "Georgetown",
+"lat": 38.2098,
+"lon": -84.5588,
+"pop": 32356
+},
+{
+"name": "Florence",
+"lat": 38.999,
+"lon": -84.6266,
+"pop": 32227
+}
+],
+"Tennessee": [
+{
+"name": "Nashville",
+"lat": 36.1659,
+"lon": -86.7844,
+"pop": 689447
+},
+{
+"name": "Memphis",
+"lat": 35.1495,
+"lon": -90.049,
+"pop": 633104
+},
+{
+"name": "Knoxville",
+"lat": 35.9606,
+"lon": -83.9207,
+"pop": 190740
+},
+{
+"name": "Chattanooga",
+"lat": 35.0456,
+"lon": -85.3097,
+"pop": 181099
+},
+{
+"name": "Clarksville",
+"lat": 36.5298,
+"lon": -87.3594,
+"pop": 166722
+},
+{
+"name": "Murfreesboro",
+"lat": 35.8456,
+"lon": -86.3903,
+"pop": 165430
+},
+{
+"name": "East Chattanooga",
+"lat": 35.0654,
+"lon": -85.2491,
+"pop": 154024
+},
+{
+"name": "Franklin",
+"lat": 35.9251,
+"lon": -86.8689,
+"pop": 72639
+},
+{
+"name": "Cordova",
+"lat": 35.1557,
+"lon": -89.7762,
+"pop": 68779
+},
+{
+"name": "Jackson",
+"lat": 35.6145,
+"lon": -88.814,
+"pop": 66975
+}
+],
+"Arkansas": [
+{
+"name": "Little Rock",
+"lat": 34.7465,
+"lon": -92.2896,
+"pop": 202591
+},
+{
+"name": "Fort Smith",
+"lat": 35.3859,
+"lon": -94.3986,
+"pop": 88194
+},
+{
+"name": "Fayetteville",
+"lat": 36.0626,
+"lon": -94.1574,
+"pop": 82830
+},
+{
+"name": "Springdale",
+"lat": 36.1867,
+"lon": -94.1288,
+"pop": 77859
+},
+{
+"name": "Jonesboro",
+"lat": 35.8423,
+"lon": -90.7043,
+"pop": 73907
+},
+{
+"name": "North Little Rock",
+"lat": 34.7695,
+"lon": -92.2671,
+"pop": 66504
+},
+{
+"name": "Conway",
+"lat": 35.0887,
+"lon": -92.4421,
+"pop": 64980
+},
+{
+"name": "Rogers",
+"lat": 36.332,
+"lon": -94.1185,
+"pop": 63159
+},
+{
+"name": "Pine Bluff",
+"lat": 34.2284,
+"lon": -92.0032,
+"pop": 44772
+},
+{
+"name": "Bentonville",
+"lat": 36.3728,
+"lon": -94.2088,
+"pop": 44499
+}
+],
+"Delaware": [
+{
+"name": "Wilmington",
+"lat": 39.746,
+"lon": -75.5466,
+"pop": 70898
+},
+{
+"name": "Dover",
+"lat": 39.1582,
+"lon": -75.5244,
+"pop": 39403
+},
+{
+"name": "Newark",
+"lat": 39.6837,
+"lon": -75.7497,
+"pop": 33817
+},
+{
+"name": "Middletown",
+"lat": 39.4496,
+"lon": -75.7163,
+"pop": 20372
+},
+{
+"name": "Bear",
+"lat": 39.6293,
+"lon": -75.6583,
+"pop": 19371
+}
+],
+"Florida": [
+{
+"name": "Jacksonville",
+"lat": 30.3322,
+"lon": -81.6556,
+"pop": 1009833
+},
+{
+"name": "Miami",
+"lat": 25.7743,
+"lon": -80.1937,
+"pop": 487014
+},
+{
+"name": "Tampa",
+"lat": 27.9475,
+"lon": -82.4584,
+"pop": 414547
+},
+{
+"name": "Orlando",
+"lat": 28.5383,
+"lon": -81.3792,
+"pop": 334854
+},
+{
+"name": "St. Petersburg",
+"lat": 27.7709,
+"lon": -82.6793,
+"pop": 257083
+},
+{
+"name": "Hialeah",
+"lat": 25.8576,
+"lon": -80.2781,
+"pop": 237069
+},
+{
+"name": "Tallahassee",
+"lat": 30.4383,
+"lon": -84.2807,
+"pop": 201731
+},
+{
+"name": "Fort Lauderdale",
+"lat": 26.1223,
+"lon": -80.1434,
+"pop": 183146
+},
+{
+"name": "Cape Coral",
+"lat": 26.5629,
+"lon": -81.9495,
+"pop": 175229
+},
+{
+"name": "Pembroke Pines",
+"lat": 26.0032,
+"lon": -80.2239,
+"pop": 166611
+}
+],
+"Georgia": [
+{
+"name": "Atlanta",
+"lat": 33.749,
+"lon": -84.388,
+"pop": 510823
+},
+{
+"name": "Columbus",
+"lat": 32.461,
+"lon": -84.9877,
+"pop": 206922
+},
+{
+"name": "Savannah",
+"lat": 32.0835,
+"lon": -81.0998,
+"pop": 147780
+},
+{
+"name": "Athens",
+"lat": 33.9609,
+"lon": -83.3779,
+"pop": 127315
+},
+{
+"name": "South Fulton",
+"lat": 33.5926,
+"lon": -84.6729,
+"pop": 107436
+},
+{
+"name": "Sandy Springs",
+"lat": 33.9243,
+"lon": -84.3785,
+"pop": 105330
+},
+{
+"name": "Roswell",
+"lat": 34.0232,
+"lon": -84.3616,
+"pop": 94501
+},
+{
+"name": "Macon",
+"lat": 32.8407,
+"lon": -83.6324,
+"pop": 91351
+},
+{
+"name": "Johns Creek",
+"lat": 34.0289,
+"lon": -84.1986,
+"pop": 83335
+},
+{
+"name": "Albany",
+"lat": 31.5785,
+"lon": -84.1557,
+"pop": 74843
+}
+],
+"Illinois": [
+{
+"name": "Chicago",
+"lat": 41.85,
+"lon": -87.65,
+"pop": 2664452
+},
+{
+"name": "Aurora",
+"lat": 41.7606,
+"lon": -88.3201,
+"pop": 200661
+},
+{
+"name": "Rockford",
+"lat": 42.2711,
+"lon": -89.094,
+"pop": 148278
+},
+{
+"name": "Joliet",
+"lat": 41.5252,
+"lon": -88.0834,
+"pop": 147861
+},
+{
+"name": "Naperville",
+"lat": 41.7859,
+"lon": -88.1473,
+"pop": 147100
+},
+{
+"name": "Peoria",
+"lat": 40.6936,
+"lon": -89.589,
+"pop": 115070
+},
+{
+"name": "Springfield",
+"lat": 39.8017,
+"lon": -89.6437,
+"pop": 114394
+},
+{
+"name": "North Peoria",
+"lat": 40.7175,
+"lon": -89.5843,
+"pop": 113004
+},
+{
+"name": "Elgin",
+"lat": 42.0373,
+"lon": -88.2812,
+"pop": 112111
+},
+{
+"name": "Waukegan",
+"lat": 42.3636,
+"lon": -87.8448,
+"pop": 88475
+}
+],
+"Indiana": [
+{
+"name": "Indianapolis",
+"lat": 39.7684,
+"lon": -86.158,
+"pop": 887642
+},
+{
+"name": "Fort Wayne",
+"lat": 41.1306,
+"lon": -85.1289,
+"pop": 260326
+},
+{
+"name": "Evansville",
+"lat": 37.9748,
+"lon": -87.5559,
+"pop": 119943
+},
+{
+"name": "South Bend",
+"lat": 41.6834,
+"lon": -86.25,
+"pop": 101516
+},
+{
+"name": "Carmel",
+"lat": 39.9784,
+"lon": -86.118,
+"pop": 88713
+},
+{
+"name": "Bloomington",
+"lat": 39.1653,
+"lon": -86.5264,
+"pop": 84067
+},
+{
+"name": "Hammond",
+"lat": 41.5834,
+"lon": -87.5,
+"pop": 77614
+},
+{
+"name": "Gary",
+"lat": 41.5934,
+"lon": -87.3464,
+"pop": 77156
+},
+{
+"name": "Fishers",
+"lat": 39.9556,
+"lon": -86.0139,
+"pop": 76794
+},
+{
+"name": "Lafayette",
+"lat": 40.4167,
+"lon": -86.8753,
+"pop": 71111
+}
+],
+"Kansas": [
+{
+"name": "Wichita",
+"lat": 37.6922,
+"lon": -97.3375,
+"pop": 396119
+},
+{
+"name": "Overland Park",
+"lat": 38.9822,
+"lon": -94.6708,
+"pop": 186515
+},
+{
+"name": "Kansas City",
+"lat": 39.1142,
+"lon": -94.6275,
+"pop": 152933
+},
+{
+"name": "Olathe",
+"lat": 38.8814,
+"lon": -94.8191,
+"pop": 134305
+},
+{
+"name": "Topeka",
+"lat": 39.0483,
+"lon": -95.678,
+"pop": 125963
+},
+{
+"name": "Lawrence",
+"lat": 38.9717,
+"lon": -95.2352,
+"pop": 93917
+},
+{
+"name": "Shawnee",
+"lat": 39.0417,
+"lon": -94.7202,
+"pop": 65046
+},
+{
+"name": "Manhattan",
+"lat": 39.1836,
+"lon": -96.5717,
+"pop": 56308
+},
+{
+"name": "Lenexa",
+"lat": 38.9536,
+"lon": -94.7336,
+"pop": 52490
+},
+{
+"name": "Salina",
+"lat": 38.8403,
+"lon": -97.6114,
+"pop": 47813
+}
+],
+"Louisiana": [
+{
+"name": "New Orleans",
+"lat": 29.9547,
+"lon": -90.0751,
+"pop": 362701
+},
+{
+"name": "Baton Rouge",
+"lat": 30.4433,
+"lon": -91.1875,
+"pop": 227470
+},
+{
+"name": "Shreveport",
+"lat": 32.5251,
+"lon": -93.7502,
+"pop": 187593
+},
+{
+"name": "Metairie",
+"lat": 29.9841,
+"lon": -90.1529,
+"pop": 138481
+},
+{
+"name": "Lafayette",
+"lat": 30.2241,
+"lon": -92.0198,
+"pop": 121374
+},
+{
+"name": "Lake Charles",
+"lat": 30.2131,
+"lon": -93.2044,
+"pop": 76070
+},
+{
+"name": "Bossier City",
+"lat": 32.516,
+"lon": -93.7321,
+"pop": 68094
+},
+{
+"name": "Kenner",
+"lat": 29.9941,
+"lon": -90.2417,
+"pop": 67091
+},
+{
+"name": "Monroe",
+"lat": 32.5093,
+"lon": -92.1193,
+"pop": 49598
+},
+{
+"name": "Alexandria",
+"lat": 31.3113,
+"lon": -92.4451,
+"pop": 47889
+}
+],
+"Maryland": [
+{
+"name": "Baltimore",
+"lat": 39.2904,
+"lon": -76.6122,
+"pop": 585708
+},
+{
+"name": "Columbia",
+"lat": 39.2404,
+"lon": -76.8394,
+"pop": 99615
+},
+{
+"name": "Germantown",
+"lat": 39.1732,
+"lon": -77.2716,
+"pop": 86395
+},
+{
+"name": "Silver Spring",
+"lat": 38.9907,
+"lon": -77.0261,
+"pop": 71452
+},
+{
+"name": "Frederick",
+"lat": 39.4143,
+"lon": -77.4105,
+"pop": 69479
+},
+{
+"name": "Waldorf",
+"lat": 38.6246,
+"lon": -76.9391,
+"pop": 67752
+},
+{
+"name": "Glen Burnie",
+"lat": 39.1626,
+"lon": -76.6247,
+"pop": 67639
+},
+{
+"name": "Gaithersburg",
+"lat": 39.1434,
+"lon": -77.2014,
+"pop": 67456
+},
+{
+"name": "Rockville",
+"lat": 39.084,
+"lon": -77.1528,
+"pop": 66980
+},
+{
+"name": "Ellicott City",
+"lat": 39.2673,
+"lon": -76.7983,
+"pop": 65834
+}
+],
+"Missouri": [
+{
+"name": "Kansas City",
+"lat": 39.0997,
+"lon": -94.5786,
+"pop": 475378
+},
+{
+"name": "St. Louis",
+"lat": 38.6273,
+"lon": -90.1979,
+"pop": 279695
+},
+{
+"name": "Springfield",
+"lat": 37.2153,
+"lon": -93.2982,
+"pop": 170188
+},
+{
+"name": "Columbia",
+"lat": 38.9517,
+"lon": -92.3341,
+"pop": 129330
+},
+{
+"name": "Independence",
+"lat": 39.0911,
+"lon": -94.4155,
+"pop": 117255
+},
+{
+"name": "Lee's Summit",
+"lat": 38.9108,
+"lon": -94.3822,
+"pop": 95094
+},
+{
+"name": "O'Fallon",
+"lat": 38.8106,
+"lon": -90.6998,
+"pop": 85040
+},
+{
+"name": "Saint Joseph",
+"lat": 39.7686,
+"lon": -94.8466,
+"pop": 76780
+},
+{
+"name": "Saint Charles",
+"lat": 38.7839,
+"lon": -90.4812,
+"pop": 65794
+},
+{
+"name": "Blue Springs",
+"lat": 39.017,
+"lon": -94.2816,
+"pop": 54148
+}
+],
+"Mississippi": [
+{
+"name": "Jackson",
+"lat": 32.2988,
+"lon": -90.1848,
+"pop": 153701
+},
+{
+"name": "Gulfport",
+"lat": 30.3674,
+"lon": -89.0928,
+"pop": 71856
+},
+{
+"name": "West Gulfport",
+"lat": 30.4041,
+"lon": -89.0942,
+"pop": 71329
+},
+{
+"name": "Southaven",
+"lat": 34.989,
+"lon": -90.0126,
+"pop": 52589
+},
+{
+"name": "Hattiesburg",
+"lat": 31.3271,
+"lon": -89.2903,
+"pop": 46805
+},
+{
+"name": "Biloxi",
+"lat": 30.396,
+"lon": -88.8853,
+"pop": 45637
+},
+{
+"name": "Meridian",
+"lat": 32.3643,
+"lon": -88.7037,
+"pop": 39661
+},
+{
+"name": "Olive Branch",
+"lat": 34.9618,
+"lon": -89.8295,
+"pop": 36010
+},
+{
+"name": "Tupelo",
+"lat": 34.2581,
+"lon": -88.7046,
+"pop": 35680
+},
+{
+"name": "Greenville",
+"lat": 33.409,
+"lon": -91.0598,
+"pop": 32156
+}
+],
+"North Carolina": [
+{
+"name": "Charlotte",
+"lat": 35.2271,
+"lon": -80.8431,
+"pop": 911311
+},
+{
+"name": "Raleigh",
+"lat": 35.7721,
+"lon": -78.6386,
+"pop": 482295
+},
+{
+"name": "Greensboro",
+"lat": 36.0726,
+"lon": -79.792,
+"pop": 285342
+},
+{
+"name": "Durham",
+"lat": 35.994,
+"lon": -78.8986,
+"pop": 257636
+},
+{
+"name": "Winston-Salem",
+"lat": 36.0999,
+"lon": -80.2442,
+"pop": 241218
+},
+{
+"name": "Fayetteville",
+"lat": 35.0527,
+"lon": -78.8784,
+"pop": 201963
+},
+{
+"name": "Cary",
+"lat": 35.7915,
+"lon": -78.7811,
+"pop": 159769
+},
+{
+"name": "Wilmington",
+"lat": 34.2356,
+"lon": -77.946,
+"pop": 115933
+},
+{
+"name": "High Point",
+"lat": 35.9557,
+"lon": -80.0053,
+"pop": 110268
+},
+{
+"name": "Asheville",
+"lat": 35.6009,
+"lon": -82.554,
+"pop": 95056
+}
+],
+"New Jersey": [
+{
+"name": "Newark",
+"lat": 40.7357,
+"lon": -74.1724,
+"pop": 281944
+},
+{
+"name": "Jersey City",
+"lat": 40.7282,
+"lon": -74.0776,
+"pop": 264290
+},
+{
+"name": "Paterson",
+"lat": 40.9168,
+"lon": -74.1718,
+"pop": 147754
+},
+{
+"name": "Elizabeth",
+"lat": 40.664,
+"lon": -74.2107,
+"pop": 129007
+},
+{
+"name": "Edison",
+"lat": 40.5187,
+"lon": -74.4121,
+"pop": 102548
+},
+{
+"name": "Trenton",
+"lat": 40.2171,
+"lon": -74.7429,
+"pop": 89620
+},
+{
+"name": "Toms River",
+"lat": 39.9537,
+"lon": -74.1979,
+"pop": 88791
+},
+{
+"name": "Clifton",
+"lat": 40.8584,
+"lon": -74.1638,
+"pop": 86334
+},
+{
+"name": "Camden",
+"lat": 39.926,
+"lon": -75.1196,
+"pop": 76119
+},
+{
+"name": "Brick",
+"lat": 40.0593,
+"lon": -74.1371,
+"pop": 76021
+}
+],
+"Ohio": [
+{
+"name": "Columbus",
+"lat": 39.9612,
+"lon": -82.9988,
+"pop": 913175
+},
+{
+"name": "Cleveland",
+"lat": 41.4995,
+"lon": -81.6954,
+"pop": 365379
+},
+{
+"name": "Cincinnati",
+"lat": 39.1271,
+"lon": -84.5144,
+"pop": 311097
+},
+{
+"name": "Toledo",
+"lat": 41.6639,
+"lon": -83.5552,
+"pop": 265638
+},
+{
+"name": "Akron",
+"lat": 41.0814,
+"lon": -81.519,
+"pop": 197542
+},
+{
+"name": "Dayton",
+"lat": 39.7589,
+"lon": -84.1916,
+"pop": 135512
+},
+{
+"name": "Parma",
+"lat": 41.4048,
+"lon": -81.7229,
+"pop": 79937
+},
+{
+"name": "Canton",
+"lat": 40.7989,
+"lon": -81.3785,
+"pop": 71885
+},
+{
+"name": "Youngstown",
+"lat": 41.0998,
+"lon": -80.6495,
+"pop": 64628
+},
+{
+"name": "Lorain",
+"lat": 41.4528,
+"lon": -82.1824,
+"pop": 63647
+}
+],
+"Oklahoma": [
+{
+"name": "Oklahoma City",
+"lat": 35.4676,
+"lon": -97.5164,
+"pop": 681054
+},
+{
+"name": "Tulsa",
+"lat": 36.154,
+"lon": -95.9928,
+"pop": 413066
+},
+{
+"name": "Norman",
+"lat": 35.2226,
+"lon": -97.4395,
+"pop": 128026
+},
+{
+"name": "Broken Arrow",
+"lat": 36.0526,
+"lon": -95.7908,
+"pop": 106563
+},
+{
+"name": "Lawton",
+"lat": 34.6087,
+"lon": -98.3903,
+"pop": 96655
+},
+{
+"name": "Edmond",
+"lat": 35.6528,
+"lon": -97.4781,
+"pop": 90092
+},
+{
+"name": "Moore",
+"lat": 35.3395,
+"lon": -97.4867,
+"pop": 60451
+},
+{
+"name": "Midwest City",
+"lat": 35.4495,
+"lon": -97.3967,
+"pop": 57249
+},
+{
+"name": "Enid",
+"lat": 36.3956,
+"lon": -97.8784,
+"pop": 51776
+},
+{
+"name": "Stillwater",
+"lat": 36.1156,
+"lon": -97.0584,
+"pop": 48967
+}
+],
+"Pennsylvania": [
+{
+"name": "Philadelphia",
+"lat": 39.9524,
+"lon": -75.1636,
+"pop": 1573916
+},
+{
+"name": "Pittsburgh",
+"lat": 40.4406,
+"lon": -79.9959,
+"pop": 304391
+},
+{
+"name": "Allentown",
+"lat": 40.6084,
+"lon": -75.4902,
+"pop": 120207
+},
+{
+"name": "Erie",
+"lat": 42.1292,
+"lon": -80.0851,
+"pop": 99475
+},
+{
+"name": "Reading",
+"lat": 40.3357,
+"lon": -75.9269,
+"pop": 87879
+},
+{
+"name": "Scranton",
+"lat": 41.4092,
+"lon": -75.6649,
+"pop": 77118
+},
+{
+"name": "Bethlehem",
+"lat": 40.6259,
+"lon": -75.3705,
+"pop": 74892
+},
+{
+"name": "Bensalem",
+"lat": 40.1046,
+"lon": -74.9513,
+"pop": 60427
+},
+{
+"name": "Lancaster",
+"lat": 40.0379,
+"lon": -76.3055,
+"pop": 59339
+},
+{
+"name": "Abington",
+"lat": 40.1207,
+"lon": -75.1179,
+"pop": 55310
+}
+],
+"South Carolina": [
+{
+"name": "Columbia",
+"lat": 34.0007,
+"lon": -81.0348,
+"pop": 142416
+},
+{
+"name": "Charleston",
+"lat": 32.7763,
+"lon": -79.9327,
+"pop": 132609
+},
+{
+"name": "North Charleston",
+"lat": 32.8546,
+"lon": -79.9748,
+"pop": 108304
+},
+{
+"name": "Mount Pleasant",
+"lat": 32.7941,
+"lon": -79.8626,
+"pop": 81317
+},
+{
+"name": "Rock Hill",
+"lat": 34.9249,
+"lon": -81.0251,
+"pop": 71548
+},
+{
+"name": "Greenville",
+"lat": 34.8526,
+"lon": -82.394,
+"pop": 64579
+},
+{
+"name": "Summerville",
+"lat": 33.0185,
+"lon": -80.1757,
+"pop": 48848
+},
+{
+"name": "Sumter",
+"lat": 33.9204,
+"lon": -80.3415,
+"pop": 40816
+},
+{
+"name": "Goose Creek",
+"lat": 32.981,
+"lon": -80.0326,
+"pop": 40633
+},
+{
+"name": "Hilton Head Island",
+"lat": 32.1938,
+"lon": -80.7382,
+"pop": 40512
+}
+],
+"Texas": [
+{
+"name": "Houston",
+"lat": 29.7633,
+"lon": -95.3633,
+"pop": 2314157
+},
+{
+"name": "San Antonio",
+"lat": 29.4241,
+"lon": -98.4936,
+"pop": 1526656
+},
+{
+"name": "Dallas",
+"lat": 32.7831,
+"lon": -96.8067,
+"pop": 1326087
+},
+{
+"name": "Fort Worth",
+"lat": 32.7254,
+"lon": -97.3208,
+"pop": 1008106
+},
+{
+"name": "Austin",
+"lat": 30.2672,
+"lon": -97.7431,
+"pop": 974447
+},
+{
+"name": "El Paso",
+"lat": 31.7587,
+"lon": -106.4869,
+"pop": 678815
+},
+{
+"name": "Arlington",
+"lat": 32.7357,
+"lon": -97.1081,
+"pop": 388125
+},
+{
+"name": "Corpus Christi",
+"lat": 27.8006,
+"lon": -97.3964,
+"pop": 316239
+},
+{
+"name": "Plano",
+"lat": 33.0198,
+"lon": -96.6989,
+"pop": 283558
+},
+{
+"name": "Laredo",
+"lat": 27.5064,
+"lon": -99.5075,
+"pop": 256153
+}
+],
+"West Virginia": [
+{
+"name": "Huntington",
+"lat": 38.4192,
+"lon": -82.4451,
+"pop": 48638
+},
+{
+"name": "Charleston",
+"lat": 38.3498,
+"lon": -81.6326,
+"pop": 46838
+},
+{
+"name": "Parkersburg",
+"lat": 39.2667,
+"lon": -81.5615,
+"pop": 30991
+},
+{
+"name": "Morgantown",
+"lat": 39.6295,
+"lon": -79.9559,
+"pop": 30708
+},
+{
+"name": "Wheeling",
+"lat": 40.064,
+"lon": -80.7209,
+"pop": 27648
+},
+{
+"name": "Weirton Heights",
+"lat": 40.4084,
+"lon": -80.5392,
+"pop": 19450
+},
+{
+"name": "Weirton",
+"lat": 40.419,
+"lon": -80.5895,
+"pop": 19175
+},
+{
+"name": "Fairmont",
+"lat": 39.4851,
+"lon": -80.1426,
+"pop": 18733
+},
+{
+"name": "Martinsburg",
+"lat": 39.4562,
+"lon": -77.9639,
+"pop": 17700
+},
+{
+"name": "Beckley",
+"lat": 37.7782,
+"lon": -81.1882,
+"pop": 17056
+}
+],
+"Massachusetts": [
+{
+"name": "Boston",
+"lat": 42.3584,
+"lon": -71.0598,
+"pop": 653833
+},
+{
+"name": "Worcester",
+"lat": 42.2626,
+"lon": -71.8023,
+"pop": 206518
+},
+{
+"name": "Springfield",
+"lat": 42.1015,
+"lon": -72.5898,
+"pop": 154341
+},
+{
+"name": "Lowell",
+"lat": 42.6334,
+"lon": -71.3162,
+"pop": 110699
+},
+{
+"name": "Cambridge",
+"lat": 42.3751,
+"lon": -71.1056,
+"pop": 110402
+},
+{
+"name": "New Bedford",
+"lat": 41.6353,
+"lon": -70.927,
+"pop": 101079
+},
+{
+"name": "Dorchester",
+"lat": 42.2973,
+"lon": -71.0745,
+"pop": 97826
+},
+{
+"name": "Brockton",
+"lat": 42.0834,
+"lon": -71.0184,
+"pop": 95314
+},
+{
+"name": "Fall River",
+"lat": 41.7015,
+"lon": -71.1551,
+"pop": 94000
+},
+{
+"name": "Quincy",
+"lat": 42.2529,
+"lon": -71.0023,
+"pop": 93618
+}
+],
+"Connecticut": [
+{
+"name": "Bridgeport",
+"lat": 41.1792,
+"lon": -73.1894,
+"pop": 147629
+},
+{
+"name": "New Haven",
+"lat": 41.3081,
+"lon": -72.9282,
+"pop": 130322
+},
+{
+"name": "Stamford",
+"lat": 41.0534,
+"lon": -73.5387,
+"pop": 128874
+},
+{
+"name": "North Stamford",
+"lat": 41.1382,
+"lon": -73.5435,
+"pop": 121230
+},
+{
+"name": "Hartford",
+"lat": 41.7637,
+"lon": -72.6851,
+"pop": 121054
+},
+{
+"name": "Waterbury",
+"lat": 41.5581,
+"lon": -73.0515,
+"pop": 108802
+},
+{
+"name": "Norwalk",
+"lat": 41.1176,
+"lon": -73.4079,
+"pop": 88485
+},
+{
+"name": "Danbury",
+"lat": 41.3948,
+"lon": -73.454,
+"pop": 84657
+},
+{
+"name": "East Norwalk",
+"lat": 41.1056,
+"lon": -73.3984,
+"pop": 84530
+},
+{
+"name": "New Britain",
+"lat": 41.6612,
+"lon": -72.7795,
+"pop": 72808
+}
+],
+"Michigan": [
+{
+"name": "Detroit",
+"lat": 42.3314,
+"lon": -83.0457,
+"pop": 645705
+},
+{
+"name": "Grand Rapids",
+"lat": 42.9634,
+"lon": -85.6681,
+"pop": 195097
+},
+{
+"name": "Warren",
+"lat": 42.4904,
+"lon": -83.013,
+"pop": 134056
+},
+{
+"name": "Sterling Heights",
+"lat": 42.5803,
+"lon": -83.0302,
+"pop": 132052
+},
+{
+"name": "Ann Arbor",
+"lat": 42.2776,
+"lon": -83.7409,
+"pop": 117070
+},
+{
+"name": "Lansing",
+"lat": 42.7325,
+"lon": -84.5555,
+"pop": 112644
+},
+{
+"name": "Clinton Township",
+"lat": 42.587,
+"lon": -82.9199,
+"pop": 99753
+},
+{
+"name": "Flint",
+"lat": 43.0125,
+"lon": -83.6875,
+"pop": 98310
+},
+{
+"name": "Dearborn",
+"lat": 42.3223,
+"lon": -83.1763,
+"pop": 95171
+},
+{
+"name": "Livonia",
+"lat": 42.3684,
+"lon": -83.3527,
+"pop": 94635
+}
+],
+"Iowa": [
+{
+"name": "Des Moines",
+"lat": 41.6005,
+"lon": -93.6091,
+"pop": 214133
+},
+{
+"name": "Cedar Rapids",
+"lat": 42.0083,
+"lon": -91.6441,
+"pop": 130405
+},
+{
+"name": "Davenport",
+"lat": 41.5236,
+"lon": -90.5776,
+"pop": 102582
+},
+{
+"name": "Sioux City",
+"lat": 42.5,
+"lon": -96.4003,
+"pop": 82821
+},
+{
+"name": "Iowa City",
+"lat": 41.6611,
+"lon": -91.5302,
+"pop": 74220
+},
+{
+"name": "Waterloo",
+"lat": 42.4928,
+"lon": -92.343,
+"pop": 68460
+},
+{
+"name": "Ames",
+"lat": 42.0347,
+"lon": -93.6199,
+"pop": 65060
+},
+{
+"name": "West Des Moines",
+"lat": 41.5772,
+"lon": -93.7113,
+"pop": 64113
+},
+{
+"name": "Council Bluffs",
+"lat": 41.2619,
+"lon": -95.8608,
+"pop": 62597
+},
+{
+"name": "Dubuque",
+"lat": 42.5006,
+"lon": -90.6646,
+"pop": 58799
+}
+],
+"Maine": [
+{
+"name": "Portland",
+"lat": 43.6574,
+"lon": -70.2589,
+"pop": 66881
+},
+{
+"name": "Lewiston",
+"lat": 44.1003,
+"lon": -70.2148,
+"pop": 36202
+},
+{
+"name": "Bangor",
+"lat": 44.7988,
+"lon": -68.7726,
+"pop": 32391
+},
+{
+"name": "West Scarborough",
+"lat": 43.5704,
+"lon": -70.3878,
+"pop": 27706
+},
+{
+"name": "South Portland",
+"lat": 43.6415,
+"lon": -70.2409,
+"pop": 25556
+},
+{
+"name": "South Portland Gardens",
+"lat": 43.639,
+"lon": -70.3153,
+"pop": 23893
+},
+{
+"name": "Auburn",
+"lat": 44.0979,
+"lon": -70.2312,
+"pop": 22871
+},
+{
+"name": "Biddeford",
+"lat": 43.4926,
+"lon": -70.4534,
+"pop": 21282
+},
+{
+"name": "Sanford",
+"lat": 43.4393,
+"lon": -70.7742,
+"pop": 20893
+},
+{
+"name": "Saco",
+"lat": 43.5009,
+"lon": -70.4428,
+"pop": 19078
+}
+],
+"Minnesota": [
+{
+"name": "Minneapolis",
+"lat": 44.98,
+"lon": -93.2638,
+"pop": 410939
+},
+{
+"name": "Saint Paul",
+"lat": 44.9444,
+"lon": -93.0933,
+"pop": 303176
+},
+{
+"name": "Rochester",
+"lat": 44.0216,
+"lon": -92.4699,
+"pop": 112225
+},
+{
+"name": "Bloomington",
+"lat": 44.8408,
+"lon": -93.2983,
+"pop": 86435
+},
+{
+"name": "Duluth",
+"lat": 46.7833,
+"lon": -92.1066,
+"pop": 86110
+},
+{
+"name": "Brooklyn Park",
+"lat": 45.0941,
+"lon": -93.3563,
+"pop": 79149
+},
+{
+"name": "Plymouth",
+"lat": 45.0105,
+"lon": -93.4555,
+"pop": 75907
+},
+{
+"name": "Maple Grove",
+"lat": 45.0725,
+"lon": -93.4558,
+"pop": 68385
+},
+{
+"name": "Woodbury",
+"lat": 44.9239,
+"lon": -92.9594,
+"pop": 67855
+},
+{
+"name": "Eagan",
+"lat": 44.8041,
+"lon": -93.1669,
+"pop": 66286
+}
+],
+"North Dakota": [
+{
+"name": "Fargo",
+"lat": 46.8772,
+"lon": -96.7898,
+"pop": 118523
+},
+{
+"name": "Bismarck",
+"lat": 46.8083,
+"lon": -100.7837,
+"pop": 75092
+},
+{
+"name": "Grand Forks",
+"lat": 47.9253,
+"lon": -97.0328,
+"pop": 57011
+},
+{
+"name": "Minot",
+"lat": 48.2325,
+"lon": -101.2963,
+"pop": 49450
+},
+{
+"name": "West Fargo",
+"lat": 46.875,
+"lon": -96.9004,
+"pop": 33597
+},
+{
+"name": "Williston",
+"lat": 48.147,
+"lon": -103.618,
+"pop": 26977
+},
+{
+"name": "Dickinson",
+"lat": 46.8792,
+"lon": -102.7896,
+"pop": 23765
+},
+{
+"name": "Mandan",
+"lat": 46.8267,
+"lon": -100.8896,
+"pop": 21382
+},
+{
+"name": "Jamestown",
+"lat": 46.9105,
+"lon": -98.7084,
+"pop": 15422
+}
+],
+"Nebraska": [
+{
+"name": "Omaha",
+"lat": 41.2563,
+"lon": -95.9404,
+"pop": 486051
+},
+{
+"name": "Lincoln",
+"lat": 40.8,
+"lon": -96.667,
+"pop": 294757
+},
+{
+"name": "Bellevue",
+"lat": 41.1367,
+"lon": -95.8908,
+"pop": 55510
+},
+{
+"name": "Grand Island",
+"lat": 40.925,
+"lon": -98.342,
+"pop": 51440
+},
+{
+"name": "Kearney",
+"lat": 40.6995,
+"lon": -99.0815,
+"pop": 33021
+},
+{
+"name": "Fremont",
+"lat": 41.4333,
+"lon": -96.4981,
+"pop": 26474
+},
+{
+"name": "Hastings",
+"lat": 40.5861,
+"lon": -98.3884,
+"pop": 24924
+},
+{
+"name": "Norfolk",
+"lat": 42.0283,
+"lon": -97.417,
+"pop": 24366
+},
+{
+"name": "North Platte",
+"lat": 41.1239,
+"lon": -100.7654,
+"pop": 24194
+},
+{
+"name": "Columbus",
+"lat": 41.4297,
+"lon": -97.3684,
+"pop": 22797
+}
+],
+"New Hampshire": [
+{
+"name": "Manchester",
+"lat": 42.9956,
+"lon": -71.4548,
+"pop": 110229
+},
+{
+"name": "Nashua",
+"lat": 42.7654,
+"lon": -71.4676,
+"pop": 87970
+},
+{
+"name": "Concord",
+"lat": 43.2081,
+"lon": -71.5376,
+"pop": 43976
+},
+{
+"name": "East Concord",
+"lat": 43.242,
+"lon": -71.5381,
+"pop": 42605
+},
+{
+"name": "Derry Village",
+"lat": 42.8918,
+"lon": -71.312,
+"pop": 34539
+},
+{
+"name": "Dover",
+"lat": 43.1979,
+"lon": -70.8737,
+"pop": 30880
+},
+{
+"name": "Rochester",
+"lat": 43.3045,
+"lon": -70.9756,
+"pop": 30038
+},
+{
+"name": "Salem",
+"lat": 42.7884,
+"lon": -71.2009,
+"pop": 29549
+},
+{
+"name": "Merrimack",
+"lat": 42.8651,
+"lon": -71.4934,
+"pop": 26726
+},
+{
+"name": "Keene",
+"lat": 42.9337,
+"lon": -72.2781,
+"pop": 23265
+}
+],
+"New York": [
+{
+"name": "New York City",
+"lat": 40.7143,
+"lon": -74.006,
+"pop": 8804190
+},
+{
+"name": "Brooklyn",
+"lat": 40.6501,
+"lon": -73.9496,
+"pop": 2736074
+},
+{
+"name": "Queens",
+"lat": 40.6815,
+"lon": -73.8365,
+"pop": 2316841
+},
+{
+"name": "Manhattan",
+"lat": 40.7834,
+"lon": -73.9663,
+"pop": 1487536
+},
+{
+"name": "The Bronx",
+"lat": 40.8499,
+"lon": -73.8664,
+"pop": 1385108
+},
+{
+"name": "Staten Island",
+"lat": 40.5623,
+"lon": -74.1399,
+"pop": 468730
+},
+{
+"name": "Buffalo",
+"lat": 42.8865,
+"lon": -78.8784,
+"pop": 258071
+},
+{
+"name": "Rochester",
+"lat": 43.1548,
+"lon": -77.6156,
+"pop": 209802
+},
+{
+"name": "Yonkers",
+"lat": 40.9304,
+"lon": -73.8979,
+"pop": 201116
+},
+{
+"name": "Syracuse",
+"lat": 43.0481,
+"lon": -76.1474,
+"pop": 144142
+}
+],
+"Rhode Island": [
+{
+"name": "Providence",
+"lat": 41.824,
+"lon": -71.4128,
+"pop": 190934
+},
+{
+"name": "Warwick",
+"lat": 41.7001,
+"lon": -71.4162,
+"pop": 81699
+},
+{
+"name": "Pawtucket",
+"lat": 41.8787,
+"lon": -71.3826,
+"pop": 71591
+},
+{
+"name": "East Providence",
+"lat": 41.8137,
+"lon": -71.3701,
+"pop": 47408
+},
+{
+"name": "Woonsocket",
+"lat": 42.0029,
+"lon": -71.5148,
+"pop": 41475
+},
+{
+"name": "Coventry",
+"lat": 41.7001,
+"lon": -71.6828,
+"pop": 35525
+},
+{
+"name": "Cumberland",
+"lat": 41.9668,
+"lon": -71.4328,
+"pop": 34843
+},
+{
+"name": "South Kingstown",
+"lat": 41.4472,
+"lon": -71.5249,
+"pop": 30826
+},
+{
+"name": "West Warwick",
+"lat": 41.6969,
+"lon": -71.5219,
+"pop": 30146
+},
+{
+"name": "North Kingstown",
+"lat": 41.5501,
+"lon": -71.4662,
+"pop": 28042
+}
+],
+"South Dakota": [
+{
+"name": "Sioux Falls",
+"lat": 43.5437,
+"lon": -96.728,
+"pop": 171544
+},
+{
+"name": "Rapid City",
+"lat": 44.0805,
+"lon": -103.231,
+"pop": 73569
+},
+{
+"name": "Aberdeen",
+"lat": 45.4647,
+"lon": -98.4865,
+"pop": 28102
+},
+{
+"name": "Brookings",
+"lat": 44.3114,
+"lon": -96.7984,
+"pop": 23657
+},
+{
+"name": "Watertown",
+"lat": 44.8994,
+"lon": -97.1151,
+"pop": 22073
+},
+{
+"name": "Mitchell",
+"lat": 43.7094,
+"lon": -98.0298,
+"pop": 15669
+}
+],
+"Vermont": [
+{
+"name": "Burlington",
+"lat": 44.4759,
+"lon": -73.2121,
+"pop": 42452
+},
+{
+"name": "South Burlington",
+"lat": 44.467,
+"lon": -73.171,
+"pop": 18791
+},
+{
+"name": "Colchester",
+"lat": 44.5439,
+"lon": -73.1479,
+"pop": 16986
+},
+{
+"name": "Rutland",
+"lat": 43.6106,
+"lon": -72.9726,
+"pop": 15824
+}
+],
+"Wisconsin": [
+{
+"name": "Milwaukee",
+"lat": 43.0389,
+"lon": -87.9065,
+"pop": 563531
+},
+{
+"name": "Madison",
+"lat": 43.0731,
+"lon": -89.4012,
+"pop": 280305
+},
+{
+"name": "Green Bay",
+"lat": 44.5192,
+"lon": -88.0198,
+"pop": 105207
+},
+{
+"name": "Kenosha",
+"lat": 42.5847,
+"lon": -87.8212,
+"pop": 99858
+},
+{
+"name": "Racine",
+"lat": 42.7261,
+"lon": -87.7828,
+"pop": 77742
+},
+{
+"name": "Appleton",
+"lat": 44.2619,
+"lon": -88.4154,
+"pop": 74139
+},
+{
+"name": "Waukesha",
+"lat": 43.0117,
+"lon": -88.2315,
+"pop": 71970
+},
+{
+"name": "Eau Claire",
+"lat": 44.8113,
+"lon": -91.4985,
+"pop": 67778
+},
+{
+"name": "Oshkosh",
+"lat": 44.0247,
+"lon": -88.5426,
+"pop": 66555
+},
+{
+"name": "Janesville",
+"lat": 42.6828,
+"lon": -89.0187,
+"pop": 64123
+}
+],
+"California": [
+{
+"name": "Los Angeles",
+"lat": 34.0522,
+"lon": -118.2437,
+"pop": 3820914
+},
+{
+"name": "San Diego",
+"lat": 32.7157,
+"lon": -117.1647,
+"pop": 1404452
+},
+{
+"name": "San Jose",
+"lat": 37.3394,
+"lon": -121.895,
+"pop": 997368
+},
+{
+"name": "San Francisco",
+"lat": 37.7749,
+"lon": -122.4194,
+"pop": 827526
+},
+{
+"name": "Fresno",
+"lat": 36.7477,
+"lon": -119.7724,
+"pop": 542107
+},
+{
+"name": "Sacramento",
+"lat": 38.5816,
+"lon": -121.4944,
+"pop": 524943
+},
+{
+"name": "Long Beach",
+"lat": 33.767,
+"lon": -118.1892,
+"pop": 474140
+},
+{
+"name": "Oakland",
+"lat": 37.8044,
+"lon": -122.2708,
+"pop": 419267
+},
+{
+"name": "Bakersfield",
+"lat": 35.3733,
+"lon": -119.0187,
+"pop": 373640
+},
+{
+"name": "Anaheim",
+"lat": 33.8353,
+"lon": -117.9145,
+"pop": 350742
+}
+],
+"Arizona": [
+{
+"name": "Phoenix",
+"lat": 33.4484,
+"lon": -112.074,
+"pop": 1650070
+},
+{
+"name": "Tucson",
+"lat": 32.2217,
+"lon": -110.9265,
+"pop": 542629
+},
+{
+"name": "Mesa",
+"lat": 33.4223,
+"lon": -111.8226,
+"pop": 471825
+},
+{
+"name": "Chandler",
+"lat": 33.3062,
+"lon": -111.8413,
+"pop": 260828
+},
+{
+"name": "Gilbert",
+"lat": 33.3528,
+"lon": -111.789,
+"pop": 247542
+},
+{
+"name": "Glendale",
+"lat": 33.5386,
+"lon": -112.186,
+"pop": 240126
+},
+{
+"name": "Scottsdale",
+"lat": 33.5092,
+"lon": -111.899,
+"pop": 236839
+},
+{
+"name": "Peoria",
+"lat": 33.5806,
+"lon": -112.2374,
+"pop": 190985
+},
+{
+"name": "Tempe",
+"lat": 33.4148,
+"lon": -111.9093,
+"pop": 175826
+},
+{
+"name": "Tempe Junction",
+"lat": 33.4142,
+"lon": -111.9435,
+"pop": 158368
+}
+],
+"Colorado": [
+{
+"name": "Denver",
+"lat": 39.7392,
+"lon": -104.9847,
+"pop": 729019
+},
+{
+"name": "Colorado Springs",
+"lat": 38.8339,
+"lon": -104.8214,
+"pop": 456568
+},
+{
+"name": "Aurora",
+"lat": 39.7294,
+"lon": -104.8319,
+"pop": 359407
+},
+{
+"name": "Fort Collins",
+"lat": 40.5853,
+"lon": -105.0844,
+"pop": 170924
+},
+{
+"name": "Lakewood",
+"lat": 39.7047,
+"lon": -105.0814,
+"pop": 152597
+},
+{
+"name": "Thornton",
+"lat": 39.868,
+"lon": -104.9719,
+"pop": 133451
+},
+{
+"name": "Westminster",
+"lat": 39.8366,
+"lon": -105.0372,
+"pop": 116317
+},
+{
+"name": "Arvada",
+"lat": 39.8028,
+"lon": -105.0875,
+"pop": 115368
+},
+{
+"name": "Centennial",
+"lat": 39.5792,
+"lon": -104.8769,
+"pop": 109741
+},
+{
+"name": "Pueblo",
+"lat": 38.2544,
+"lon": -104.6091,
+"pop": 109412
+}
+],
+"New Mexico": [
+{
+"name": "Albuquerque",
+"lat": 35.0845,
+"lon": -106.6511,
+"pop": 564559
+},
+{
+"name": "Las Cruces",
+"lat": 32.3123,
+"lon": -106.7783,
+"pop": 101643
+},
+{
+"name": "Rio Rancho",
+"lat": 35.2334,
+"lon": -106.6645,
+"pop": 87521
+},
+{
+"name": "Enchanted Hills",
+"lat": 35.3368,
+"lon": -106.593,
+"pop": 87521
+},
+{
+"name": "Santa Fe",
+"lat": 35.687,
+"lon": -105.9378,
+"pop": 87505
+},
+{
+"name": "Roswell",
+"lat": 33.3944,
+"lon": -104.5249,
+"pop": 48544
+},
+{
+"name": "Farmington",
+"lat": 36.7281,
+"lon": -108.2187,
+"pop": 42871
+},
+{
+"name": "South Valley",
+"lat": 35.01,
+"lon": -106.6781,
+"pop": 40976
+},
+{
+"name": "Clovis",
+"lat": 34.4048,
+"lon": -103.2052,
+"pop": 39480
+},
+{
+"name": "Hobbs",
+"lat": 32.7026,
+"lon": -103.136,
+"pop": 38416
+}
+],
+"Nevada": [
+{
+"name": "Las Vegas",
+"lat": 36.175,
+"lon": -115.1372,
+"pop": 641903
+},
+{
+"name": "Henderson",
+"lat": 36.0397,
+"lon": -114.9819,
+"pop": 285667
+},
+{
+"name": "Reno",
+"lat": 39.5296,
+"lon": -119.8138,
+"pop": 264165
+},
+{
+"name": "North Las Vegas",
+"lat": 36.1989,
+"lon": -115.1175,
+"pop": 234807
+},
+{
+"name": "Paradise",
+"lat": 36.0972,
+"lon": -115.1467,
+"pop": 223167
+},
+{
+"name": "Sunrise Manor",
+"lat": 36.2111,
+"lon": -115.0731,
+"pop": 189372
+},
+{
+"name": "Spring Valley",
+"lat": 36.108,
+"lon": -115.245,
+"pop": 178395
+},
+{
+"name": "Enterprise",
+"lat": 36.0252,
+"lon": -115.2419,
+"pop": 108481
+},
+{
+"name": "Sparks",
+"lat": 39.5349,
+"lon": -119.7527,
+"pop": 96094
+},
+{
+"name": "Carson City",
+"lat": 39.1638,
+"lon": -119.7674,
+"pop": 58639
+}
+],
+"Utah": [
+{
+"name": "Salt Lake City",
+"lat": 40.7608,
+"lon": -111.8911,
+"pop": 215548
+},
+{
+"name": "West Valley City",
+"lat": 40.6916,
+"lon": -112.0011,
+"pop": 136208
+},
+{
+"name": "Provo",
+"lat": 40.2338,
+"lon": -111.6585,
+"pop": 115162
+},
+{
+"name": "West Jordan",
+"lat": 40.6097,
+"lon": -111.9391,
+"pop": 111946
+},
+{
+"name": "Orem",
+"lat": 40.2969,
+"lon": -111.6946,
+"pop": 94457
+},
+{
+"name": "Sandy",
+"lat": 40.5916,
+"lon": -111.8841,
+"pop": 87461
+},
+{
+"name": "Ogden",
+"lat": 41.223,
+"lon": -111.9738,
+"pop": 85444
+},
+{
+"name": "Layton",
+"lat": 41.0602,
+"lon": -111.9711,
+"pop": 74143
+},
+{
+"name": "Saint George",
+"lat": 37.1041,
+"lon": -113.5841,
+"pop": 72897
+},
+{
+"name": "South Jordan",
+"lat": 40.5622,
+"lon": -111.9297,
+"pop": 66648
+}
+],
+"Alaska": [
+{
+"name": "Anchorage",
+"lat": 61.2181,
+"lon": -149.9003,
+"pop": 289600
+},
+{
+"name": "Fairbanks",
+"lat": 64.8378,
+"lon": -147.7164,
+"pop": 32325
+},
+{
+"name": "Juneau",
+"lat": 58.3019,
+"lon": -134.4197,
+"pop": 31555
+},
+{
+"name": "Eagle River",
+"lat": 61.3214,
+"lon": -149.5678,
+"pop": 24793
+},
+{
+"name": "Badger",
+"lat": 64.8,
+"lon": -147.5333,
+"pop": 19482
+}
+],
+"Idaho": [
+{
+"name": "Boise",
+"lat": 43.6135,
+"lon": -116.2035,
+"pop": 235684
+},
+{
+"name": "Meridian",
+"lat": 43.6121,
+"lon": -116.3915,
+"pop": 90739
+},
+{
+"name": "Nampa",
+"lat": 43.5407,
+"lon": -116.5635,
+"pop": 89839
+},
+{
+"name": "Idaho Falls",
+"lat": 43.4666,
+"lon": -112.0341,
+"pop": 59184
+},
+{
+"name": "Pocatello",
+"lat": 42.8713,
+"lon": -112.4455,
+"pop": 54441
+},
+{
+"name": "Caldwell",
+"lat": 43.6629,
+"lon": -116.6874,
+"pop": 51686
+},
+{
+"name": "Coeur d'Alene",
+"lat": 47.6777,
+"lon": -116.7805,
+"pop": 49122
+},
+{
+"name": "Twin Falls",
+"lat": 42.563,
+"lon": -114.4609,
+"pop": 47468
+},
+{
+"name": "Lewiston",
+"lat": 46.4166,
+"lon": -117.0177,
+"pop": 32544
+},
+{
+"name": "Lewiston Orchards",
+"lat": 46.3804,
+"lon": -116.9754,
+"pop": 31422
+}
+],
+"Montana": [
+{
+"name": "Billings",
+"lat": 45.7833,
+"lon": -108.5007,
+"pop": 117116
+},
+{
+"name": "Missoula",
+"lat": 46.8721,
+"lon": -113.994,
+"pop": 71022
+},
+{
+"name": "Great Falls",
+"lat": 47.5002,
+"lon": -111.3008,
+"pop": 59638
+},
+{
+"name": "Bozeman",
+"lat": 45.6797,
+"lon": -111.0386,
+"pop": 43405
+},
+{
+"name": "Butte",
+"lat": 46.0038,
+"lon": -112.5347,
+"pop": 34190
+},
+{
+"name": "Helena",
+"lat": 46.5927,
+"lon": -112.0361,
+"pop": 32091
+},
+{
+"name": "Kalispell",
+"lat": 48.1958,
+"lon": -114.3129,
+"pop": 22052
+}
+],
+"Oregon": [
+{
+"name": "Portland",
+"lat": 45.5234,
+"lon": -122.6762,
+"pop": 652503
+},
+{
+"name": "Eugene",
+"lat": 44.0521,
+"lon": -123.0867,
+"pop": 176654
+},
+{
+"name": "Salem",
+"lat": 44.9429,
+"lon": -123.0351,
+"pop": 175535
+},
+{
+"name": "Gresham",
+"lat": 45.4982,
+"lon": -122.4315,
+"pop": 110553
+},
+{
+"name": "Hillsboro",
+"lat": 45.5229,
+"lon": -122.9898,
+"pop": 102347
+},
+{
+"name": "Beaverton",
+"lat": 45.4871,
+"lon": -122.8037,
+"pop": 96577
+},
+{
+"name": "Bend",
+"lat": 44.0582,
+"lon": -121.3153,
+"pop": 87014
+},
+{
+"name": "Medford",
+"lat": 42.3265,
+"lon": -122.8756,
+"pop": 79805
+},
+{
+"name": "Springfield",
+"lat": 44.0462,
+"lon": -123.022,
+"pop": 60870
+},
+{
+"name": "Corvallis",
+"lat": 44.5646,
+"lon": -123.262,
+"pop": 55780
+}
+],
+"Washington": [
+{
+"name": "Seattle",
+"lat": 47.6062,
+"lon": -122.3321,
+"pop": 780995
+},
+{
+"name": "Spokane",
+"lat": 47.6597,
+"lon": -117.4291,
+"pop": 229447
+},
+{
+"name": "Tacoma",
+"lat": 47.2529,
+"lon": -122.4443,
+"pop": 222906
+},
+{
+"name": "Vancouver",
+"lat": 45.6387,
+"lon": -122.6615,
+"pop": 196442
+},
+{
+"name": "Bellevue",
+"lat": 47.6104,
+"lon": -122.2007,
+"pop": 139820
+},
+{
+"name": "Kent",
+"lat": 47.3809,
+"lon": -122.2348,
+"pop": 126952
+},
+{
+"name": "Everett",
+"lat": 47.979,
+"lon": -122.2021,
+"pop": 108010
+},
+{
+"name": "Renton",
+"lat": 47.4829,
+"lon": -122.2171,
+"pop": 100242
+},
+{
+"name": "Federal Way",
+"lat": 47.3223,
+"lon": -122.3126,
+"pop": 95171
+},
+{
+"name": "Spokane Valley",
+"lat": 47.6732,
+"lon": -117.2394,
+"pop": 94919
+}
+],
+"Wyoming": [
+{
+"name": "Cheyenne",
+"lat": 41.14,
+"lon": -104.8203,
+"pop": 65132
+},
+{
+"name": "Casper",
+"lat": 42.8666,
+"lon": -106.3131,
+"pop": 60285
+},
+{
+"name": "Gillette",
+"lat": 44.2911,
+"lon": -105.5022,
+"pop": 32649
+},
+{
+"name": "Laramie",
+"lat": 41.3114,
+"lon": -105.5911,
+"pop": 32158
+},
+{
+"name": "Rock Springs",
+"lat": 41.5875,
+"lon": -109.2029,
+"pop": 23962
+},
+{
+"name": "Sheridan",
+"lat": 44.7972,
+"lon": -106.9562,
+"pop": 17873
+}
+],
+"Hawaii": [
+{
+"name": "Honolulu",
+"lat": 21.3069,
+"lon": -157.8583,
+"pop": 350964
+},
+{
+"name": "East Honolulu",
+"lat": 21.2891,
+"lon": -157.7173,
+"pop": 49914
+},
+{
+"name": "Pearl City",
+"lat": 21.3973,
+"lon": -157.9752,
+"pop": 47698
+},
+{
+"name": "Hilo",
+"lat": 19.7299,
+"lon": -155.0907,
+"pop": 43263
+},
+{
+"name": "Joint Base Pearl Harbor Hickam",
+"lat": 21.3491,
+"lon": -157.9471,
+"pop": 42184
+},
+{
+"name": "Aliamanu / Salt Lakes / Foster Village",
+"lat": 21.3602,
+"lon": -157.9184,
+"pop": 38833
+},
+{
+"name": "Kailua",
+"lat": 21.4024,
+"lon": -157.7405,
+"pop": 38635
+},
+{
+"name": "Waipahu",
+"lat": 21.3867,
+"lon": -158.0092,
+"pop": 38216
+},
+{
+"name": "Kaneohe",
+"lat": 21.3999,
+"lon": -157.7989,
+"pop": 34597
+},
+{
+"name": "Mililani Town",
+"lat": 21.4504,
+"lon": -158.015,
+"pop": 27629
+}
+]
+}
