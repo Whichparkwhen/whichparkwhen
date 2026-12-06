@@ -1,0 +1,1835 @@
+[
+ {
+  "id": "S00124",
+  "name": "Lower Wekiva River Preserve State Park",
+  "county": "Lake, Seminole",
+  "region": "Central Florida",
+  "acres": 18038.0,
+  "access": "Open-Fee Required",
+  "tagline": "Trails and natural waterways create an adventure through untouched Florida",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$3 per vehicle",
+  "alert": "",
+  "intro": "Central Florida nature exists in its purest form along 4 miles of the Wekiva River and Blackwater Creek. For thousands of years, Native Americans valued the abundance of wildlife in this area. This system of blackwater streams and wetlands provides habitat for black bears, river otters, alligators,",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Camping Equestrian",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Canoe Kayak Launch",
+   "Equestrian Trail",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "preserve",
+   "camping",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.65,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00280",
+  "name": "Wingate Creek State Park",
+  "county": "Manatee",
+  "region": "Central Florida",
+  "acres": 614.0,
+  "access": "Open-Prior Arrangement Required",
+  "tagline": "Human occupation on this site goes back thousands of years",
+  "hours": "8 a.m. to sunsetThere are no facilities located at the park",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "Located in Manatee County about 25 miles east of Bradenton, Wingate Creek consists of 614 acres of uplands including scrub, scrubby flatwoods, mesic flatwoods, and baygall and bottomland forest wetlands associated with tributary streams including the Myakka River. Wingate Creek and Johnson Creek con",
+  "experiences": [],
+  "amenities": [],
+  "tags": [
+   "manatees",
+   "call ahead / restricted"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Manatee season: Nov\u2013Mar (peak Dec\u2013Feb cold snaps)"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.7,
+   "Feb": 4.7,
+   "Mar": 4.45,
+   "Apr": 3.75,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.3,
+   "Nov": 4.25,
+   "Dec": 4.85
+  }
+ },
+ {
+  "id": "S00056",
+  "name": "Myakka River State Park",
+  "county": "Manatee, Sarasota",
+  "region": "Central Florida",
+  "acres": 37198.0,
+  "access": "Open-Fee Required",
+  "tagline": "Savor wildflower covered prairies, wild wetlands and gorgeous pinelands",
+  "hours": "8 a.m. to sunset 365 days a yearThe North Gate is only open on Saturday, Sunday and State Holidays from 8 a.m. until 5 p.m.",
+  "fees": "$6 per vehicle",
+  "alert": "Effective Oct. 28, 2025: Drinking water is temporarily unavailable at Myakka River State Park. Please remember to bring your own water. Bottled water is also av",
+  "intro": "The majestic Myakka River flows through 58 square miles of one of Florida's oldest and largest parks. In a scene reminiscent of what early Native Americans and Spanish explorers witnessed, arching palm trees and live oaks are reflected on a winding tea-colored stream. The cries of limpkins and ospre",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Camping",
+   "Camping Primitive",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Horseback Riding",
+   "Paddling",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Boat Ramp",
+   "Cabins",
+   "Campfire Circles",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Equestrian Trail",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Laundry",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station",
+   "Visitor Center"
+  ],
+  "tags": [
+   "camping",
+   "cabins",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.45,
+   "Feb": 4.45,
+   "Mar": 4.45,
+   "Apr": 4.0,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.3,
+   "Nov": 4.0,
+   "Dec": 4.6
+  }
+ },
+ {
+  "id": "S00225",
+  "name": "General James A. Van Fleet State Trail",
+  "county": "Sumter, Lake, Polk",
+  "region": "Central Florida",
+  "acres": 422.0,
+  "access": "Open-No Fee Required",
+  "tagline": "One of Florida's most rural, paved rail-trails",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee Required",
+  "alert": "",
+  "intro": "Officially designated as part of Florida's statewide system of greenways and trails and is one of Florida's most rural, paved rail-trails. Also designated as a National Recreation Trail, the Van Fleet State Trail runs through the Green Swamp, the headwaters for some of Florida's most popular paddli",
+  "experiences": [
+   "Bicycling",
+   "Horseback Riding",
+   "Picnicking",
+   "Roller Blading",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Equestrian Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Wheelchair Accessible"
+  ],
+  "tags": [
+   "trail",
+   "pet friendly",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.4,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00029",
+  "name": "Charlotte Harbor Preserve State Park",
+  "county": "Lee, Charlotte",
+  "region": "South Florida",
+  "acres": 45507.0,
+  "access": "Open-No Fee Required",
+  "tagline": "An expansive preserve of 45,507 acres protects over 100 miles of shoreline",
+  "hours": "Sunrise until sunset",
+  "fees": "No fees required",
+  "alert": "No drinking water is available in the backcountry of Charlotte Harbor Preserve State Park \u2013 be sure to bring enough water to sustain you for your hike. Mosquito",
+  "intro": "The park is composed of 45,507 acres and protects more than 100 miles of shoreline along Charlotte Harbor in Charlotte and Lee counties. It is the third largest Florida State Park. Visitors can take advantage of opportunities to hike, fish, paddle and observe wildlife in the park's many natural comm",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Walking and Running"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Canoe Kayak Launch",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Parking",
+   "Picnic Pavilion"
+  ],
+  "tags": [
+   "preserve",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.45,
+   "Feb": 4.45,
+   "Mar": 4.45,
+   "Apr": 4.0,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.3,
+   "Nov": 4.0,
+   "Dec": 4.6
+  }
+ },
+ {
+  "id": "S00101",
+  "name": "Blue Spring State Park",
+  "county": "Volusia",
+  "region": "Central Florida",
+  "acres": 2659.0,
+  "access": "Open-Fee Required",
+  "tagline": "Encounter the gentle giants we call Manatees",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "Effective April 1, 2026: The spring run at Blue Spring State Park is open to all water activities. Swimming season is from April 1 to Nov. 14. The park frequent",
+  "intro": "The refreshing 72-degree waters of Blue Spring greet visitors at this gem along the St. Johns River. Conservation measures can produce astounding results. In 1970, two years before Blue Spring State Park was established, researchers tracked 14 manatees in the spring run. By 2005, after years of park",
+  "experiences": [
+   "Birding",
+   "Boat Tours",
+   "Camping",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Scuba Diving",
+   "Snorkeling",
+   "Swimming",
+   "Tubing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Cabins",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Dump Station",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "springs",
+   "manatees",
+   "camping",
+   "cabins",
+   "RV",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "swimming",
+   "tubing",
+   "tours"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring water is ~72\u00b0F year-round: best for swimming Jun\u2013Aug when the air is hot",
+   "Manatee season: Nov\u2013Mar (peak Dec\u2013Feb cold snaps)",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early"
+  ],
+  "worst_months": [
+   "Sep",
+   "Jul"
+  ],
+  "month_scores": {
+   "Jan": 4.65,
+   "Feb": 5.0,
+   "Mar": 4.6,
+   "Apr": 4.35,
+   "May": 3.5,
+   "Jun": 3.55,
+   "Jul": 3.3,
+   "Aug": 3.3,
+   "Sep": 3.25,
+   "Oct": 4.0,
+   "Nov": 4.75,
+   "Dec": 4.65
+  }
+ },
+ {
+  "id": "S00001",
+  "name": "Addison Blockhouse Historic State Park",
+  "county": "Volusia",
+  "region": "Central Florida",
+  "acres": 148.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Historic Ruins and Rich History",
+  "hours": "This property is maintained for cultural preservation and is not open to the public.",
+  "fees": "No fee required.",
+  "alert": "",
+  "intro": "Take a step back in time and explore some of Florida's rich history found deep within the flatwoods of Volusia County, accessible from the west bank of the Tomoka River. The Addison Blockhouse, a small picturesque coquina rock ruin, is located on what was once an 18th-century plantation built by Joh",
+  "experiences": [],
+  "amenities": [
+   "Historic Site"
+  ],
+  "tags": [
+   "historic",
+   "CLOSED"
+  ],
+  "best_months": [
+   "Feb",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.0,
+   "Feb": 4.35,
+   "Mar": 4.1,
+   "Apr": 4.25,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.65,
+   "Nov": 4.25,
+   "Dec": 4.0
+  }
+ },
+ {
+  "id": "S00139",
+  "name": "Bulow Creek State Park",
+  "county": "Flagler, Volusia",
+  "region": "North Florida",
+  "acres": 5709.0,
+  "access": "Open-No Fee Required",
+  "tagline": "protects nearly 5,600 acres, more than 1,500 of which are submerged lands",
+  "hours": "8 a.m. to sunset; 365 days a year.",
+  "fees": "No entrance fee is required to enter this park. Pavilion rentals are $40 per day, plus tax.",
+  "alert": "Portions of the Bulow Woods Trail are currently closed due to storm impacts. Cleanup is still ongoing. Please use caution and avoid closed areas.",
+  "intro": "Bulow Creek protects nearly 5,600 acres, more than 1,500 of which are submerged lands. The highlight of Bulow Creek is one of the largest remaining stands of southern live oak forest along Florida's east coast. The reigning tree is the Fairchild Oak, one of the largest live oak trees in the South. F",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "paddling",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.9,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00076",
+  "name": "Tomoka State Park",
+  "county": "Volusia",
+  "region": "Central Florida",
+  "acres": 1628.0,
+  "access": "Open-Fee Required",
+  "tagline": "Native Americans once dwelled here, living off fish-filled lagoons",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$5 per vehicle",
+  "alert": "",
+  "intro": "Native Americans once dwelled here, living off fish-filled lagoons. Today, these waters are popular for canoeing, boating and fishing. Tomoka is a bird-watcher's paradise, with over 160 species sighted, especially during the spring and fall migrations. Visitors can stroll a half-mile nature trail th",
+  "experiences": [
+   "Bicycling",
+   "Boating",
+   "Camping",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Campgrounds",
+   "Interpretive Exhibit",
+   "Laundry",
+   "Meetings and Retreats",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "RV",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.2,
+   "Oct": 3.65,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00251",
+  "name": "Alafia River State Park",
+  "county": "Hillsborough",
+  "region": "Central Florida",
+  "acres": 7718.0,
+  "access": "Open-Fee Required",
+  "tagline": "The perfect place for mountain biking, hiking and horseback riding",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$5 per vehicle",
+  "alert": "Effective Aug. 5, 2026: The Gravitron bike trail at Alafia River State Park is closed for repair. All other trail areas are open.",
+  "intro": "Standing out from the relatively flat topography of Central Florida is Alafia River State Park, a reclaimed phosphate mine with some of the most radical elevation changes in the state. This makes it a hot spot for mountain bikers who traverse the scenic and challenging International Mountain Bike As",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Camping",
+   "Camping Equestrian",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Glamping",
+   "Hiking",
+   "Horseback Riding",
+   "Mountain Biking",
+   "Paddling",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Campfire Circles",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Equestrian Trail",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Mountain Bike Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.9,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00254",
+  "name": "North Peninsula State Park",
+  "county": "Volusia",
+  "region": "Central Florida",
+  "acres": 556.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Golden orange coquina sand beaches on one side and coastal marshlands on the other create a beautiful landscape",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "Almost three miles of beautiful, unspoiled Florida beach beckon visitors to this park. Bask in the sunshine, enjoy an afternoon swimming in the refreshing waters of the Atlantic Ocean or try a hand at surf fishing. During the months of May through September, marine turtles including the loggerhead,",
+  "experiences": [
+   "Birding",
+   "Fishing",
+   "Hiking",
+   "Picnicking",
+   "Shelling",
+   "Surfing",
+   "Swimming",
+   "Tours",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Canoe Kayak Launch",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "beach",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.65,
+   "Feb": 4.0,
+   "Mar": 4.45,
+   "Apr": 4.35,
+   "May": 3.35,
+   "Jun": 2.25,
+   "Jul": 1.9,
+   "Aug": 2.05,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.65
+  }
+ },
+ {
+  "id": "S00145",
+  "name": "De Leon Springs State Park",
+  "county": "Volusia",
+  "region": "Central Florida",
+  "acres": 625.0,
+  "access": "Open-Fee Required",
+  "tagline": "Over 6,000 years of cultural and natural history in one stunning location",
+  "hours": "8 a.m. until sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "Effective Sept. 30, 2026: The fishing pier, boat dock and boat ramp at De Leon Springs State Park is temporarily closed due to flooding. All boat tours are curr",
+  "intro": "Visitors enjoy a Florida experience that includes a recreational swimming area and a fascinating history. Once called Acuera, or \"Healing Waters,\" by Mayaca Indians who inhabited the area, De Leon Springs is a place to cool off in clear waters, roam trails through a lush subtropical forest that feat",
+  "experiences": [
+   "Birding",
+   "Boat Tours",
+   "Boating",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Scuba Diving",
+   "Snorkeling",
+   "Swimming",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Gardens",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Shower Station",
+   "Visitor Center"
+  ],
+  "tags": [
+   "springs",
+   "pet friendly",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring water is ~72\u00b0F year-round: best for swimming Jun\u2013Aug when the air is hot",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Sep",
+   "Jul"
+  ],
+  "month_scores": {
+   "Jan": 4.15,
+   "Feb": 4.5,
+   "Mar": 4.35,
+   "Apr": 4.35,
+   "May": 3.5,
+   "Jun": 3.55,
+   "Jul": 3.3,
+   "Aug": 3.3,
+   "Sep": 3.0,
+   "Oct": 4.0,
+   "Nov": 4.25,
+   "Dec": 4.15
+  }
+ },
+ {
+  "id": "S00273",
+  "name": "Colt Creek State Park",
+  "county": "Polk",
+  "region": "Central Florida",
+  "acres": 5067.0,
+  "access": "Open-Fee Required",
+  "tagline": "more than 5,000 acres of native Central Florida habitat",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$4 per vehicle",
+  "alert": "",
+  "intro": "Colt Creek State Park includes more than 5,000 acres of native Central Florida habitat, a place to explore the natural communities and wildlife that make our park special. Composed of large strands of longleaf pine flatwoods, lakes and winding creeks, thick cypress domes and open vistas, Colt Creek",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Camping",
+   "Camping Equestrian",
+   "Camping Primitive",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Glamping",
+   "Hiking",
+   "Horseback Riding",
+   "Paddling",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Campfire Circles",
+   "Campgrounds",
+   "Dump Station",
+   "Equestrian Trail",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "RV",
+   "Recycling",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.65,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00046",
+  "name": "Lake Griffin State Park",
+  "county": "Lake",
+  "region": "Central Florida",
+  "acres": 621.0,
+  "access": "Open-Fee Required",
+  "tagline": "Explore where wildlife thrives and a 400-year-old live oak stands proud",
+  "hours": "8 a.m. to sunset 365 days a year",
+  "fees": "$5 per vehicle",
+  "alert": "",
+  "intro": "If you're looking to relax, take a hike or go for a paddle, you've come to the right place. Our park encompasses 620 acres and allows visitors to explore in several ways. Anglers or birders may want to bring a canoe or a kayak to explore Lake Griffin's marshes. If you're not sure paddling alone is f",
+  "experiences": [
+   "Boat Tours",
+   "Camping",
+   "Fishing",
+   "Geo-Seeking",
+   "Glamping",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Boat Ramp",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Interpretive Exhibit",
+   "Laundry",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.4,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00279",
+  "name": "South Fork State Park",
+  "county": "Manatee",
+  "region": "Central Florida",
+  "acres": 1129.0,
+  "access": "Open-Prior Arrangement Required",
+  "tagline": "Best for exploring, hiking, birding, wildlife viewing, nature study and photography",
+  "hours": "Contact Lake Manatee State Park at 941-741-3028 for access information",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "South Fork is located in Manatee County about 11 miles east of the town of Parrish and consists of 1,124 acres. The park is divided in half by the southeast-to-northwest flowing South Fork of the Little Manatee River and its associated floodplain of bottomland forest. The uplands consist of scrub, s",
+  "experiences": [],
+  "amenities": [],
+  "tags": [
+   "call ahead / restricted"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.2,
+   "Feb": 4.2,
+   "Mar": 3.95,
+   "Apr": 3.75,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.3,
+   "Nov": 3.75,
+   "Dec": 4.35
+  }
+ },
+ {
+  "id": "S00024",
+  "name": "Gamble Rogers Memorial State Recreation Area at Flagler Beach",
+  "county": "Flagler",
+  "region": "North Florida",
+  "acres": 134.0,
+  "access": "Open-Fee Required",
+  "tagline": "Honor a great storyteller by making memories of your own",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$5 per vehicleCash or credit card.",
+  "alert": "Effective April 3, 2026: The main ADA accessible ramp to the beach at Gamble Rogers Memorial State Recreation Area at Flagler Beach, has been reopened. Sand has",
+  "intro": "Gamble Rogers is a small park tucked gently between the shores of the Atlantic Ocean and the Intracoastal Waterway. This 145-acre park located on barrier island is named for Florida folk singer and storyteller Gamble Rogers. Swim and play in the surf of the Atlantic Ocean, build castles in the golde",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Camping",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Shelling",
+   "Surfing",
+   "Swimming",
+   "Tours",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Boat Ramp",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Interpretive Exhibit",
+   "Laundry",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "RV",
+   "Recycling",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "beach",
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Mar",
+   "Oct",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.65,
+   "Feb": 4.0,
+   "Mar": 4.45,
+   "Apr": 4.35,
+   "May": 3.85,
+   "Jun": 2.75,
+   "Jul": 2.15,
+   "Aug": 2.3,
+   "Sep": 3.3,
+   "Oct": 4.75,
+   "Nov": 4.5,
+   "Dec": 3.65
+  }
+ },
+ {
+  "id": "S00038",
+  "name": "Hontoon Island State Park",
+  "county": "Volusia, Lake",
+  "region": "Central Florida",
+  "acres": 1654.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Accessible only by private boat or park ferry, the park offers nature and history",
+  "hours": "8 a.m. to sunset 365 days a year",
+  "fees": "No fee required",
+  "alert": "Effective Oct. 28, 2025: Ferry service to the island at Hontoon Island State Park is offered from 8 a.m. until two hours before sundown. The last ferry leaves t",
+  "intro": "Located on the St. Johns River, we welcome visitors to enjoy nature, recreation and history. Evidence of Native American habitation over thousands of years can be witnessed as visitors hike through the park. Walk through the impressive visitor center to learn more about the many inhabitants and uses",
+  "experiences": [
+   "Bicycling",
+   "Boating",
+   "Camping Boat",
+   "Camping Primitive",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Cabins",
+   "Canoe Kayak Launch",
+   "Historic Site",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "boat access only",
+   "camping",
+   "cabins",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.2,
+   "Oct": 3.65,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00009",
+  "name": "Bulow Plantation Ruins Historic State Park",
+  "county": "Flagler",
+  "region": "North Florida",
+  "acres": 148.0,
+  "access": "Open-Fee Required",
+  "tagline": "Monument to the rise and fall of sugar plantations in East Florida",
+  "hours": "9 a.m. to 5 p.m. Monday and Thursday through Sunday. Closed Tuesday and Wednesday.",
+  "fees": "$4 per vehicle, use the QR code to pay fees.",
+  "alert": "",
+  "intro": "The 150 acres of Bulow Plantation Ruins stand as a monument to the rise and fall of sugar plantations in East Florida. In 1836, the Second Seminole War swept away the prosperous Bulow Plantation where the Bulow family grew sugar cane, cotton, rice and indigo. Ruins of the former plantation, a sugar",
+  "experiences": [
+   "Bicycling",
+   "Boating",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Museum",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.55,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00190",
+  "name": "Dagny Johnson Key Largo Hammock Botanical State Park",
+  "county": "Monroe",
+  "region": "Florida Keys",
+  "acres": 2600.0,
+  "access": "Open-Fee Required",
+  "tagline": "Savor this tropical paradise with miles of shady trails through lush Florida landscape",
+  "hours": "Sunrise to sunset; 365 days a year.",
+  "fees": "$2.50 per personPlease use the honor box to pay fees. Correct change is required.",
+  "alert": "",
+  "intro": "Once slated to become a condominium development, this park contains one of the largest tracts of West Indian tropical hardwood hammock in the United States. The park is home to 84 protected species of plants and animals, including wild cotton, mahogany mistletoe and the American crocodile. Exploring",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Hiking",
+   "Mountain Biking",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Interpretive Exhibit",
+   "Mountain Bike Trail",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "keys",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Keys are packed and pricey Dec\u2013Apr; summer is hot, buggy but quiet"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.3,
+   "Apr": 3.85,
+   "May": 2.9,
+   "Jun": 2.3,
+   "Jul": 1.95,
+   "Aug": 1.95,
+   "Sep": 2.45,
+   "Oct": 3.15,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00088",
+  "name": "Lake Manatee State Park",
+  "county": "Manatee",
+  "region": "Central Florida",
+  "acres": 549.0,
+  "access": "Open-Fee Required",
+  "tagline": "There's something for everyone at this small yet amazing state park",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$5 per vehicle",
+  "alert": "Canoe and kayak rentals are not available at Lake Manatee State Park.",
+  "intro": "The park extends three miles along the south shore of its namesake, beautiful Lake Manatee. The lake was created when a dam was built across the Manatee River in the mid-1960s. Despite the park's name, visitors cannot actually see manatees at this park because the dam blocks their access to the lake",
+  "experiences": [
+   "Bicycling",
+   "Boating",
+   "Camping",
+   "Fishing",
+   "Geo-Seeking",
+   "Glamping",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Swimming"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.45,
+   "Feb": 4.45,
+   "Mar": 4.2,
+   "Apr": 3.75,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.2,
+   "Oct": 3.3,
+   "Nov": 4.0,
+   "Dec": 4.6
+  }
+ },
+ {
+  "id": "S00114",
+  "name": "Fakahatchee Strand Preserve State Park",
+  "county": "Collier",
+  "region": "South Florida",
+  "acres": 80158.0,
+  "access": "Open-Fee Required",
+  "tagline": "Our largest state park in Florida offers landscape teeming with wildlife and lush vegetation",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$3 per vehicle",
+  "alert": "",
+  "intro": "Fakahatchee Strand Preserve is the largest state park in Florida and is home to a variety of plant and animal species that can be found nowhere else in the continental U.S. The emphasis at Fakahatchee is on the preservation of its natural character. In keeping with this goal, facilities and activiti",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Canoe Kayak Launch",
+   "Historic Site",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Restroom Facilities",
+   "Visitor Center"
+  ],
+  "tags": [
+   "preserve",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.45,
+   "Feb": 4.45,
+   "Mar": 4.45,
+   "Apr": 4.0,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.3,
+   "Nov": 4.0,
+   "Dec": 4.6
+  }
+ },
+ {
+  "id": "S00045",
+  "name": "Koreshan State Park",
+  "county": "Lee",
+  "region": "South Florida",
+  "acres": 196.0,
+  "access": "Open-Fee Required",
+  "tagline": "Immerse yourself in a way of life from more than a century ago",
+  "hours": "8 a.m. to sunset; 365 days a yearOffice and Ranger Station: 9 a.m. to 5 p.m. Historic settlement: 8 a.m. to 5 p.m.",
+  "fees": "$5 per vehicle",
+  "alert": "Effective Oct. 31, 2025: The campgrounds at Koreshan State Park are temporarily closed.",
+  "intro": "Step Back in Time at Koreshan State Park. Journey into the past at the Koreshan Settlement, where history comes alive among houses and buildings dating back to the late 1800s. As you explore the preserved grounds, you'll uncover the fascinating story of the Koreshan Unity, a visionary community that",
+  "experiences": [
+   "Boating",
+   "Camping",
+   "Fishing",
+   "Geo-Seeking",
+   "Glamping",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Campfire Circles",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Laundry",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.45,
+   "Feb": 4.45,
+   "Mar": 4.2,
+   "Apr": 3.75,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.2,
+   "Oct": 3.3,
+   "Nov": 4.0,
+   "Dec": 4.6
+  }
+ },
+ {
+  "id": "S00123",
+  "name": "Ybor City Museum State Park",
+  "county": "Hillsborough",
+  "region": "Central Florida",
+  "acres": 1.0,
+  "access": "Open-Fee Required",
+  "tagline": "Discover charming Ybor City and its rich cultural history as the \"Cigar Capitol of the World\"",
+  "hours": "9 a.m. to 4 p.m.Wednesday through Sunday",
+  "fees": "$4 per person.Children ages 5 and younger admitted free.",
+  "alert": "",
+  "intro": "Don Vicente Martinez Ybor came to an area of pine scrub and swamp to build what became the \"Cigar Capital of the World.\" From the opening of the first cigar factory in 1886 until the 1930s, Ybor City flourished. This urban park is dedicated to the preservation of Ybor City's unique cultural heritage",
+  "experiences": [
+   "Picnicking",
+   "Tours",
+   "Weddings"
+  ],
+  "amenities": [
+   "Gardens",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Museum",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "historic",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.0,
+   "Feb": 4.35,
+   "Mar": 4.1,
+   "Apr": 4.25,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.4,
+   "Nov": 4.25,
+   "Dec": 4.0
+  }
+ },
+ {
+  "id": "S00037",
+  "name": "Hillsborough River State Park",
+  "county": "Hillsborough",
+  "region": "Central Florida",
+  "acres": 3319.0,
+  "access": "Open-Fee Required",
+  "tagline": "Class II rapids just a few minutes from downtown Tampa",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "Effective Oct. 16, 2026: A new bathhouse construction project in the campground's Loop 1 at Hillsborough River State Park. Visitors should be aware that constru",
+  "intro": "Just minutes from downtown Tampa, this diverse park offers a refuge from city life with seven miles of nature trails and wonderful wildlife viewing. Come visit a breathtaking oasis of natural and historical significance. Stroll along the river rapids, enjoy camping, explore historic structures, shar",
+  "experiences": [
+   "Bicycling",
+   "Camping",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Horseback Riding",
+   "Paddling",
+   "Picnicking",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Campfire Circles",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Equestrian Trail",
+   "Fort",
+   "Historic Site",
+   "Laundry",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.65,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00018",
+  "name": "Dade Battlefield Historic State Park",
+  "county": "Sumter",
+  "region": "Central Florida",
+  "acres": 121.0,
+  "access": "Open-Fee Required",
+  "tagline": "Step back in time to learn about the longest and costliest American Indian war in U.S. history",
+  "hours": "8 a.m. to sunset; 365 days a yearVisitor center open 9 a.m. to 5 p.m.",
+  "fees": "$3 per vehicle",
+  "alert": "",
+  "intro": "Visitors are drawn here for its history and to discover so much more, from ancient oaks and verdant pine flatwoods to a variety of events, programs and hands-on craft classes offered throughout the year. Established in 1921 to preserve and commemorate the site of Dade's Battle of 1835, a momentous e",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Geo-Seeking",
+   "Hiking",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Tours",
+   "Weddings"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Meetings and Retreats",
+   "Museum",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "Recycling",
+   "Restroom Facilities",
+   "Visitor Center"
+  ],
+  "tags": [
+   "historic",
+   "pet friendly",
+   "hiking",
+   "biking",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.9,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00015",
+  "name": "John Pennekamp Coral Reef State Park",
+  "county": "Monroe",
+  "region": "Florida Keys",
+  "acres": 63881.0,
+  "access": "Open-Fee Required",
+  "tagline": "Explore gorgeous coral reefs, teeming sea life and mangrove swamps",
+  "hours": "8 a.m. until sunset; 365 days a year",
+  "fees": "$8 per vehicle, plus 50 cents per person",
+  "alert": "Effective July 22, 2026: To support ongoing improvements at John Pennekamp Coral Reef State Park, some facilities and services will be temporarily unavailable o",
+  "intro": "Key Largo's John Pennekamp Coral Reef State Park is one of a kind, offering an amazing glimpse into the underwater world. Renowned for being the country's first undersea park, John Pennekamp Coral Reef State Park encompasses an impressive 70 nautical square miles. While many visitors view the park's",
+  "experiences": [
+   "Boat Tours",
+   "Boating",
+   "Camping",
+   "Camping Boat",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Scuba Diving",
+   "Snorkeling",
+   "Swimming",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Beach",
+   "Boat Ramp",
+   "Campfire Circles",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Laundry",
+   "Parking",
+   "Picnic Pavilion",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station",
+   "Visitor Center",
+   "Water Fountain"
+  ],
+  "tags": [
+   "beach",
+   "keys",
+   "camping",
+   "RV",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Keys are packed and pricey Dec\u2013Apr; summer is hot, buggy but quiet"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.05,
+   "Apr": 3.6,
+   "May": 3.4,
+   "Jun": 2.8,
+   "Jul": 2.45,
+   "Aug": 2.45,
+   "Sep": 2.45,
+   "Oct": 3.15,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ }
+]

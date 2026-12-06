@@ -1,0 +1,1460 @@
+[
+ {
+  "id": "S00260",
+  "name": "Orman House Historic State Park",
+  "county": "Franklin",
+  "region": "Panhandle",
+  "acres": 9.0,
+  "access": "Open-Fee Required",
+  "tagline": "A stately antebellum home and beautiful botanical gardens overlook a charming coastal village",
+  "hours": "9 a.m. to 5 p.m.Thursday through Monday Closed Tuesday and Wednesday",
+  "fees": "$2 per person, museum admission",
+  "alert": "Effective Jan. 14, 2026: The Chapman Botanical Gardens at Orman House Historic State Park are closed for a construction project. All other amenities are open.",
+  "intro": "Built in 1838 by Thomas Orman, this antebellum home overlooking the Apalachicola River was used for both business and social gatherings. Orman was a cotton merchant and businessman in Apalachicola from 1834 to the 1880s. He helped the tiny town become one of the Gulf Coast's most important cotton ex",
+  "experiences": [
+   "Geo-Seeking",
+   "Hiking",
+   "Picnicking",
+   "Tours",
+   "Walking and Running"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Gardens",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "historic",
+   "hiking",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00068",
+  "name": "Dr. Julian G. Bruce St. George Island State Park",
+  "county": "Franklin",
+  "region": "Panhandle",
+  "acres": 2073.0,
+  "access": "Open-Fee Required",
+  "tagline": "Glorious daytime sunshine and nighttime stargazing on St. George Island",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "Effective July 13, 2026: The campground at Dr. Julian G. Bruce St. George Island State Park is closed for renovations.",
+  "intro": "On a barrier island fronting historic Apalachicola Bay, this park offers visitors a little strip of paradise. St. George is a favorite destination for beachgoers, bird-watchers and anglers, offering spectacular Gulf of America sunsets and the best stargazing in the Panhandle. Miles of undeveloped be",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Camping",
+   "Camping Primitive",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Shelling",
+   "Star Gazing",
+   "Swimming",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Boat Ramp",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Interpretive Exhibit",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Recycling",
+   "Restroom Facilities",
+   "Shower Station",
+   "Wheelchair Accessible"
+  ],
+  "tags": [
+   "beach",
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming"
+  ],
+  "best_months": [
+   "Apr",
+   "Oct",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Dark skies: best in the dry, clear winter months"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.3,
+   "Apr": 4.35,
+   "May": 3.85,
+   "Jun": 2.6,
+   "Jul": 2.0,
+   "Aug": 2.15,
+   "Sep": 3.15,
+   "Oct": 4.6,
+   "Nov": 4.5,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00094",
+  "name": "Ponce de Leon Springs State Park",
+  "county": "Holmes, Walton",
+  "region": "Panhandle",
+  "acres": 381.0,
+  "access": "Open-Fee Required",
+  "tagline": "Visitors might regain their youth by taking a dip in the cool, clear waters of these immaculate springs",
+  "hours": "8 a.m. to sunset 365 days a year",
+  "fees": "$4 per vehicle. Please use the honor box to pay fees when ranger station not attended.",
+  "alert": "During periods of high visitation, visitors may experience long wait times to enter Ponce De Leon Springs State Park. The park frequently reaches capacity and m",
+  "intro": "This beautiful spring is named for Juan Ponce de Le\u00f3n, who led the first Spanish expedition to Florida in 1513 - as legend has it - in search of the fountain of youth. Ponce de Leon Springs' water temperature remains a constant 68 degrees Fahrenheit year-round. The main spring is a convergence of tw",
+  "experiences": [
+   "Birding",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Picnicking",
+   "Snorkeling",
+   "Swimming",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Historic Site",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "springs",
+   "historic",
+   "pet friendly",
+   "snorkel/dive",
+   "fishing",
+   "hiking",
+   "swimming"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Oct"
+  ],
+  "season_notes": [
+   "Spring water is ~72\u00b0F year-round: best for swimming Jun\u2013Aug when the air is hot",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Sep",
+   "Jul"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.35,
+   "Apr": 4.35,
+   "May": 3.85,
+   "Jun": 3.55,
+   "Jul": 3.3,
+   "Aug": 3.3,
+   "Sep": 3.25,
+   "Oct": 4.35,
+   "Nov": 4.25,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00014",
+  "name": "Constitution Convention Museum State Park",
+  "county": "Gulf",
+  "region": "Panhandle",
+  "acres": 13.0,
+  "access": "Open-Fee Required",
+  "tagline": "remarkable Florida history lives on for future generations",
+  "hours": "9 a.m. to noon and 1 to 5 p.m. Eastern time Thursday through MondayClosed Thanksgiving, Christmas and New Year's Day.",
+  "fees": "$2 per person. Children under age of 5 admitted free.",
+  "alert": "",
+  "intro": "The Constitution Convention Museum highlights Florida's first constitution, which was drafted in the town of St. Joseph. The town of St. Joseph, which lasted only nine years, was a boomtown in 1835 and competed with Apalachicola as a Gulf Coast trading port. During its short life, the city was selec",
+  "experiences": [
+   "Geo-Seeking",
+   "Tours",
+   "Weddings"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Museum",
+   "Parking"
+  ],
+  "tags": [
+   "historic",
+   "tours"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.65,
+   "Feb": 4.0,
+   "Mar": 4.1,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.25,
+   "Dec": 3.65
+  }
+ },
+ {
+  "id": "S00300",
+  "name": "Shoal River Headwaters State Park",
+  "county": "Walton",
+  "region": "Panhandle",
+  "acres": 2480.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Florida's newest state park: rolling sandy hills and floodplain forest along the Shoal River",
+  "hours": "8 a.m. to sunset 365 days a year.",
+  "fees": "$4 per car $2 per pedestrian or bicycle. Note: vehicles are not allowed on trails; parking is limited to five spaces.",
+  "alert": "",
+  "intro": "Shoal River Headwaters State Park is Florida's newest state park! Welcome to unspoiled, natural terrain in the Real Florida. The 2,480-acre park, located just west of DeFuniak Springs, comprises rolling sandy hills, mesic flatlands and floodplain forests along the tributaries of the Shoal River and",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Hiking",
+   "Picnicking",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Parking"
+  ],
+  "tags": [
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00069",
+  "name": "T.H. Stone Memorial St. Joseph Peninsula State Park",
+  "county": "Gulf",
+  "region": "Panhandle",
+  "acres": 2704.0,
+  "access": "Open-Fee Required",
+  "tagline": "A quaint beachside and bayside wildlife haven",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "",
+  "intro": "Stretching 20 miles into the blue waters of the Gulf of America, St. Joseph Peninsula is a true wildlife haven. The St. Joseph Peninsula is known for its sandy white beaches and tall dunes on the Gulf of America side and marsh on the St. Joseph Bay side. The park, teeming with wildlife, provides vit",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Camping",
+   "Camping Primitive",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Scuba Diving",
+   "Shelling",
+   "Snorkeling",
+   "Swimming",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Boat Ramp",
+   "Cabins",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "RV",
+   "Recycling",
+   "Restroom Facilities",
+   "Shower Station",
+   "Wheelchair Accessible"
+  ],
+  "tags": [
+   "beach",
+   "camping",
+   "cabins",
+   "RV",
+   "pet friendly",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.3,
+   "Apr": 4.35,
+   "May": 3.35,
+   "Jun": 2.1,
+   "Jul": 1.75,
+   "Aug": 1.9,
+   "Sep": 2.9,
+   "Oct": 4.1,
+   "Nov": 4.5,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00067",
+  "name": "St. Andrews State Park",
+  "county": "Bay",
+  "region": "Panhandle",
+  "acres": 1167.0,
+  "access": "Open-Fee Required",
+  "tagline": "Enjoy five distinct ecological landscapes in one stunning location",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$8 per vehicle",
+  "alert": "Tickets for the shuttle to Shell Island can be purchased online or at St. Andrews State Park. Credit cards are accepted.",
+  "intro": "With the Gulf of America on one side and St. Andrews Bay on the other, visitors who crave swimming, snorkeling or surfing will be more than satisfied. Theodore Tollofson evidently liked what he saw when he shipwrecked on what is now St. Andrews State Park during a 1929 hurricane. He homesteaded in h",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boat Tours",
+   "Boating",
+   "Camping",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Glamping",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Scuba Diving",
+   "Snorkeling",
+   "Surfing",
+   "Swimming",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Beach",
+   "Boat Ramp",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station",
+   "Visitor Center"
+  ],
+  "tags": [
+   "beach",
+   "camping",
+   "RV",
+   "pet friendly",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Apr",
+   "Oct",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.3,
+   "Apr": 4.35,
+   "May": 3.85,
+   "Jun": 2.6,
+   "Jul": 2.0,
+   "Aug": 2.15,
+   "Sep": 3.15,
+   "Oct": 4.6,
+   "Nov": 4.5,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00020",
+  "name": "Eden Gardens State Park",
+  "county": "Walton",
+  "region": "Panhandle",
+  "acres": 168.0,
+  "access": "Open-Fee Required",
+  "tagline": "163 acres of land that were part of the historic Wesley homestead",
+  "hours": "8 a.m. until sunset 365 days a year",
+  "fees": "$4 per vehicle. Please use the honor box to pay fees. Correct change is required.",
+  "alert": "",
+  "intro": "Eden Gardens includes 163 acres of land that were part of the historic Wesley homestead. The focal point of this park is a beautifully renovated two-story house with elegant white columns and wrap-around porch. In a setting of moss-draped live oaks, the 1897 mansion recalls a prosperous era before t",
+  "experiences": [
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Tours",
+   "Weddings"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Canoe Kayak Launch",
+   "Gardens",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Meetings and Retreats",
+   "Museum",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Water Fountain"
+  ],
+  "tags": [
+   "historic",
+   "paddling",
+   "fishing",
+   "hiking",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00247",
+  "name": "Camp Helen State Park",
+  "county": "Bay",
+  "region": "Panhandle",
+  "acres": 223.0,
+  "access": "Open-Fee Required",
+  "tagline": "one of the largest coastal dune lakes in Florida",
+  "hours": "8 a.m. to sunset; 365 days a year.",
+  "fees": "$4 per vehicle. $2 per pedestrian or bicyclist. Please use the honor box to pay fees.",
+  "alert": "Effective May 13, 2026: Kayaks are not offered for rent at Camp Helen State Park.",
+  "intro": "Camp Helen is a place where visitors can explore an environment rich in natural and cultural resources. The park is bordered by the Gulf of America and by Lake Powell, the largest coastal dune lake in Florida. This 180-acre park is for day use only. Activities include swimming, beachcombing, nature",
+  "experiences": [
+   "Birding",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Swimming",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Meetings and Retreats",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Shower Station",
+   "Visitor Center"
+  ],
+  "tags": [
+   "beach",
+   "paddling",
+   "fishing",
+   "hiking",
+   "swimming"
+  ],
+  "best_months": [
+   "Apr",
+   "Oct",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.3,
+   "Apr": 4.35,
+   "May": 3.85,
+   "Jun": 2.6,
+   "Jul": 2.0,
+   "Aug": 2.15,
+   "Sep": 3.15,
+   "Oct": 4.6,
+   "Nov": 4.5,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00033",
+  "name": "Grayton Beach State Park",
+  "county": "Walton",
+  "region": "Panhandle",
+  "acres": 2187.0,
+  "access": "Open-Fee Required",
+  "tagline": "A nationally ranked nature wonderland with something for everyone",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$5 per vehicle",
+  "alert": "Effective June 20, 2024: During high visitation, visitors may not be able to enter the Grayton Beach State Park. The park frequently reaches capacity and may te",
+  "intro": "Soaking in warm gulf breezes while relaxing on pristine Grayton Beach might be the main attraction, but that's only one aspect of this gorgeous park. Grayton Beach consistently ranks among the most beautiful and pristine beaches in the United States. Western Lake offers fishing and paddling, and tho",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Camping",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Swimming",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Boat Ramp",
+   "Cabins",
+   "Campfire Circles",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "RV",
+   "Restroom Facilities",
+   "Water Fountain"
+  ],
+  "tags": [
+   "beach",
+   "camping",
+   "cabins",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming"
+  ],
+  "best_months": [
+   "Apr",
+   "Oct",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.3,
+   "Apr": 4.35,
+   "May": 3.85,
+   "Jun": 2.6,
+   "Jul": 2.0,
+   "Aug": 2.15,
+   "Sep": 3.15,
+   "Oct": 4.6,
+   "Nov": 4.5,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00250",
+  "name": "Topsail Hill Preserve State Park",
+  "county": "Walton",
+  "region": "Panhandle",
+  "acres": 1643.0,
+  "access": "Open-Fee Required",
+  "tagline": "Enjoy gorgeous sail-like dunes rising above the emerald Gulf waters",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "Effective Sept. 16, 2026: The main beach access boardwalk at Topsail Hill Preserve State Park is temporarily closed for construction. Please utilize the designa",
+  "intro": "Topsail Hill is named for its dunes, which rise like a ship's sails over soft sand beaches and the emerald waters of the Gulf of America. Those same white quartz dunes are responsible for a rare coastal ecosystem of freshwater dune lakes that teem with aquatic wildlife. Walkers will pass through old",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Camping",
+   "Fishing",
+   "Geo-Seeking",
+   "Glamping",
+   "Hiking",
+   "Picnicking",
+   "Swimming",
+   "Tours",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Beach",
+   "Cabins",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Interpretive Exhibit",
+   "Laundry",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station",
+   "Visitor Center",
+   "Water Fountain"
+  ],
+  "tags": [
+   "beach",
+   "preserve",
+   "camping",
+   "cabins",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Apr",
+   "Oct",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.3,
+   "Apr": 4.35,
+   "May": 3.6,
+   "Jun": 2.35,
+   "Jul": 2.0,
+   "Aug": 2.15,
+   "Sep": 3.15,
+   "Oct": 4.35,
+   "Nov": 4.5,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00065",
+  "name": "Fred Gannon Rocky Bayou State Park",
+  "county": "Okaloosa",
+  "region": "Panhandle",
+  "acres": 347.0,
+  "access": "Open-Fee Required",
+  "tagline": "Breathtaking sunsets over a lazy bayou make this former WWII training site a park not to be missed",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$5 per vehicle",
+  "alert": "Effective Sept. 26, 2026: The boat ramp at Fred Gannon Rocky Bayou State Park is closed on Sept. 26 for Mattie Kelly Bay Day.",
+  "intro": "A former WWII gunnery and bombing practice range has been transformed into a stunning natural landscape shaded by longleaf pines, some over 300 years old. This beautiful park's centerpiece is Rocky Bayou, the trailing arm of Choctawhatchee Bay, popular for boating and fishing. A prime spot for saltw",
+  "experiences": [
+   "Bicycling",
+   "Boating",
+   "Camping",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Canoe Kayak Launch",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.4,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.55,
+   "Oct": 3.75,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00248",
+  "name": "Deer Lake State Park",
+  "county": "Walton",
+  "region": "Panhandle",
+  "acres": 2009.0,
+  "access": "Open-Fee Required",
+  "tagline": "A rare coastal dune lake, lush landscape and pristine beach",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "Please use the honor box; correct change is required. $3 per vehicle (2 to 8 passengers)$2 pedestrians, bicyclists, extra passengers.",
+  "alert": "Effective June 20, 2024: During high visitation, visitors may not be able to enter the Deer Lake State Park. The park frequently reaches capacity and may tempor",
+  "intro": "This park shares its name with the coastal dune lake within its boundaries. Coastal dune lakes are extremely rare worldwide, and in the United States they occur only along the Gulf Coast. Southern magnolias, golden asters, woody goldenrod and scrub oaks can be seen in this coastal dune habitat. Rare",
+  "experiences": [
+   "Birding",
+   "Fishing",
+   "Hiking",
+   "Picnicking",
+   "Swimming",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "beach",
+   "pet friendly",
+   "fishing",
+   "hiking",
+   "swimming"
+  ],
+  "best_months": [
+   "Apr",
+   "Oct",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.3,
+   "Apr": 4.35,
+   "May": 3.85,
+   "Jun": 2.6,
+   "Jul": 2.0,
+   "Aug": 2.15,
+   "Sep": 3.15,
+   "Oct": 4.6,
+   "Nov": 4.5,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00186",
+  "name": "Henderson Beach State Park",
+  "county": "Okaloosa",
+  "region": "Panhandle",
+  "acres": 251.0,
+  "access": "Open-Fee Required",
+  "tagline": "Thirty-foot white sand dunes and warm Gulf waters offer an experience like no other",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "A day-use reservation program has been implemented at Henderson Beach State Park on May 15, 2026. All visitors need a reservation to enter the park. Learn More.",
+  "intro": "Enjoy a majestic shoreline anchored by 30-foot, snow-white sand dunes where basking in the Florida sun or wading into warm gulf waters is the order of each and every day. No need to daydream \u2014 Henderson Beach makes this a reality. This protected strip of the Emerald Coast isn't just for relaxation.",
+  "experiences": [
+   "Bicycling",
+   "Camping",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Picnicking",
+   "Swimming",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Campfire Circles",
+   "Campgrounds",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station",
+   "Wheelchair Accessible"
+  ],
+  "tags": [
+   "beach",
+   "camping",
+   "RV",
+   "pet friendly",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming"
+  ],
+  "best_months": [
+   "Feb",
+   "Oct",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.05,
+   "Apr": 4.1,
+   "May": 3.85,
+   "Jun": 2.6,
+   "Jul": 2.0,
+   "Aug": 2.15,
+   "Sep": 2.9,
+   "Oct": 4.35,
+   "Nov": 4.5,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00008",
+  "name": "Blackwater River State Park",
+  "county": "Santa Rosa",
+  "region": "Panhandle",
+  "acres": 636.0,
+  "access": "Open-Fee Required",
+  "tagline": "Immerse yourself in 600 acres of Florida's inland ecological wonders",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$4 per vehicle. Please use the honor box to pay fees. Correct change is required.",
+  "alert": "Due to the inaccuracy of some GPS/navigation systems, please double check your route to the park or call the park office for turn by turn directions at 850-983-",
+  "intro": "Float under the pines on a pristine river and timeless shifting sands. Blackwater River boasts an incredible array of activities for the outdoor enthusiast, many centered around the park's namesake waterway. Despite its name \u2014 Blackwater, or the original Oka-lusa (water black) in the Muscogee langua",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Camping",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Swimming",
+   "Tubing",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Campgrounds",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station",
+   "Water Fountain",
+   "Wheelchair Accessible"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming",
+   "tubing"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00231",
+  "name": "Blackwater Heritage State Trail",
+  "county": "Santa Rosa",
+  "region": "Panhandle",
+  "acres": 308.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Take a path into history and experience the beauty of the state rail-trail",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fees required",
+  "alert": "",
+  "intro": "This westernmost state rail-trail winds through the historic town of Milton. The 8.1-mile paved trail offers an enjoyable trip through a quaint North Florida town and out into the countryside where wooden bridges cross several creeks and native wildflowers dot the landscape. Designated as a National",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Hiking",
+   "Horseback Riding",
+   "Mountain Biking",
+   "Picnicking",
+   "Roller Blading",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Equestrian Trail",
+   "Interpretive Exhibit",
+   "Meetings and Retreats",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "Restroom Facilities",
+   "Visitor Center",
+   "Water Fountain",
+   "Wheelchair Accessible"
+  ],
+  "tags": [
+   "trail",
+   "pet friendly",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00007",
+  "name": "Yellow River Marsh Preserve State Park",
+  "county": "Santa Rosa",
+  "region": "Panhandle",
+  "acres": 1083.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Protects one of Florida's last remaining tracts of wet prairie",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "The preserve protects one of Florida's last remaining tracts of wet prairie, including the largest community of pitcher plants in the state. The carnivorous plants flourish here, passively trapping insects in specialized tube-shaped leaves and absorbing nutrients from the decomposing prey. Yellow Ri",
+  "experiences": [
+   "Birding",
+   "Hiking",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking"
+  ],
+  "tags": [
+   "preserve",
+   "hiking"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.4,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00299",
+  "name": "Tarkiln Bayou Preserve State Park",
+  "county": "Escambia",
+  "region": "Panhandle",
+  "acres": 4545.0,
+  "access": "Open-Fee Required",
+  "tagline": "Wet-prairie landscapes surround a picturesque coastal bayou teeming with rare plant and animal species",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$3 per vehicle$2 pedestrians, bicyclists, extra passengers",
+  "alert": "",
+  "intro": "At over 4,000 acres, Tarkiln Bayou Preserve is home to four species of endangered pitcher plants as well as other rare and endangered plant species. The carnivorous white-topped pitcher plant is unique to the Gulf Coast and found only between the Apalachicola and Mississippi rivers. Almost 100 other",
+  "experiences": [
+   "Birding",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Picnicking",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Interpretive Exhibit",
+   "Mountain Bike Trail",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "preserve",
+   "pet friendly",
+   "fishing",
+   "hiking"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.4,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00128",
+  "name": "Big Lagoon State Park",
+  "county": "Escambia",
+  "region": "Panhandle",
+  "acres": 707.0,
+  "access": "Open-Fee Required",
+  "tagline": "704 upland acres separate the mainland from Perdido Key and the Gulf of America",
+  "hours": "8 a.m. to sunset 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "",
+  "intro": "Natural communities, ranging from saltwater tidal marshes to pine flatwoods, attract a wide variety of birds, especially during the spring and fall migrations. Think of Big Lagoon State Park as a gateway. It not only offers swimming, boating, fishing, camping, hiking and paddling, but adventurers al",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Camping",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Star Gazing",
+   "Swimming",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Beach",
+   "Boat Ramp",
+   "Campfire Circles",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station",
+   "Wheelchair Accessible"
+  ],
+  "tags": [
+   "beach",
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Dark skies: best in the dry, clear winter months"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.3,
+   "Apr": 4.35,
+   "May": 3.35,
+   "Jun": 2.1,
+   "Jul": 1.75,
+   "Aug": 1.9,
+   "Sep": 2.9,
+   "Oct": 4.1,
+   "Nov": 4.5,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00135",
+  "name": "Perdido Key State Park",
+  "county": "Escambia",
+  "region": "Panhandle",
+  "acres": 303.0,
+  "access": "Open-Fee Required",
+  "tagline": "Let the boardwalk carry you over the dunes to a beachfront paradise",
+  "hours": "8 a.m. to sunset; 365 days a year.",
+  "fees": "$3 per vehicle. Please use the honor box to pay fees.",
+  "alert": "",
+  "intro": "White sand beaches and rolling dunes covered with sea oats make this park a favorite destination for swimmers and sunbathers. Surf fishing is a popular activity for anglers of all skill levels. Boardwalks from the parking lot allow visitors to access the beach without causing damage to the fragile d",
+  "experiences": [
+   "Birding",
+   "Fishing",
+   "Hiking",
+   "Shelling",
+   "Surfing",
+   "Swimming",
+   "Walking and Running"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Interpretive Exhibit",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Shower Station",
+   "Water Fountain"
+  ],
+  "tags": [
+   "beach",
+   "fishing",
+   "hiking",
+   "swimming"
+  ],
+  "best_months": [
+   "Apr",
+   "Oct",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.3,
+   "Apr": 4.35,
+   "May": 3.85,
+   "Jun": 2.6,
+   "Jul": 2.0,
+   "Aug": 2.15,
+   "Sep": 3.15,
+   "Oct": 4.6,
+   "Nov": 4.5,
+   "Dec": 3.8
+  }
+ }
+]

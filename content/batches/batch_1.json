@@ -1,0 +1,1940 @@
+[
+ {
+  "id": "S00130",
+  "name": "Savannas Preserve State Park",
+  "county": "St. Lucie, Martin",
+  "region": "Treasure Coast",
+  "acres": 6996.0,
+  "access": "Open-Fee Required",
+  "tagline": "Basin marsh that once covered Southeast Florida is preserved for adventurous visitors to explore",
+  "hours": "8 a.m. to sunset 365 days a year.",
+  "fees": "$3 per vehicle. This is a cashless entry park. Pay online by scanning the QR code on the park entry sign or visit our store for online payment.",
+  "alert": "Effective Sept. 19, 2026: Canoe Launch Road at Savannas Preserve State Park is closed to vehicle traffic until water levels recede and road conditions improve.",
+  "intro": "Located on Florida's southeast coast, the park's scenic landscapes represent what the first pioneers would have seen in the area. Savannas Preserve State Park protects a representative sample of a basin marsh that extended throughout South Florida prior to rapid suburban growth. Pavilions and picnic",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Fishing",
+   "Hiking",
+   "Horseback Riding",
+   "Paddling",
+   "Picnicking",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Canoe Kayak Launch",
+   "Equestrian Trail",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Visitor Center"
+  ],
+  "tags": [
+   "preserve",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.45,
+   "Feb": 4.45,
+   "Mar": 4.45,
+   "Apr": 4.0,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.3,
+   "Nov": 4.0,
+   "Dec": 4.6
+  }
+ },
+ {
+  "id": "S00230",
+  "name": "Seabranch Preserve State Park",
+  "county": "Martin",
+  "region": "Treasure Coast",
+  "acres": 921.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Bald eagles and swallow-tailed kites soar over the beautiful Seabranch Preserve State Park",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "Ancient oceans shaped the physical landscape of this park, allowing a variety of habitats to develop over time. Today, this preserve provides a unique opportunity to experience several different natural communities in a relatively short distance. In less than a mile, visitors can see rare sand pine",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Geo-Seeking",
+   "Hiking",
+   "Mountain Biking",
+   "Picnicking",
+   "Roller Blading",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Interpretive Exhibit",
+   "Mountain Bike Trail",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "preserve",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.45,
+   "Feb": 4.45,
+   "Mar": 4.45,
+   "Apr": 4.0,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.3,
+   "Nov": 4.0,
+   "Dec": 4.6
+  }
+ },
+ {
+  "id": "S00070",
+  "name": "St. Lucie Inlet Preserve State Park",
+  "county": "Martin",
+  "region": "Treasure Coast",
+  "acres": 4841.0,
+  "access": "Open-Fee Required",
+  "tagline": "mangrove forests and hammocks of live oaks, cabbage palms, paradise trees and wild lime",
+  "hours": "8 a.m. to sunset; 365 days a year.",
+  "fees": "$3 per boat. Please use the honor box to pay fees. Correct change is required.",
+  "alert": "",
+  "intro": "This classic Florida barrier island is accessible only by boat, and it is worth the ride. A boardwalk takes visitors through mangrove forests and hammocks of live oaks, cabbage palms, paradise trees and wild limes to a neatly preserved Atlantic beach. During the summer months, the island is an impor",
+  "experiences": [
+   "Birding",
+   "Boating",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Scuba Diving",
+   "Snorkeling",
+   "Swimming",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Shower Station",
+   "Water Fountain"
+  ],
+  "tags": [
+   "beach",
+   "preserve",
+   "boat access only",
+   "camping",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.3,
+   "Apr": 3.85,
+   "May": 3.4,
+   "Jun": 2.8,
+   "Jul": 2.45,
+   "Aug": 2.45,
+   "Sep": 2.7,
+   "Oct": 3.4,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00261",
+  "name": "Atlantic Ridge Preserve State Park",
+  "county": "Martin",
+  "region": "Treasure Coast",
+  "acres": 4886.0,
+  "access": "Open-Prior Arrangement Required",
+  "tagline": "Gently sloping wetlands offer peaceful seclusion",
+  "hours": "8 a.m. until 5 p.m.365 days a yearAtlantic Ridge Preserve State Park is maintained for natural resource preservation. Call Jonathan Dickinson State Park at 772-546-2771 for the gate code.",
+  "fees": "$6 per vehicle (two to eight people) $4 single-occupant vehicle $2 pedestrians, bicyclists, extra passengersPlease use the honor box to pay fees. Correct change is required",
+  "alert": "",
+  "intro": "Bearing the scars of drainage ditches carved out decades ago, the gently sloping wetlands of Atlantic Ridge Preserve State Park now offer peaceful seclusion from the modern world for the people and wildlife of the St. Lucie River. This 4,886-acre preserve is located between U.S. 1 (Federal Highway)",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Hiking",
+   "Horseback Riding",
+   "Picnicking"
+  ],
+  "amenities": [
+   "Equestrian Trail",
+   "Parking",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "preserve",
+   "hiking",
+   "biking",
+   "equestrian",
+   "call ahead / restricted"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.45,
+   "Feb": 4.45,
+   "Mar": 4.45,
+   "Apr": 4.0,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.3,
+   "Nov": 4.0,
+   "Dec": 4.6
+  }
+ },
+ {
+  "id": "S00106",
+  "name": "Fort Pierce Inlet State Park",
+  "county": "St. Lucie",
+  "region": "Treasure Coast",
+  "acres": 728.0,
+  "access": "Open-Fee Required",
+  "tagline": "The perfect spot for relaxing at the beach, fishing or exploring the natural coastal beauty of the area",
+  "hours": "8 a.m. to sunset 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "",
+  "intro": "The shores and coastal waters at this park provide an abundance of recreational opportunities. The breathtakingly beautiful half-mile beach welcomes visitors for swimming, snorkeling, surfing and scuba diving. Beachcombing, picnicking or just relaxing on the sand are also popular activities. Dynamit",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Roller Blading",
+   "Scuba Diving",
+   "Snorkeling",
+   "Surfing",
+   "Swimming",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Canoe Kayak Launch",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "beach",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.3,
+   "Apr": 3.85,
+   "May": 3.9,
+   "Jun": 3.3,
+   "Jul": 2.7,
+   "Aug": 2.7,
+   "Sep": 2.95,
+   "Oct": 3.9,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00043",
+  "name": "Jonathan Dickinson State Park",
+  "county": "Martin, Palm Beach",
+  "region": "Treasure Coast",
+  "acres": 10442.0,
+  "access": "Open-Fee Required",
+  "tagline": "Explore the majestic Loxahatchee River, diverse ecosystems and exciting history",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "Effective Jul. 2026: Trapper Nelson's Interpretive Site is open to personal watercraft Wednesday-Monday, 9:30am - 4:30pm, closed on Tuesdays. Effective Oct. 202",
+  "intro": "Sixteen distinct natural communities create the mosaic that is Jonathan Dickinson, the largest state park in Southeast Florida. Rare environments such as coastal sand hills, upland lakes and scrub forests as well as the pristine Loxahatchee River make this park a unique spot to explore on land or by",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boat Tours",
+   "Boating",
+   "Camping",
+   "Camping Equestrian",
+   "Camping Primitive",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Glamping",
+   "Hiking",
+   "Horseback Riding",
+   "Mountain Biking",
+   "Paddling",
+   "Picnicking",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Boat Ramp",
+   "Cabins",
+   "Campfire Circles",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Equestrian Trail",
+   "Interpretive Exhibit",
+   "Mountain Bike Trail",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station",
+   "Visitor Center",
+   "Water Fountain"
+  ],
+  "tags": [
+   "camping",
+   "cabins",
+   "RV",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian",
+   "tours"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.45,
+   "Feb": 4.45,
+   "Mar": 4.45,
+   "Apr": 4.0,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.55,
+   "Nov": 4.0,
+   "Dec": 4.6
+  }
+ },
+ {
+  "id": "S00202",
+  "name": "Avalon State Park",
+  "county": "St. Lucie",
+  "region": "Treasure Coast",
+  "acres": 658.0,
+  "access": "Open-Fee Required",
+  "tagline": "Escape into the serenity of more than a mile of pristine beach",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$2 per vehicle, pedestrians and bicyclists. Please use the honor box to pay fees. Correct change is required.",
+  "alert": "",
+  "intro": "Avalon has more than a mile of increasingly rare undeveloped beachfront. The park provides habitat for many species of wildlife. Threatened and endangered sea turtles such as the loggerhead, Atlantic green and leatherback nest on the beach during the spring and summer. Dune crossovers protect the fr",
+  "experiences": [
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Snorkeling",
+   "Surfing",
+   "Swimming",
+   "Walking and Running",
+   "Weddings"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Shower Station",
+   "Water Fountain"
+  ],
+  "tags": [
+   "beach",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.05,
+   "Apr": 3.6,
+   "May": 3.9,
+   "Jun": 3.3,
+   "Jul": 2.7,
+   "Aug": 2.7,
+   "Sep": 2.7,
+   "Oct": 3.65,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00140",
+  "name": "John D. MacArthur Beach State Park",
+  "county": "Palm Beach",
+  "region": "South Florida",
+  "acres": 436.0,
+  "access": "Open-Fee Required",
+  "tagline": "A Barrier island paradise protecting rare plant and animal habitats offers the perfect beach getaway",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$5 per vehicle",
+  "alert": "Effective Sept. 24, 2026: Tree trimming is taking place along the roads at John D. MacArthur Beach State Park until Oct. 2, 2026. Expect slight traffic delays w",
+  "intro": "A unique mixture of coastal and tropical hammock and mangrove forest, this barrier island provides a haven for several rare or endangered native tropical and coastal plant species. The park's nature center shows visitors why the park is a biological treasure. Visitors can swim, picnic and surf at th",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Scuba Diving",
+   "Shelling",
+   "Snorkeling",
+   "Swimming",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Beach",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Playground",
+   "Restroom Facilities",
+   "Shower Station",
+   "Visitor Center",
+   "Water Fountain"
+  ],
+  "tags": [
+   "beach",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.3,
+   "Apr": 3.85,
+   "May": 3.4,
+   "Jun": 2.8,
+   "Jul": 2.45,
+   "Aug": 2.45,
+   "Sep": 2.7,
+   "Oct": 3.4,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00277",
+  "name": "Okeechobee Battlefield Historic State Park",
+  "county": "Okeechobee",
+  "region": "Treasure Coast",
+  "acres": 145.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Historic battlefield on the edge of Lake Okeechobee is preserved and honored",
+  "hours": "Wednesday through Sunday, 8 a.m. to 5 p.m.Closed Monday and Tuesday",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "Okeechobee Battlefield is the site of one of Florida's significant battles during the Second Seminole War. The Battle of Okeechobee, fought on Christmas Day 1837, involved more than 1,000 U.S. military and volunteer soldiers fighting against several hundred Seminole and Miccosukee warriors along the",
+  "experiences": [
+   "Birding",
+   "Picnicking",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Historic Site",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "historic"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.2,
+   "Feb": 4.2,
+   "Mar": 4.2,
+   "Apr": 4.0,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.55,
+   "Nov": 3.75,
+   "Dec": 4.35
+  }
+ },
+ {
+  "id": "S00040",
+  "name": "St. Sebastian River Preserve State Park",
+  "county": "Brevard, Indian River",
+  "region": "Central Florida",
+  "acres": 21629.0,
+  "access": "Open-Fee Required",
+  "tagline": "vast open grassy forests of Longleaf Pines with miles of trails",
+  "hours": "8 a.m. to sunset; 365 days a yearSee all hours",
+  "fees": "No fee required for day use",
+  "alert": "Effective Oct. 5, 2026: A road improvement project is being conducted at St. Sebastian River Preserve State Park from Oct. 5 to Nov. 5, 2026, in three phases. D",
+  "intro": "Pine flatwood are the focal point of the preserve, serving as a backdrop to over 23 different distinct natural communities. Cypress domes, Strand Swamps, scrub ridges and the other natural features are home to over 70 listed species of threatened flora and fauna. Photographers, bird watchers and nat",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Camping Equestrian",
+   "Camping Primitive",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Horseback Riding",
+   "Mountain Biking",
+   "Paddling",
+   "Picnicking",
+   "Tours",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Equestrian Trail",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Visitor Center"
+  ],
+  "tags": [
+   "preserve",
+   "camping",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.65,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00072",
+  "name": "Sebastian Inlet State Park",
+  "county": "Brevard, Indian River",
+  "region": "Central Florida",
+  "acres": 972.0,
+  "access": "Open-Fee Required",
+  "tagline": "A true beach lover's paradise",
+  "hours": "Open 24 hours a day365 days a year",
+  "fees": "$8 per vehicle",
+  "alert": "On weekends and during peak visitation periods, the north side of the Sebastian Inlet State Park may reach capacity and temporarily close to incoming visitors.",
+  "intro": "Surfers from around the globe flock to Sebastian Inlet State Park to ride \"First Peak\" and \"Monster Hole,\" but this pristine park is more than a Florida surfer's paradise. Visitors stroll untouched beaches, collecting shells and observing sea turtle nests, or try their luck fishing from one of the j",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Camping",
+   "Camping Boat",
+   "Camping Primitive",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Mountain Biking",
+   "Paddling",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Scuba Diving",
+   "Shelling",
+   "Snorkeling",
+   "Star Gazing",
+   "Surfing",
+   "Swimming",
+   "Tours",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Boat Ramp",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Laundry",
+   "Meetings and Retreats",
+   "Museum",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "RV",
+   "Recycling",
+   "Restroom Facilities",
+   "Shower Station",
+   "Visitor Center",
+   "Wheelchair Accessible"
+  ],
+  "tags": [
+   "beach",
+   "camping",
+   "RV",
+   "pet friendly",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Dark skies: best in the dry, clear winter months"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.45,
+   "Apr": 4.35,
+   "May": 3.5,
+   "Jun": 2.75,
+   "Jul": 2.15,
+   "Aug": 2.3,
+   "Sep": 2.95,
+   "Oct": 4.4,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00028",
+  "name": "Indian River Lagoon Preserve State Park",
+  "county": "Brevard",
+  "region": "Central Florida",
+  "acres": 564.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Protecting the watershed of the Indian River Lagoon",
+  "hours": "Open 8 a.m. to sunset 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "Located on a barrier island south of Melbourne, this preserve protects the watershed of the Indian River Lagoon. The most biologically diverse estuary in North America, the lagoon has been designated an Outstanding Florida Water and an Estuary of National Significance. The site's mangrove wetlands a",
+  "experiences": [],
+  "amenities": [],
+  "tags": [
+   "preserve"
+  ],
+  "best_months": [
+   "Feb",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.0,
+   "Feb": 4.35,
+   "Mar": 4.1,
+   "Apr": 4.25,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.4,
+   "Nov": 4.25,
+   "Dec": 4.0
+  }
+ },
+ {
+  "id": "S00252",
+  "name": "Kissimmee Prairie Preserve State Park",
+  "county": "Okeechobee, Osceola",
+  "region": "Treasure Coast",
+  "acres": 58124.0,
+  "access": "Open-Fee Required",
+  "tagline": "The show of a lifetime plays out on the vast Florida prairie",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$4 per vehicle",
+  "alert": "",
+  "intro": "Kissimmee Prairie Preserve is a breathtaking expanse of infinite grassland. Kissimmee Prairie, at over 58,000 acres, is one of Florida's largest state preserves protecting the largest remaining tract of Florida dry prairie, an ecosystem shaped by cycles of flooding and fire. As part of the Everglade",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Camping",
+   "Camping Equestrian",
+   "Camping Primitive",
+   "Glamping",
+   "Hiking",
+   "Horseback Riding",
+   "Picnicking",
+   "Star Gazing",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Campgrounds",
+   "Equestrian Trail",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "RV",
+   "Restroom Facilities",
+   "Visitor Center"
+  ],
+  "tags": [
+   "preserve",
+   "camping",
+   "RV",
+   "pet friendly",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Dark skies: best in the dry, clear winter months"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.45,
+   "Feb": 4.45,
+   "Mar": 4.45,
+   "Apr": 4.0,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.3,
+   "Nov": 4.0,
+   "Dec": 4.6
+  }
+ },
+ {
+  "id": "S00039",
+  "name": "Hugh Taylor Birch State Park",
+  "county": "Broward",
+  "region": "South Florida",
+  "acres": 163.0,
+  "access": "Open-Fee Required",
+  "tagline": "An urban oasis nestled between the Atlantic Ocean and Intracoastal Waterway",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "Effective Oct. 27, 2026: The park's Main Loop Road at Hugh Taylor Birch State Park may close periodically due to seasonal high tide flooding.",
+  "intro": "Fort Lauderdale's \"Central Park\" was gifted to the city by Hugh Taylor Birch, for whom the urban oasis is named. The ocean-side city of Fort Lauderdale has a population density of 4,761 people per square mile. These residents are fortunate to have their own slice of wilderness amid the highly develo",
+  "experiences": [
+   "Bicycling",
+   "Camping, Devel. Group",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Roller Blading",
+   "Snorkeling",
+   "Swimming",
+   "Tours",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Parking",
+   "Picnic Pavilion",
+   "Playground",
+   "Restroom Facilities",
+   "Visitor Center",
+   "Water Fountain"
+  ],
+  "tags": [
+   "beach",
+   "camping",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.05,
+   "Apr": 3.6,
+   "May": 3.9,
+   "Jun": 3.3,
+   "Jul": 2.7,
+   "Aug": 2.7,
+   "Sep": 2.7,
+   "Oct": 3.65,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00107",
+  "name": "Dr. Von D. Mizell-Eula Johnson State Park",
+  "county": "Broward",
+  "region": "South Florida",
+  "acres": 345.0,
+  "access": "Open-Fee Required",
+  "tagline": "A historic beachside escape from the nearby city",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "Effective Oct. 29, 2026: Due to erosion from king tides at Dr. Von D. Mizell-Eula Johnson State Park, beach access from Parking Lot 5 and Jetty Parking Lot (whi",
+  "intro": "Formerly known as John U. Lloyd Beach State Park This beachside park just south of Port Everglades is the last example of an undeveloped coastal ecosystem in Broward County. The park is named for Civil Rights Movement leaders who led \"wade-in\" protests to desegregate South Florida beaches in the 195",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Fishing",
+   "Paddling",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Scuba Diving",
+   "Shelling",
+   "Snorkeling",
+   "Swimming",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Boat Ramp",
+   "Concession and Restaurant",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Shower Station",
+   "Water Fountain"
+  ],
+  "tags": [
+   "beach",
+   "pet friendly",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "biking",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.3,
+   "Apr": 3.85,
+   "May": 3.4,
+   "Jun": 2.8,
+   "Jul": 2.45,
+   "Aug": 2.45,
+   "Sep": 2.7,
+   "Oct": 3.4,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00138",
+  "name": "Oleta River State Park",
+  "county": "Miami-Dade",
+  "region": "South Florida",
+  "acres": 1033.0,
+  "access": "Open-Fee Required",
+  "tagline": "Unwind and relax amid the beauty of Florida's largest urban park",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "Effective Sept. 2026: The Blue Marlin restaurant has reopened as the Oleta River Grill! Please visit Oleta River Adventures Dine for hours, menu, and location.",
+  "intro": "Thirty minutes from downtown Miami, this gorgeous park is bisected by its namesake waterway that winds through a natural oasis. Whether enjoying the 15 miles of off-road bicycling trails or paddling along lush mangrove forests, visitors find it difficult to believe that Oleta River State Park exists",
+  "experiences": [
+   "Bicycling",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Mountain Biking",
+   "Paddling",
+   "Picnicking",
+   "Roller Blading",
+   "Snorkeling",
+   "Swimming",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Cabins",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Mountain Bike Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Shower Station",
+   "Water Fountain"
+  ],
+  "tags": [
+   "beach",
+   "camping",
+   "cabins",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "biking",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.05,
+   "Apr": 3.6,
+   "May": 3.4,
+   "Jun": 2.8,
+   "Jul": 2.45,
+   "Aug": 2.45,
+   "Sep": 2.45,
+   "Oct": 3.15,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00245",
+  "name": "Lake June-in-Winter Scrub Preserve State Park",
+  "county": "Highlands",
+  "region": "Central Florida",
+  "acres": 846.0,
+  "access": "Open-Fee Required",
+  "tagline": "Explore this remote part of Florida that protects endangered pine scrub communities",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$2 per vehicleExact change required for Iron Ranger.",
+  "alert": "The use of ATVs and UTVs is prohibited at Highlands Hammock State Park, including Seven Lakes, the East Property and the South Property, per Chapter 62D-2.014,",
+  "intro": "This park is a quiet 845-acre preserve that provides protection for sand scrub, one of the state's most endangered natural communities. Some of Florida's rarest and most imperiled plant and animal species, including the Florida scrub-jay, Florida scrub lizard, Florida mouse, gopher tortoise and the",
+  "experiences": [
+   "Birding",
+   "Fishing",
+   "Hiking",
+   "Picnicking",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "preserve",
+   "fishing",
+   "hiking"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.45,
+   "Feb": 4.45,
+   "Mar": 4.45,
+   "Apr": 4.0,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.3,
+   "Nov": 4.0,
+   "Dec": 4.6
+  }
+ },
+ {
+  "id": "S00087",
+  "name": "Lake Kissimmee State Park",
+  "county": "Polk, Osceola",
+  "region": "Central Florida",
+  "acres": 5893.0,
+  "access": "Open-Fee Required",
+  "tagline": "Florida's cowboy heritage comes alive with living history demonstrations in an 1876-era cow camp",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$5 per vehicle",
+  "alert": "Effective Feb. 17, 2026: The campgrounds at Lake Kissimmee State Park are closed for a renovation project.",
+  "intro": "Florida's heritage comes alive with living history demonstrations of the early Florida cow hunters in an 1876-era cow camp. White-tailed deer, bald eagles, sandhill cranes, turkeys and bobcats have been seen in the park, located on the shores of lakes Kissimmee, Tiger and Rosalie. Visitors enjoy boa",
+  "experiences": [
+   "Birding",
+   "Boating",
+   "Camping",
+   "Camping Boat",
+   "Camping Equestrian",
+   "Camping Primitive",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Glamping",
+   "Hiking",
+   "Horseback Riding",
+   "Mountain Biking",
+   "Paddling",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Tours",
+   "Walking and Running",
+   "Weddings"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Campfire Circles",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Equestrian Trail",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Laundry",
+   "Mountain Bike Trail",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Recycling",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.9,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00036",
+  "name": "Highlands Hammock State Park",
+  "county": "Highlands, Hardee",
+  "region": "Central Florida",
+  "acres": 9238.0,
+  "access": "Open-Fee Required",
+  "tagline": "Take a journey back in time to an ancient hammock, and discover endangered species and beautifully delicate ecosystems",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "Effective April 3, 2026: The Youth Camp is the only camping available at Highlands Hammock State Park. All other camping is currently unavailable.",
+  "intro": "Supporting a beautiful yet delicate ecosystem, central Florida's Highlands Hammock possesses a unique and richly divergent collection of plant and animal life. Highlands Hammock - with more rare and endemic species than any other Florida State Park - is a place where wilderness and history are prese",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Camping",
+   "Camping Primitive",
+   "Camping, Primitive Group",
+   "Geo-Seeking",
+   "Hiking",
+   "Horseback Riding",
+   "Picnicking",
+   "Tours",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Campgrounds",
+   "Equestrian Trail",
+   "Historic Site",
+   "Museum",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "pet friendly",
+   "hiking",
+   "biking",
+   "equestrian",
+   "tours"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.45,
+   "Feb": 4.45,
+   "Mar": 4.45,
+   "Apr": 4.0,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.55,
+   "Nov": 4.0,
+   "Dec": 4.6
+  }
+ },
+ {
+  "id": "S00105",
+  "name": "The Barnacle Historic State Park",
+  "county": "Miami-Dade",
+  "region": "South Florida",
+  "acres": 10.0,
+  "access": "Open-Fee Required",
+  "tagline": "Historic Coconut Grove home anchored on the shore of Biscayne Bay invites guests to remember a simpler time",
+  "hours": "Park grounds open Thursday through Monday from 9 a.m. to 5 p.m. Park closed Christmas Day, New Year's Day and every Tuesday and Wednesday. Access to historic house interior by guided tour only. Tours offered at 10 a.m., 11:30 a.m., 1 p.m. and 2:30 p.m.",
+  "fees": "Pedestrian and bicycle admission: $2 per person; ages 5 and under free. No motor vehicle entry.Historic House Tour: $3 ages 13 and up; $1 ages 6 to 12; ages 5 and under free.",
+  "alert": "",
+  "intro": "This beautiful house with a whimsical name dates back to a simpler time. Built in 1891, The Barnacle offers a glimpse of frontier life during the Era of the Bay, when all travel to and from Miami was by sea. Situated on the shore of Biscayne Bay, this was the home of Ralph Middleton Munroe, one of C",
+  "experiences": [
+   "Birding",
+   "Geo-Seeking",
+   "Picnicking",
+   "Tours"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Museum",
+   "Pets",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "historic",
+   "pet friendly",
+   "tours"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.2,
+   "Feb": 4.2,
+   "Mar": 4.2,
+   "Apr": 4.0,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.55,
+   "Nov": 3.75,
+   "Dec": 4.35
+  }
+ },
+ {
+  "id": "S00011",
+  "name": "Bill Baggs Cape Florida State Park",
+  "county": "Miami-Dade",
+  "region": "South Florida",
+  "acres": 506.0,
+  "access": "Open-Fee Required",
+  "tagline": "Minutes from Miami with stunning views from atop a historic lighthouse",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$8 per vehicle",
+  "alert": "Effective Oct. 28, 2026: Due to flooding from king tides, the Lighthouse Grounds at Bill Baggs Cape Florida State Park will be closed until further notice. Ligh",
+  "intro": "Experience breathtaking views of the Atlantic Ocean and Biscayne Bay from atop the historic 1825 Cape Florida Lighthouse. Cape Florida has long served as a beacon for freedom - from Seminole Indians seeking to remain in their Florida home, to fugitive slaves and Black Seminoles who secretly gathered",
+  "experiences": [
+   "Bicycling",
+   "Camping Boat",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Roller Blading",
+   "Swimming",
+   "Tours",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Beach",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Lighthouse",
+   "Museum",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Shower Station",
+   "Water Fountain"
+  ],
+  "tags": [
+   "beach",
+   "camping",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.05,
+   "Apr": 3.6,
+   "May": 3.65,
+   "Jun": 3.05,
+   "Jul": 2.45,
+   "Aug": 2.45,
+   "Sep": 2.7,
+   "Oct": 3.65,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00229",
+  "name": "Allen David Broussard Catfish Creek Preserve State Park",
+  "county": "Polk",
+  "region": "Central Florida",
+  "acres": 8404.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Located along the beautiful Lake Wales Ridge",
+  "hours": "8 a.m. to sunset 365 days a year",
+  "fees": "No fee required for day use. Primitive camping is $5 per night.",
+  "alert": "",
+  "intro": "Located along the beautiful Lake Wales Ridge, Catfish Creek Preserve covers more than 8,000 acres of scrub, sandhill and flatwoods in addition to 65 acres of submerged land. The preserve offers 6 miles of hiking trails, 7 miles of equestrian trails, a covered pavilion, fishing and excellent wildlife",
+  "experiences": [
+   "Camping Primitive",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Horseback Riding",
+   "Picnicking",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Equestrian Trail",
+   "Historic Site",
+   "Parking",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "historic",
+   "preserve",
+   "camping",
+   "fishing",
+   "hiking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.4,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00108",
+  "name": "Lake Louisa State Park",
+  "county": "Lake",
+  "region": "Central Florida",
+  "acres": 4608.0,
+  "access": "Open-Fee Required",
+  "tagline": "Escape into nature, only 30 minutes from Orlando",
+  "hours": "8 a.m. to sunset 365 days a year",
+  "fees": "$5 per vehicle",
+  "alert": "",
+  "intro": "A natural theme park awaits those with a hearty outdoor spirit. The natural theme park of Lake Louisa State Park showcases a diversity of wildlife, including deer, bobcat, gopher tortoises, fox squirrel and flighted creatures like bald eagles and osprey. The park is home to 11 distinct natural plant",
+  "experiences": [
+   "Bicycling",
+   "Boating",
+   "Camping",
+   "Camping Equestrian",
+   "Camping Primitive",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Glamping",
+   "Hiking",
+   "Horseback Riding",
+   "Mountain Biking",
+   "Paddling",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Swimming",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Cabins",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Equestrian Trail",
+   "Interpretive Exhibit",
+   "Laundry",
+   "Mountain Bike Trail",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Recycling",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "camping",
+   "cabins",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian",
+   "swimming"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.2,
+   "Oct": 3.65,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00080",
+  "name": "Wekiwa Springs State Park",
+  "county": "Seminole, Orange, Lake",
+  "region": "Central Florida",
+  "acres": 9175.0,
+  "access": "Open-Fee Required",
+  "tagline": "Natural water wonder just minutes from downtown Orlando",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "Effective June 26, 2026: There may be construction happening in the campground at Wekiwa Springs State Park during your stay. Construction should not affect fac",
+  "intro": "With emerald springs feeding the Wekiva River and lush tropical hammocks, this unique park just minutes from downtown Orlando is perfect for observing abundant wildlife or cooling off on a summer day. Miles of trails beg to be explored on foot, bike or horseback, and canoes and kayaks are available",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Camping",
+   "Camping Equestrian",
+   "Camping Primitive",
+   "Camping, Devel. Group",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Horseback Riding",
+   "Mountain Biking",
+   "Paddling",
+   "Picnicking",
+   "Snorkeling",
+   "Swimming",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Equestrian Trail",
+   "Interpretive Exhibit",
+   "Meetings and Retreats",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "springs",
+   "camping",
+   "RV",
+   "pet friendly",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian",
+   "swimming"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring water is ~72\u00b0F year-round: best for swimming Jun\u2013Aug when the air is hot",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early"
+  ],
+  "worst_months": [
+   "Sep",
+   "Jul"
+  ],
+  "month_scores": {
+   "Jan": 4.15,
+   "Feb": 4.5,
+   "Mar": 4.35,
+   "Apr": 4.35,
+   "May": 3.5,
+   "Jun": 3.55,
+   "Jul": 3.3,
+   "Aug": 3.3,
+   "Sep": 3.25,
+   "Oct": 4.0,
+   "Nov": 4.25,
+   "Dec": 4.15
+  }
+ },
+ {
+  "id": "S00118",
+  "name": "Paynes Creek Historic State Park",
+  "county": "Hardee",
+  "region": "Central Florida",
+  "acres": 399.0,
+  "access": "Closed",
+  "tagline": "The history of an 1840s outpost in remote but beautiful Florida is preserved and shared",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$3 per vehicle",
+  "alert": "",
+  "intro": "During the 1840s, tensions between the settlers and Seminole Indians prompted authorities to establish a trading post in Florida's interior, away from settlements. Built in early 1849, the post was attacked and destroyed by Native Americans that summer. In late 1849, Fort Chokonikla was built nearby",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Canoe Kayak Launch",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "Restroom Facilities",
+   "Visitor Center"
+  ],
+  "tags": [
+   "camping",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "CLOSED"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.9,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00150",
+  "name": "Rock Springs Run State Reserve",
+  "county": "Orange, Lake, Seminole",
+  "region": "Central Florida",
+  "acres": 14165.0,
+  "access": "Open-Fee Required",
+  "tagline": "enjoy bicycling, hiking or horseback riding along 17 miles of trails",
+  "hours": "8 a.m. until 6 p.m. 365 days a year",
+  "fees": "$3 per vehicle",
+  "alert": "Swimming and tubing are not available at this park. Swimming and tubing are located at Kelly Park/Rock Springs located at 400 E. Kelly Park Rd. More information",
+  "intro": "Sand pine scrub and pine flatwoods make this reserve a refuge of natural beauty. Visitors can enjoy bicycling, hiking or horseback riding along 17 miles of trails. Primitive campsites on Rock Springs Run and the Wekiva River are accessible by canoe only. Equestrian camping facilities are available.",
+  "experiences": [
+   "Bicycling",
+   "Camping Primitive",
+   "Geo-Seeking",
+   "Hiking",
+   "Horseback Riding",
+   "Mountain Biking",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Equestrian Trail",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Mountain Bike Trail",
+   "Parking",
+   "Pets",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "historic",
+   "preserve",
+   "camping",
+   "pet friendly",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.4,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ }
+]

@@ -70,10 +70,10 @@ for r in rows:
     is_trail = bool(re.search(r"\b(trail|greenway)\b", name.lower()))
     is_historic = ("Historic Site" in am or "Museum" in am or "Fort" in am) and len(exp & {"Camping","Swimming","Paddling","Hiking","Bicycling"}) <= 2
     is_preserve = bool(re.search(r"preserve|reserve", name.lower()))
-    boat_only = bool(re.search(r"accessible only by (private )?boat|only by boat|by boat or (park )?ferry|accessible only by water|offshore", lo + " " + r["address"].lower()))
+    boat_only = bool(re.search(r"accessible only by (private )?boat|only by boat|by boat or (park )?ferry|accessible only by water|offshore", lo + " " + r["address"].lower())) and not (re.search(r"\$\d+ per vehicle", s["fees"]) and "Parking" in am)
     is_keys = reg == "Florida Keys"
     is_swamp = bool(re.search(r"mangrove|swamp|marsh|prairie|everglade|strand|bayou", lo))
-    manatee = bool(re.search(r"manatee", lo)) and u not in ("S00088","S00115","S00035","S00279")  # exclude Lake Manatee etc.
+    manatee = bool(re.search(r"manatee(?!s? (county|river|springs state))", re.sub(r"manatee county|manatee river|lake manatee", "", lo))) and u not in ("S00088","S00115","S00035","S00279","S00280")
     snorkel = "Snorkeling" in exp or "Scuba Diving" in exp
     camping = bool(exp & {"Camping","Camping Primitive","Camping Equestrian","Glamping","Camping Boat","Camping, Primitive Group","Camping, Devel. Group"}) or "Campgrounds" in am
     cabins = "Cabins" in am or "Lodge" in am

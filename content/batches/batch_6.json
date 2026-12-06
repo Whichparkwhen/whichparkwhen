@@ -1,0 +1,1810 @@
+[
+ {
+  "id": "S00100",
+  "name": "Waccasassa Bay Preserve State Park",
+  "county": "Levy",
+  "region": "North Florida",
+  "acres": 34388.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Protecting horizon-to-horizon expanses of salt marsh, the once vast Gulf Hammock and many endangered species",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee Required",
+  "alert": "",
+  "intro": "Accessible only by boat, the sweeping vistas and waterways of the preserve are favorites of anglers and wildlife watchers. Bordering Florida's Gulf Coast between Cedar Key and Yankeetown, extensive salt marshes and tidal creeks create rich habitat for saltwater fish, crabs and shellfish. The horizon",
+  "experiences": [
+   "Birding",
+   "Boating",
+   "Camping Primitive",
+   "Fishing",
+   "Paddling",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Pets"
+  ],
+  "tags": [
+   "preserve",
+   "boat access only",
+   "camping",
+   "pet friendly",
+   "paddling",
+   "fishing"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.0,
+   "Feb": 4.35,
+   "Mar": 4.35,
+   "Apr": 4.5,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.65,
+   "Nov": 4.25,
+   "Dec": 4.0
+  }
+ },
+ {
+  "id": "S00213",
+  "name": "Big Shoals State Park",
+  "county": "Hamilton, Columbia",
+  "region": "North Florida",
+  "acres": 1681.0,
+  "access": "Open-No Fee Required",
+  "tagline": "adventurous trails and rolling hills lead to the largest whitewater rapids in Florida",
+  "hours": "8 a.m. to sunset 365 days a year.",
+  "fees": "$4 per vehicle$2 pedestrians, bicyclists, extra passengers.Please use the honor box to pay fees. Correct change is required.",
+  "alert": "",
+  "intro": "Big Shoals State Park features the largest whitewater rapids in Florida. Limestone bluffs towering 80 feet above the banks of the Suwannee River afford outstanding vistas not found anywhere else in Florida. When the water level on the Suwannee is between 59 and 61 feet above mean sea level, the Big",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Horseback Riding",
+   "Paddling",
+   "Picnicking",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Canoe Kayak Launch",
+   "Equestrian Trail",
+   "Mountain Bike Trail",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00073",
+  "name": "Suwannee River State Park",
+  "county": "Hamilton, Madison, Suwannee",
+  "region": "North Florida",
+  "acres": 1933.0,
+  "access": "Open-Fee Required",
+  "tagline": "Where nature and history meet in a timeless experience",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$5 per vehicle",
+  "alert": "Effective Nov. 25, 2025: The bridge, overlook, day-use picnic area and River Trail at Suwannee River State Park are temporarily closed.",
+  "intro": "On foot or by canoe, experiencing the park's historical significance is its own timeless reward. At the intersection of the Suwannee and Withlacoochee rivers, patches of rain lilies spring up on earthen mounds built to defend against Union Navy gunboats. This park is alive with history. Visitors can",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Camping",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Weddings"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Cabins",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Interpretive Exhibit",
+   "Laundry",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "camping",
+   "cabins",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00215",
+  "name": "Wes Skiles Peacock Springs State Park",
+  "county": "Suwannee",
+  "region": "North Florida",
+  "acres": 761.0,
+  "access": "Open-Fee Required",
+  "tagline": "Turquoise waters and elaborate trails create an adventurer's paradise in this hidden Florida treasure",
+  "hours": "8 a.m. to sunset; 365 days a yearDives must be concluded one hour before sundown.",
+  "fees": "$4 per vehicle",
+  "alert": "",
+  "intro": "Renamed to honor the late world-class explorer, diver, cinematographer and photographer Wes Skiles, Peacock Springs has two major springs, a spring run and six sinkholes, all in near pristine condition. Cave divers travel from all over the world to explore nearly 33,000 feet of surveyed underwater p",
+  "experiences": [
+   "Hiking",
+   "Picnicking",
+   "Scuba Diving",
+   "Snorkeling",
+   "Swimming",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "springs",
+   "pet friendly",
+   "snorkel/dive",
+   "hiking",
+   "swimming"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring water is ~72\u00b0F year-round: best for swimming Jun\u2013Aug when the air is hot"
+  ],
+  "worst_months": [
+   "Sep",
+   "Jul"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.1,
+   "Apr": 4.1,
+   "May": 3.85,
+   "Jun": 3.55,
+   "Jul": 3.3,
+   "Aug": 3.3,
+   "Sep": 3.0,
+   "Oct": 4.1,
+   "Nov": 4.25,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00272",
+  "name": "Lafayette Blue Springs State Park",
+  "county": "Lafayette",
+  "region": "North Florida",
+  "acres": 714.0,
+  "access": "Open-Fee Required",
+  "tagline": "Refreshing spring waters flow beneath moss-hung oaks by the historic Suwannee River",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$5 per vehiclePlease use honor box",
+  "alert": "Effective Oct. 12, 2026: Swimming currently unavailable at Lafayette Blue Springs State Park.",
+  "intro": "Take a dip in the first-magnitude spring, walk the natural limestone bridge that crosses the spring run, or picnic under the shade of the oak trees with their swaying Spanish moss. Fish or canoe on the Suwannee River or stay in one of the park's rental vacation cabins, which stand on stilts high abo",
+  "experiences": [
+   "Birding",
+   "Boating",
+   "Camping Primitive",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Horseback Riding",
+   "Paddling",
+   "Picnicking",
+   "Scuba Diving",
+   "Star Gazing",
+   "Swimming",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Cabins",
+   "Canoe Kayak Launch",
+   "Equestrian Trail",
+   "Interpretive Exhibit",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "springs",
+   "camping",
+   "cabins",
+   "pet friendly",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "equestrian",
+   "swimming"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Oct"
+  ],
+  "season_notes": [
+   "Spring water is ~72\u00b0F year-round: best for swimming Jun\u2013Aug when the air is hot",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Dark skies: best in the dry, clear winter months"
+  ],
+  "worst_months": [
+   "Sep",
+   "Jul"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.35,
+   "Apr": 4.35,
+   "May": 3.85,
+   "Jun": 3.55,
+   "Jul": 3.3,
+   "Aug": 3.3,
+   "Sep": 3.0,
+   "Oct": 4.35,
+   "Nov": 4.25,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00269",
+  "name": "Suwannee River Wilderness State Trail",
+  "county": "Dixie, Hamilton, Lafayette, Suwannee",
+  "region": "North Florida",
+  "acres": 74.0,
+  "access": "Open-No Fee Required",
+  "tagline": "chain of public and private campsites make traveling the picturesque Suwannee River an enjoyable excursion",
+  "hours": "Open 365 days a year for day-time use and overnight camping. Check for flood conditions prior to your visit.",
+  "fees": "No fee required",
+  "alert": "Effective Sept. 6, 2024: The Holton Creek River Camp on the Suwannee River Wilderness Trail remains closed due to damage sustained during Hurricane Helene.",
+  "intro": "This trail is a partnership of locations along the river to provide amenities to trail users. These locations have been designated as river camps, hubs and parks. To begin planning your Suwannee River Wilderness Trail Adventure, please read about the locations along the way below as well as a very t",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Camping",
+   "Fishing",
+   "Horseback Riding",
+   "Paddling",
+   "Star Gazing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Campfire Circles",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Equestrian Trail",
+   "Picnic Pavilion",
+   "Shower Station"
+  ],
+  "tags": [
+   "trail",
+   "camping",
+   "paddling",
+   "fishing",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Dark skies: best in the dry, clear winter months"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00268",
+  "name": "Madison Blue Spring State Park",
+  "county": "Madison",
+  "region": "North Florida",
+  "acres": 51.0,
+  "access": "Open-Fee Required",
+  "tagline": "picturesque swimming hole is nestled within a lush forest",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$4 to $5 per vehicle. $2 pedestrians, bicyclists, extra passengers.Use QR code to pay.",
+  "alert": "Effective Oct. 13, 2026: Madison Blue Springs State Park is currently closed to swimming.",
+  "intro": "This crystal-clear, first-magnitude spring is a popular spot for swimming and cave diving. About 82 feet wide and 25 feet deep, the spring bubbles up into a limestone basin along the west bank of the Withlacoochee River. Scenic woodlands of mixed hardwoods and pines create a picturesque setting for",
+  "experiences": [
+   "Birding",
+   "Fishing",
+   "Paddling",
+   "Picnicking",
+   "Scuba Diving",
+   "Swimming",
+   "Tubing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Interpretive Exhibit",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "springs",
+   "pet friendly",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "swimming",
+   "tubing"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Oct"
+  ],
+  "season_notes": [
+   "Spring water is ~72\u00b0F year-round: best for swimming Jun\u2013Aug when the air is hot",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Sep",
+   "Jul"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.35,
+   "Apr": 4.35,
+   "May": 3.85,
+   "Jun": 3.55,
+   "Jul": 3.3,
+   "Aug": 3.3,
+   "Sep": 3.25,
+   "Oct": 4.35,
+   "Nov": 4.25,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00026",
+  "name": "Forest Capital Museum State Park",
+  "county": "Taylor",
+  "region": "North Florida",
+  "acres": 10.0,
+  "access": "Open-Fee Required",
+  "tagline": "The importance of forestry in Florida is celebrated and preserved in this historic park beneath the pines",
+  "hours": "9 a.m. to 5 p.m. The park is closed on Tuesday and Wednesday",
+  "fees": "No park entry fee is required. Museum entry is $2 per person.",
+  "alert": "",
+  "intro": "The importance of forestry in Florida dates back to the early 1800s. The museum celebrates that heritage. The heart of the museum is dedicated to longleaf pines and the 5,000 products manufactured from them. The 50-plus-year-old longleaf pines growing on the museum grounds provide a majestic canopy",
+  "experiences": [
+   "Picnicking",
+   "Weddings"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Interpretive Exhibit",
+   "Museum",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "Restroom Facilities",
+   "Visitor Center"
+  ],
+  "tags": [
+   "historic",
+   "pet friendly"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.65,
+   "Feb": 4.0,
+   "Mar": 4.1,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.25,
+   "Dec": 3.65
+  }
+ },
+ {
+  "id": "S00125",
+  "name": "Fort Zachary Taylor Historic State Park",
+  "county": "Monroe",
+  "region": "Florida Keys",
+  "acres": 56.0,
+  "access": "Open-Fee Required",
+  "tagline": "At the intersection of natural beauty and profound history",
+  "hours": "8 a.m. until sundown365 days a yearFort closes at 5 p.m.",
+  "fees": "$6 per vehicle",
+  "alert": "",
+  "intro": "A true one-of-a-kind experience, visiting Fort Taylor not only provides a magnificent natural setting to bird-watch or swim but also to immerse yourself in history. On the southern edge of Key West, Fort Taylor predates the Civil War and is a National Historic Monument housing the largest cache of C",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Scuba Diving",
+   "Snorkeling",
+   "Swimming",
+   "Tours",
+   "Walking and Running"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Fort",
+   "Gardens",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Restroom Facilities",
+   "Shower Station",
+   "Water Fountain"
+  ],
+  "tags": [
+   "beach",
+   "keys",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Keys are packed and pricey Dec\u2013Apr; summer is hot, buggy but quiet"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.3,
+   "Apr": 3.85,
+   "May": 3.65,
+   "Jun": 3.05,
+   "Jul": 2.7,
+   "Aug": 2.7,
+   "Sep": 2.95,
+   "Oct": 3.65,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00249",
+  "name": "Letchworth-Love Mounds Archaeological State Park",
+  "county": "Jefferson",
+  "region": "Panhandle",
+  "acres": 190.0,
+  "access": "Open-Fee Required",
+  "tagline": "Florida's tallest Native American Ceremonial Mound stands protected and preserved for all to enjoy",
+  "hours": "8 a.m. to sunset; 365 days a year.",
+  "fees": "$3 per vehicle. Please use the honor box to pay fees. Correct change is required.",
+  "alert": "",
+  "intro": "Visitors to this archaeological site will see Florida's tallest Native American ceremonial mound, built between 1,100 and 1,800 years ago. The park offers picnicking, birding and hiking. The pavilion has interpretive displays and a bronze sculpture of the mound. An interpretive trail starts at the b",
+  "experiences": [
+   "Birding",
+   "Hiking",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Tours",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Water Fountain"
+  ],
+  "tags": [
+   "historic",
+   "pet friendly",
+   "hiking",
+   "tours"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00223",
+  "name": "Econfina River State Park",
+  "county": "Taylor",
+  "region": "North Florida",
+  "acres": 4585.0,
+  "access": "Open-Fee Required",
+  "tagline": "Nestled along the northern Gulf Coast, protecting a mosaic of diverse landscapes",
+  "hours": "8 a.m. until sunset; 365 days a year.",
+  "fees": "$2 per vehicle. Please use honor box to pay fees with correct change.",
+  "alert": "",
+  "intro": "Nestled along the northern Gulf Coast, this park protects a mosaic of diverse landscapes. The Econfina River meanders like a dark ribbon through pine flatwoods and oak-palm forests to broad expanses of salt marsh dotted with pine islands. Nature lovers can explore the scenic beauty by foot, off-road",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Fishing",
+   "Hiking",
+   "Horseback Riding",
+   "Paddling",
+   "Picnicking",
+   "Tours",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Boat Ramp",
+   "Canoe Kayak Launch",
+   "Equestrian Trail",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian",
+   "tours"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.4,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00002",
+  "name": "Alfred B. Maclay Gardens State Park",
+  "county": "Leon",
+  "region": "Panhandle",
+  "acres": 1170.0,
+  "access": "Open-Fee Required",
+  "tagline": "A masterpiece of floral architecture and rich history",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle. Does not include gardens entry, January through April.",
+  "alert": "",
+  "intro": "A masterpiece of floral architecture, the gardens feature a picturesque brick walkway, secret garden, reflection pool, walled garden, and hundreds of camellias and azaleas. The beautiful ornamental gardens were first planted in 1923 by Alfred B. and Louise Maclay after they purchased the property fo",
+  "experiences": [
+   "Bicycling",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Horseback Riding",
+   "Mountain Biking",
+   "Paddling",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Swimming",
+   "Tours",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Canoe Kayak Launch",
+   "Equestrian Trail",
+   "Gardens",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Meetings and Retreats",
+   "Museum",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Playground",
+   "Restroom Facilities",
+   "Visitor Center",
+   "Water Fountain"
+  ],
+  "tags": [
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00276",
+  "name": "Ney Landrum State Park",
+  "county": "Leon, Jefferson",
+  "region": "Panhandle",
+  "acres": 2590.0,
+  "access": "Open-No Fee Required",
+  "tagline": "The headwaters of the beautiful St. Marks River are protected in this preserve.",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "Nestled along the banks of the St. Marks River headwaters, this park offers a picnic area and multi-use recreational area plus an extensive system of trails for hiking, horseback riding and off-road bicycling. The park's road network takes visitors through upland pine forests, hardwood thickets and",
+  "experiences": [
+   "Birding",
+   "Hiking",
+   "Mountain Biking",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Equestrian Trail",
+   "Parking"
+  ],
+  "tags": [
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00047",
+  "name": "Lake Jackson Mounds Archaeological State Park",
+  "county": "Leon",
+  "region": "Panhandle",
+  "acres": 200.0,
+  "access": "Open-Fee Required",
+  "tagline": "Ancient Native American temple mounds stand proud just north of Tallahassee",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$3 per vehicle. Please use honor box. Correct change is required.",
+  "alert": "Effective July 7, 2023: The boardwalk to the large mound at Lake Jackson Mounds Archaeological State Park is closed.",
+  "intro": "The park encompasses six of the seven known earthen temple mounds, with two available for viewing by the public. Our two trails offer visitors a chance to hike within the park. The interpretive trail passes remnants of Florida's Territorial Period and early statehood (1820-1860) when the land was pa",
+  "experiences": [
+   "Birding",
+   "Hiking",
+   "Picnicking",
+   "Tours",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "historic",
+   "hiking",
+   "tours"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00207",
+  "name": "Tallahassee-St. Marks Historic Railroad State Trail",
+  "county": "Leon, Wakulla",
+  "region": "Panhandle",
+  "acres": 151.0,
+  "access": "Open-No Fee Required",
+  "tagline": "A 16-mile stretch of converted railway lets bikers and hikers go from Florida's capital to the Gulf of America.",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee required",
+  "alert": "Effective March 10, 2025: The playground at Tallahassee-St. Marks Historic Railroad State Trail is closed to visitors. Please adhere to posted signage and avoid",
+  "intro": "The Tallahassee-St. Marks Historic Railroad State Trail runs 16 miles from Florida's capital city to the coastal community of St. Marks. Through the early 1900s, this historic railroad corridor carried cotton from the plantation belt to the coast for shipment to textile mills in England and New Engl",
+  "experiences": [
+   "Bicycling",
+   "Hiking",
+   "Horseback Riding",
+   "Mountain Biking",
+   "Picnicking",
+   "Roller Blading",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Equestrian Trail",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "Restroom Facilities",
+   "Water Fountain",
+   "Wheelchair Accessible"
+  ],
+  "tags": [
+   "trail",
+   "pet friendly",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00071",
+  "name": "San Marcos de Apalache Historic State Park",
+  "county": "Wakulla",
+  "region": "Panhandle",
+  "acres": 15.0,
+  "access": "Open-Fee Required",
+  "tagline": "Two rivers meet, creating a scenic spot for fishing and learning about the storied history of this land",
+  "hours": "9 a.m. to 5 p.m. Thursday through Monday",
+  "fees": "No entrance fee$2 per person museum admission",
+  "alert": "",
+  "intro": "The many different flags flying over San Marcos de Apalache welcome visitors and symbolize the colorful history of this site, from the Spanish explorers to the present day. The park's museum displays pottery and tools unearthed near the original fort. Interpretive displays explain the history of the",
+  "experiences": [
+   "Birding",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Picnicking",
+   "Tours",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Museum",
+   "Nature Trail",
+   "Parking",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "historic",
+   "fishing",
+   "hiking",
+   "tours"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00204",
+  "name": "Edward Ball Wakulla Springs State Park",
+  "county": "Wakulla",
+  "region": "Panhandle",
+  "acres": 6781.0,
+  "access": "Open-Fee Required",
+  "tagline": "One of the world's largest and deepest freshwater springs is rimmed by an ancient cypress swamp",
+  "hours": "8 a.m. to sunset 365 days a yearThe Lodge is a full-service hotel, open 24 hours.",
+  "fees": "$6 per vehicle",
+  "alert": "",
+  "intro": "Home to one of the world's largest and deepest freshwater springs, the sapphire water of Wakulla Springs boasts manatees, alligators and a host of diverse wildlife that can be viewed from a riverboat or the diving platform. The invigorating 70 degree waters are sure to refresh you on even the hottes",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boat Tours",
+   "Geo-Seeking",
+   "Hiking",
+   "Horseback Riding",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Scuba Diving",
+   "Snorkeling",
+   "Swimming",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Concession and Restaurant",
+   "Equestrian Trail",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Laundry",
+   "Lodge",
+   "Meetings and Retreats",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "Recycling",
+   "Restroom Facilities",
+   "Shower Station",
+   "Visitor Center",
+   "Wheelchair Accessible"
+  ],
+  "tags": [
+   "beach",
+   "springs",
+   "manatees",
+   "cabins",
+   "pet friendly",
+   "snorkel/dive",
+   "hiking",
+   "biking",
+   "equestrian",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring water is ~72\u00b0F year-round: best for swimming Jun\u2013Aug when the air is hot",
+   "Manatee season: Nov\u2013Mar (peak Dec\u2013Feb cold snaps)",
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Sep",
+   "Jun"
+  ],
+  "month_scores": {
+   "Jan": 4.05,
+   "Feb": 4.4,
+   "Mar": 4.6,
+   "Apr": 4.35,
+   "May": 3.85,
+   "Jun": 3.3,
+   "Jul": 3.3,
+   "Aug": 3.3,
+   "Sep": 3.25,
+   "Oct": 4.35,
+   "Nov": 4.75,
+   "Dec": 4.05
+  }
+ },
+ {
+  "id": "S00057",
+  "name": "Natural Bridge Battlefield Historic State Park",
+  "county": "Leon",
+  "region": "Panhandle",
+  "acres": 2121.0,
+  "access": "Open-Fee Required",
+  "tagline": "site of the second largest Civil War battle in the state with unique natural features found in beautiful North Florida",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$3 per vehicle. $2 pedestrians, bicyclists, extra passengers. Please use the honor box to pay fees. Correct change is required.",
+  "alert": "",
+  "intro": "Natural Bridge is the site of the second largest Civil War battle in Florida and where the St. Marks River drops into a sinkhole and flows underground for one-quarter of a mile before reemerging. During the final weeks of the Civil War, a Union flotilla landed at Apalachee Bay planning to capture Fo",
+  "experiences": [
+   "Fishing",
+   "Hiking",
+   "Picnicking",
+   "Tours"
+  ],
+  "amenities": [
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "historic",
+   "fishing",
+   "hiking",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00093",
+  "name": "Lake Talquin State Park",
+  "county": "Leon",
+  "region": "Panhandle",
+  "acres": 490.0,
+  "access": "Open-Fee Required",
+  "tagline": "A pristine lake surrounded by wooded bluffs is the perfect spot for a family adventure",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$3 per vehicle. Please use the honor box to pay fees. Correct change is required.",
+  "alert": "",
+  "intro": "Nestled on the bluffs overlooking Lake Talquin's southern shore, the park offers outdoor activities for all ages. Visitors will find outstanding freshwater fishing with common species such as largemouth bass, striped bass, speckled perch, bream and catfish being caught off the park's boardwalk or do",
+  "experiences": [
+   "Birding",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Tours",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Canoe Kayak Launch",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion"
+  ],
+  "tags": [
+   "paddling",
+   "fishing",
+   "hiking",
+   "tours"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00059",
+  "name": "Ochlockonee River State Park",
+  "county": "Wakulla",
+  "region": "Panhandle",
+  "acres": 546.0,
+  "access": "Open-Fee Required",
+  "tagline": "Experience a wild Florida river and one of the best-preserved longleaf pine forests in the world",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$4 per vehicle",
+  "alert": "",
+  "intro": "Time stands still on the banks of the Ochlockonee River, where you can find the Real Florida. Ecological restoration at Ochlockonee River State Park has successfully preserved the beautiful longleaf pine forests that once covered much of the state. Trails allow visitors to explore the park and see t",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Camping",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Reunions and Gatherings",
+   "Star Gazing",
+   "Swimming",
+   "Tours",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Campfire Circles",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Interpretive Exhibit",
+   "Meetings and Retreats",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station",
+   "Water Fountain",
+   "Wheelchair Accessible"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Dark skies: best in the dry, clear winter months"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00257",
+  "name": "Bald Point State Park",
+  "county": "Franklin",
+  "region": "Panhandle",
+  "acres": 12152.0,
+  "access": "Open-Fee Required",
+  "tagline": "most picturesque scenic areas along north Florida's Gulf Coast",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$4 per vehicle, up to eight people $2 pedestrian or bicycle",
+  "alert": "Effective Aug. 14, 2024: A habitat improvement project is underway at Bald Point State Park. Sand pines are being removed to allow the land to return to its nat",
+  "intro": "Some of the most picturesque areas along North Florida's Gulf Coast are found within the park, which supports over 12,000 upland acres. Located on Alligator Point where Ochlockonee Bay meets Apalachee Bay, Bald Point State Park offers a multitude of opportunities for land and water activities. Coast",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Camping Primitive",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Roller Blading",
+   "Swimming",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Canoe Kayak Launch",
+   "Nature Trail",
+   "Shower Station"
+  ],
+  "tags": [
+   "beach",
+   "camping",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming"
+  ],
+  "best_months": [
+   "Apr",
+   "Oct",
+   "Nov"
+  ],
+  "season_notes": [
+   "Gulf/North Atlantic water is chilly Dec\u2013Feb",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.8,
+   "Feb": 4.15,
+   "Mar": 4.3,
+   "Apr": 4.35,
+   "May": 3.85,
+   "Jun": 2.6,
+   "Jul": 2.0,
+   "Aug": 2.15,
+   "Sep": 3.15,
+   "Oct": 4.6,
+   "Nov": 4.5,
+   "Dec": 3.8
+  }
+ },
+ {
+  "id": "S00075",
+  "name": "Three Rivers State Park",
+  "county": "Jackson",
+  "region": "Panhandle",
+  "acres": 659.0,
+  "access": "Open-Fee Required",
+  "tagline": "The pristine Lake Seminole stands central in this delightful corner of north Florida where three rivers converge",
+  "hours": "8 a.m. to sunset Central Time",
+  "fees": "$3 per vehicle",
+  "alert": "",
+  "intro": "Where Florida meets the southwest corner of Georgia, the Chattahoochee and Flint rivers converge to form Lake Seminole, the setting for this peaceful park. Looking around the landscape, visitors might catch sight of fox squirrels, white-tailed deer, gray foxes or many species of native and migratory",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Camping",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Hiking",
+   "Mountain Biking",
+   "Paddling",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Tours",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Cabins",
+   "Campfire Circles",
+   "Campgrounds",
+   "Dump Station",
+   "Interpretive Exhibit",
+   "Mountain Bike Trail",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Recycling",
+   "Restroom Facilities",
+   "Water Fountain"
+  ],
+  "tags": [
+   "camping",
+   "cabins",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "tours"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00077",
+  "name": "Torreya State Park",
+  "county": "Liberty, Gadsden",
+  "region": "Panhandle",
+  "acres": 14869.0,
+  "access": "Open-Fee Required",
+  "tagline": "The gorgeous rolling bluffs are home to the extremely rare tree for which the park is named",
+  "hours": "8 a.m. until sunset",
+  "fees": "$3 per vehicle",
+  "alert": "Effective May 12, 2026: The Gregory House at Torreya State Park will be closed on May 17 for maintenance.",
+  "intro": "High bluffs overlooking the Apalachicola River make Torreya one of Florida's most scenic places. Developed by the Civilian Conservation Corps in the 1930s, Torreya is popular for camping, hiking and picnicking. Bird-watching is also a popular activity. Over 100 species of birds have been spotted in",
+  "experiences": [
+   "Birding",
+   "Boating",
+   "Camping",
+   "Camping Primitive",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Cabins",
+   "Campfire Circles",
+   "Campgrounds",
+   "Historic Site",
+   "Museum",
+   "Parking",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "camping",
+   "cabins",
+   "RV",
+   "paddling",
+   "fishing",
+   "hiking"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00025",
+  "name": "Florida Caverns State Park",
+  "county": "Jackson",
+  "region": "Panhandle",
+  "acres": 1450.0,
+  "access": "Open-Fee Required",
+  "tagline": "Venture underground and explore the geological beauty of Florida's caverns",
+  "hours": "8 a.m. to sunset 365 days a year. Cave tours are offered seven days a week from 9 a.m. to 4 p.m. CST.",
+  "fees": "$5 per vehicleCave Tour FeesChildren 2 and under: No feeAges 3 to 12: $9 per personAges 13 and up: $16 per person",
+  "alert": "Cave tours at Florida Caverns State Park will be unavailable on the following dates due to regular cave maintenance: October 14, 21 and 28, 2026. November 18, 2",
+  "intro": "Cool air, the sound of dripping water, a visual array of mystifying stalactites, stalagmites, flowstones and draperies - this is what greets visitors when they explore the otherworldly depths of Florida Caverns. Florida Caverns offers visitors a rarity in the state, a chance to explore stunning cave",
+  "experiences": [
+   "Bicycling",
+   "Boating",
+   "Camping",
+   "Camping Equestrian",
+   "Geo-Seeking",
+   "Paddling",
+   "Picnicking",
+   "Swimming",
+   "Tours",
+   "Walking and Running"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Equestrian Trail",
+   "Interpretive Exhibit",
+   "Parking",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities",
+   "Visitor Center",
+   "Water Fountain"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "paddling",
+   "biking",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.55,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00021",
+  "name": "Falling Waters State Park",
+  "county": "Washington",
+  "region": "Panhandle",
+  "acres": 166.0,
+  "access": "Open-Fee Required",
+  "tagline": "Florida's highest waterfall is surrounded by Huge trees and fern-covered sinkholes",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$5 per vehicle",
+  "alert": "The waterfall output fluctuates depending on rainfall totals. To inquire about the status of the waterfall, contact the park before planning your trip.",
+  "intro": "Huge trees and fern-covered sinkholes line Sinkhole Trail, the boardwalk that leads visitors to Florida's highest waterfall. Falling Waters Sink is a 100-foot-deep, 20-foot-wide cylindrical pit into which flows a small stream that drops 73 feet to the bottom of the sink. The water's final destinatio",
+  "experiences": [
+   "Birding",
+   "Camping",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Swimming",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Campfire Circles",
+   "Campgrounds",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "camping",
+   "RV",
+   "pet friendly",
+   "fishing",
+   "hiking",
+   "swimming"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00042",
+  "name": "John Gorrie Museum State Park",
+  "county": "Franklin",
+  "region": "Panhandle",
+  "acres": 1.0,
+  "access": "Open-Fee Required",
+  "tagline": "A fascinating museum nestled within the historic district of a charming fishing village",
+  "hours": "Open 9 a.m. to 5 p.m. Thursday through Monday, except Thanksgiving, Christmas and New Year's Day. Closed Tuesday and Wednesday.",
+  "fees": "Museum admission fee $2 per person. Children 5 and younger admitted free.",
+  "alert": "",
+  "intro": "A young physician named John Gorrie moved to Apalachicola in the early 1830s when it was a prominent port of trade, commerce and shipping in Florida. Gorrie was deeply involved in his adopted community, serving as postmaster, city treasurer, town council member and bank director. By 1841, concern fo",
+  "experiences": [
+   "Geo-Seeking",
+   "Picnicking"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Interpretive Exhibit",
+   "Museum",
+   "Parking",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "historic"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.65,
+   "Feb": 4.0,
+   "Mar": 4.1,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.25,
+   "Dec": 3.65
+  }
+ }
+]

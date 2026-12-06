@@ -1,0 +1,1703 @@
+[
+ {
+  "id": "S00127",
+  "name": "Cayo Costa State Park",
+  "county": "Lee",
+  "region": "South Florida",
+  "acres": 2667.0,
+  "access": "Open-Fee Required",
+  "tagline": "Encounter a staggering nine miles of untouched beaches",
+  "hours": "8 a.m. to sunset; 365 days a year Ranger station is open until 4 p.m. daily",
+  "fees": "$2 per person. Please use the honor box or ROK unit to pay fees. Correct change is required for the honor box.",
+  "alert": "Effective Oct. 5, 2026: Entrance fees at Cayo Costa State Park are now paid at the Remote Off Grid Kiosk (ROK) or through the visitor service provider at the pa",
+  "intro": "Cayo Costa State Park protects the Charlotte Harbor Estuary and provides visitors with a majestic piece of untouched Florida. An unspoiled Gulf Coast island evokes images of wind-shaped trees, dunes, beaches and freedom to explore. This especially rings true for Cayo Costa Island. Accessible only by",
+  "experiences": [
+   "Boating",
+   "Fishing",
+   "Paddling",
+   "Scuba Diving",
+   "Shelling",
+   "Snorkeling",
+   "Swimming",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Beach",
+   "Pets",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "beach",
+   "boat access only",
+   "pet friendly",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.05,
+   "Feb": 4.05,
+   "Mar": 3.8,
+   "Apr": 3.6,
+   "May": 3.9,
+   "Jun": 3.3,
+   "Jul": 2.7,
+   "Aug": 2.7,
+   "Sep": 2.7,
+   "Oct": 3.65,
+   "Nov": 3.6,
+   "Dec": 4.2
+  }
+ },
+ {
+  "id": "S00211",
+  "name": "Rainbow Springs State Park",
+  "county": "Marion",
+  "region": "North Florida",
+  "acres": 1584.0,
+  "access": "Open-Fee Required",
+  "tagline": "A centuries-old pilgrimage is still being made today",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "Fees vary",
+  "alert": "Effective Sept. 9, 2026: The parking lot at Rainbow Springs State Park will undergo renovations from Sept. 9 to Feb. 4, 2027. Limited parking will be available.",
+  "intro": "The history of Rainbow Springs dates back centuries to a time when native peoples regularly visited this lush spring. Rainbow Springs State Park is a portal to a world of captivating history and breathtaking natural beauty. Here, where the crystal-clear waters of the Rainbow River erupt from the ear",
+  "experiences": [
+   "Birding",
+   "Camping",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Snorkeling",
+   "Swimming",
+   "Tubing",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Campgrounds",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Gardens",
+   "Interpretive Exhibit",
+   "Laundry",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "springs",
+   "camping",
+   "RV",
+   "pet friendly",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "swimming",
+   "tubing"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring water is ~72\u00b0F year-round: best for swimming Jun\u2013Aug when the air is hot",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early"
+  ],
+  "worst_months": [
+   "Sep",
+   "Jul"
+  ],
+  "month_scores": {
+   "Jan": 4.15,
+   "Feb": 4.5,
+   "Mar": 4.35,
+   "Apr": 4.35,
+   "May": 3.5,
+   "Jun": 3.55,
+   "Jul": 3.3,
+   "Aug": 3.3,
+   "Sep": 3.25,
+   "Oct": 4.0,
+   "Nov": 4.25,
+   "Dec": 4.15
+  }
+ },
+ {
+  "id": "S00264",
+  "name": "Dunns Creek State Park",
+  "county": "Putnam",
+  "region": "North Florida",
+  "acres": 6352.0,
+  "access": "Open-Fee Required",
+  "tagline": "6,200 acres of pristine land and water south of a sharp bend in the St. Johns River",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$4 to $5 per vehicle",
+  "alert": "",
+  "intro": "Located south of a sharp bend in the St. Johns River, more than 6,200 acres of natural communities are represented in Dunns Creek State Park. These natural communities include sandhills covered with longleaf pines, wiregrass and sand pine scrub. These protect several endangered and threatened specie",
+  "experiences": [
+   "Bicycling",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Horseback Riding",
+   "Paddling",
+   "Picnicking",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Canoe Kayak Launch",
+   "Equestrian Trail",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00092",
+  "name": "Paynes Prairie Preserve State Park",
+  "county": "Alachua",
+  "region": "North Florida",
+  "acres": 21562.0,
+  "access": "Open-Fee Required",
+  "tagline": "Florida's first state preserve is biologically, historically and geologically unique",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per vehicle",
+  "alert": "",
+  "intro": "Far from the Far West, herds of wild horses and bison roam the prairie in this surprisingly diverse preserve south of Gainesville. Paynes Prairie is unique in many ways. Nowhere else in Florida can visitors experience wild-roaming bison and horses. Nearly 300 species of birds also frequent the park",
+  "experiences": [
+   "Bicycling",
+   "Camping",
+   "Camping Equestrian",
+   "Camping Primitive",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Horseback Riding",
+   "Paddling",
+   "Picnicking",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Campgrounds",
+   "Equestrian Trail",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "RV",
+   "Restroom Facilities",
+   "Shower Station",
+   "Visitor Center"
+  ],
+  "tags": [
+   "preserve",
+   "camping",
+   "RV",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.4,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 3.75,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00019",
+  "name": "Crystal River Preserve State Park",
+  "county": "Citrus",
+  "region": "Central Florida",
+  "acres": 27679.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Step back in time and explore this protected piece of original Florida",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "Discover one of Florida's most productive and biologically diverse estuaries, where freshwater from stunning spring-fed rivers mixes with the saltwater of the Gulf of America. Crystal River Preserve is a true mosaic. Within its borders are more than 27,500 acres of scrub, pinewoods, hardwood forests",
+  "experiences": [
+   "Bicycling",
+   "Boat Tours",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Canoe Kayak Launch",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "springs",
+   "preserve",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "tours"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring water is ~72\u00b0F year-round: best for swimming Jun\u2013Aug when the air is hot"
+  ],
+  "worst_months": [
+   "Sep",
+   "May"
+  ],
+  "month_scores": {
+   "Jan": 4.15,
+   "Feb": 4.5,
+   "Mar": 4.1,
+   "Apr": 4.1,
+   "May": 3.25,
+   "Jun": 3.3,
+   "Jul": 3.3,
+   "Aug": 3.3,
+   "Sep": 3.0,
+   "Oct": 3.5,
+   "Nov": 4.25,
+   "Dec": 4.15
+  }
+ },
+ {
+  "id": "S00085",
+  "name": "Ravine Gardens State Park",
+  "county": "Putnam",
+  "region": "North Florida",
+  "acres": 153.0,
+  "access": "Open-Fee Required",
+  "tagline": "Ancient ravines have been transformed into a rustic tropical garden",
+  "hours": "8 a.m. until sundown, 365 days a year.",
+  "fees": "$5 per vehicle or $2 per pedestrian or cyclist.",
+  "alert": "Effective Sept. 9, 2026: The 1.8 mile park perimeter trail at Ravine Gardens State Park is closed to all vehicle traffic but remains open to pedestrian traffic.",
+  "intro": "Ravine Gardens State Park is one of the nine New Deal-era state parks in Florida. The park has two ravines up to 120 feet deep with steep banks at 45-degree angles. Unlike common gullies, trenches or sinkholes caused by temporary flooding, the steephead ravines are a permanent feature with a spring-",
+  "experiences": [
+   "Bicycling",
+   "Geo-Seeking",
+   "Hiking",
+   "Picnicking",
+   "Reunions and Gatherings",
+   "Tours",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Gardens",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Meetings and Retreats",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "Recycling",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "historic",
+   "pet friendly",
+   "hiking",
+   "biking",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00281",
+  "name": "Weeki Wachee Springs State Park",
+  "county": "Hernando",
+  "region": "Central Florida",
+  "acres": 928.0,
+  "access": "Open-Fee Required",
+  "tagline": "Classic Florida attractions and lush natural wonder rolled into one magnificent park",
+  "hours": "9 a.m. to 5:30 p.m.",
+  "fees": "$13 for adults. $8 for children ages 6 to 12. Ages 5 and under admitted free.",
+  "alert": "Effective Dec. 12, 2025: Due to low water levels, the Wilderness River Cruise at Weeki Wachee Springs State Park will be paused during daytime hours.",
+  "intro": "Step back in time and enjoy the classic mermaid show, but remember this quintessential Old Florida site is also home to the deepest freshwater cave system in the country and abundant protected wildlife. Perhaps the best-known symbol of the yesteryear of Florida tourism, Weeki Wachee's iconic mermaid",
+  "experiences": [
+   "Boat Tours",
+   "Paddling",
+   "Picnicking",
+   "Swimming",
+   "Weddings"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Beach",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Parking",
+   "Playground",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "beach",
+   "springs",
+   "historic",
+   "paddling",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring water is ~72\u00b0F year-round: best for swimming Jun\u2013Aug when the air is hot",
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Sep",
+   "Jul"
+  ],
+  "month_scores": {
+   "Jan": 4.15,
+   "Feb": 4.5,
+   "Mar": 4.1,
+   "Apr": 4.1,
+   "May": 3.75,
+   "Jun": 3.55,
+   "Jul": 3.3,
+   "Aug": 3.3,
+   "Sep": 3.0,
+   "Oct": 4.0,
+   "Nov": 4.25,
+   "Dec": 4.15
+  }
+ },
+ {
+  "id": "S00095",
+  "name": "Indian Key Historic State Park",
+  "county": "Monroe",
+  "region": "Florida Keys",
+  "acres": 111.0,
+  "access": "Open-Fee Required",
+  "tagline": "The forgotten shores and ancient relics tell of the storied past of this tiny piece of paradise",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$2.50 per person",
+  "alert": "Effective April 2026: Indian Key Historic State Park is completely closed to the public while contractors rebuild the Park's dock. The project is slated to take",
+  "intro": "In 1836, Indian Key became the first county seat for Dade County. At the time, the tiny island was the site of a lucrative business that salvaged cargo from shipwrecks in the Florida Keys. Accessible only by boat, the park welcomes visitors who come here to swim, sunbathe and hike. Kayak rentals are",
+  "experiences": [
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Snorkeling",
+   "Swimming",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Canoe Kayak Launch",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail"
+  ],
+  "tags": [
+   "boat access only",
+   "keys",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Keys are packed and pricey Dec\u2013Apr; summer is hot, buggy but quiet"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.05,
+   "Apr": 3.6,
+   "May": 3.15,
+   "Jun": 2.55,
+   "Jul": 2.2,
+   "Aug": 2.2,
+   "Sep": 2.2,
+   "Oct": 2.9,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00218",
+  "name": "Ellie Schiller Homosassa Springs Wildlife State Park",
+  "county": "Citrus",
+  "region": "Central Florida",
+  "acres": 201.0,
+  "access": "Open-Fee Required",
+  "tagline": "An up close experience with Florida's vibrant wildlife",
+  "hours": "9 a.m. to 5:30 p.m. Ticket counters close at 4:45 p.m.",
+  "fees": "Adults (age 13+), $13 Children ages 6-12, $5 Children 5 and under admitted free.",
+  "alert": "Effective Feb. 4, 2026: The shuttle boat services at Ellie Schiller Homosassa Springs State Park are currently unavailable due to low water levels.",
+  "intro": "Discover the wild side of Florida with endangered Florida panther, red wolf, manatee and whooping crane, plus black bear, bobcat and, of course, alligators. When Homosassa Springs was a popular train stop in the early 1900s, passengers could picnic and take a dip in the spring while train cars were",
+  "experiences": [
+   "Birding",
+   "Boat Tours",
+   "Geo-Seeking",
+   "Hiking",
+   "Picnicking",
+   "Tours",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Concession and Restaurant",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Visitor Center",
+   "Water Fountain"
+  ],
+  "tags": [
+   "springs",
+   "manatees",
+   "hiking",
+   "tours"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring water is ~72\u00b0F year-round: best for swimming Jun\u2013Aug when the air is hot",
+   "Manatee season: Nov\u2013Mar (peak Dec\u2013Feb cold snaps)",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Sep",
+   "Jul"
+  ],
+  "month_scores": {
+   "Jan": 4.65,
+   "Feb": 5.0,
+   "Mar": 4.6,
+   "Apr": 4.35,
+   "May": 3.5,
+   "Jun": 3.55,
+   "Jul": 3.3,
+   "Aug": 3.3,
+   "Sep": 3.25,
+   "Oct": 4.0,
+   "Nov": 4.75,
+   "Dec": 4.65
+  }
+ },
+ {
+  "id": "S00097",
+  "name": "Lignumvitae Key Botanical State Park",
+  "county": "Monroe",
+  "region": "Florida Keys",
+  "acres": 10724.0,
+  "access": "Open-Fee Required",
+  "tagline": "A tropical island hideaway covered in hardwood hammock and surrounded by turquoise waters",
+  "hours": "8 a.m. to 4 p.m.Thursday through Monday",
+  "fees": "$2.50 per person visitor fee $2 per person tour fee",
+  "alert": "",
+  "intro": "The virgin tropical hardwood hammock that thrives on this island was once common on most of Florida's Upper Keys. In 1919, William J. Matheson, a wealthy Miami chemist, bought this tiny island and built a caretaker's home with a windmill for electricity and a cistern for rainwater. Today, his hideaw",
+  "experiences": [
+   "Boat Tours",
+   "Boating",
+   "Fishing",
+   "Paddling",
+   "Snorkeling",
+   "Swimming",
+   "Tours"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Historic Site",
+   "Visitor Center"
+  ],
+  "tags": [
+   "historic",
+   "keys",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "swimming",
+   "tours"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Keys are packed and pricey Dec\u2013Apr; summer is hot, buggy but quiet"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.05,
+   "Feb": 4.05,
+   "Mar": 3.8,
+   "Apr": 3.6,
+   "May": 3.15,
+   "Jun": 2.55,
+   "Jul": 2.2,
+   "Aug": 2.2,
+   "Sep": 2.2,
+   "Oct": 2.9,
+   "Nov": 3.6,
+   "Dec": 4.2
+  }
+ },
+ {
+  "id": "S00120",
+  "name": "Honeymoon Island State Park",
+  "county": "Pinellas",
+  "region": "Central Florida",
+  "acres": 2825.0,
+  "access": "Open-Fee Required",
+  "tagline": "White sand beaches, stunning sunsets and a bird-watcher's paradise",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$8 per vehicle",
+  "alert": "Effective April 9, 2024: Erosion and sand migration have separated the northernmost mile of the Honeymoon Island State Park sandspit from the main island, formi",
+  "intro": "A short drive from Tampa, beautiful Honeymoon Island offers visitors an escape from the bustle of city life. One of Florida's best-loved state parks, Honeymoon Island has more than four miles of beach to explore along with a three-mile trail through one of the last remaining virgin slash pine forest",
+  "experiences": [
+   "Bicycling",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Surfing",
+   "Swimming",
+   "Walking and Running",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Concession and Restaurant",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Playground",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "beach",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Nov"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.2,
+   "Apr": 4.1,
+   "May": 3.5,
+   "Jun": 2.75,
+   "Jul": 2.15,
+   "Aug": 2.3,
+   "Sep": 2.7,
+   "Oct": 4.15,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00017",
+  "name": "Crystal River Archaeological State Park",
+  "county": "Citrus",
+  "region": "Central Florida",
+  "acres": 61.0,
+  "access": "Open-Fee Required",
+  "tagline": "Explore a complex of Native American mounds and get a glimpse into Florida's past",
+  "hours": "8 a.m. to sunset 365 days a yearMuseum open 9 a.m. to 5 p.m. Thursday through Monday",
+  "fees": "$3 per vehiclePlease use the honor box to pay fees. correct change is required",
+  "alert": "",
+  "intro": "A National Historic Landmark, this 61-acre, pre-Columbian site has burial mounds, temple/platform mounds, a plaza area and a substantial midden. The six-mound complex is one of the longest continuously occupied sites in Florida. For 1,600 years, the area served as an imposing ceremonial center for N",
+  "experiences": [
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Picnicking",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Amphitheater",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Museum",
+   "Parking",
+   "Pets",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "historic",
+   "pet friendly",
+   "fishing",
+   "hiking"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.65,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00226",
+  "name": "San Pedro Underwater Archaeological Preserve State Park",
+  "county": "Monroe",
+  "region": "Florida Keys",
+  "acres": 651.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Remains of a Dutch-built ship sits encased in ballasts, stones and coral off Indian Key",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "This underwater preserve features a submerged shipwreck that is perfect for diving and snorkeling. Part of a Spanish flotilla, the San Pedro was a 287-ton, Dutch-built ship that sank in a hurricane on July 13, 1733. Its remains were discovered in 1960 in Hawk Channel near Indian Key. After major sal",
+  "experiences": [
+   "Scuba Diving",
+   "Snorkeling",
+   "Swimming"
+  ],
+  "amenities": [],
+  "tags": [
+   "preserve",
+   "keys",
+   "snorkel/dive",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Keys are packed and pricey Dec\u2013Apr; summer is hot, buggy but quiet"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.05,
+   "Feb": 4.05,
+   "Mar": 3.8,
+   "Apr": 3.6,
+   "May": 3.15,
+   "Jun": 2.55,
+   "Jul": 2.2,
+   "Aug": 2.2,
+   "Sep": 2.2,
+   "Oct": 2.9,
+   "Nov": 3.6,
+   "Dec": 4.2
+  }
+ },
+ {
+  "id": "S00082",
+  "name": "Yulee Sugar Mill Ruins Historic State Park",
+  "county": "Citrus",
+  "region": "Central Florida",
+  "acres": 5.0,
+  "access": "Open-No Fee Required",
+  "tagline": "The remnants of a sugar plantation reveal a complex history of slavery and a country in turmoil",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "This site was once part of a 5,000-acre sugar plantation owned by David Levy Yulee. Listed on the National Register of Historic Places, this site was part of a sugar plantation that was operated with the labor of enslaved people during the 1800s. The park features remnants of a steam-driven mill tha",
+  "experiences": [],
+  "amenities": [
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Parking",
+   "Picnic Pavilion"
+  ],
+  "tags": [
+   "historic"
+  ],
+  "best_months": [
+   "Feb",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.0,
+   "Feb": 4.35,
+   "Mar": 4.1,
+   "Apr": 4.25,
+   "May": 3.3,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.45,
+   "Oct": 3.65,
+   "Nov": 4.25,
+   "Dec": 4.0
+  }
+ },
+ {
+  "id": "S00010",
+  "name": "Caladesi Island State Park",
+  "county": "Pinellas",
+  "region": "Central Florida",
+  "acres": 2420.0,
+  "access": "Open-Fee Required",
+  "tagline": "A truly untouched island offering natural delights",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "$6 per boat",
+  "alert": "Effective Sept. 29, 2026: The following docks at Caladesi Island State Park are open for day-use only: A-Dock: South side only. B-Dock: All open - slips 33-64.",
+  "intro": "One of the few untouched islands along the Gulf Coast, Caladesi Island State Park is accessible only by boat, but is worth the extra effort. Whether it is a stroll along the island's pristine beaches or a kayak trip through the bayside mangrove forest, a trip to Caladesi Island is an unforgettable e",
+  "experiences": [
+   "Boating",
+   "Camping Boat",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Shelling",
+   "Swimming",
+   "Weddings"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Beach",
+   "Canoe Kayak Launch",
+   "Concession and Restaurant",
+   "Interpretive Exhibit",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Shower Station"
+  ],
+  "tags": [
+   "beach",
+   "boat access only",
+   "camping",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Nov"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.2,
+   "Apr": 4.1,
+   "May": 3.0,
+   "Jun": 2.25,
+   "Jul": 1.9,
+   "Aug": 2.05,
+   "Sep": 2.45,
+   "Oct": 3.65,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00278",
+  "name": "Price's Scrub State Park",
+  "county": "Marion",
+  "region": "North Florida",
+  "acres": 1201.0,
+  "access": "Open-No Fee Required",
+  "tagline": "Sandy hills to the north and sandy flats to the south provide a quiet charm worth exploring",
+  "hours": "8 a.m. to sunset 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "Price's Scrub is nearly 1,000 acres and a key part of the proposed Northwest Marion Greenway. Price's Scrub State Park was purchased to preserve a biodiversity hotspot as well as for the planned connection of regionally important conservation lands. Price's Scrub is nearly 1,000 acres and a key part",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Hiking",
+   "Horseback Riding"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Equestrian Trail",
+   "Nature Trail",
+   "Parking"
+  ],
+  "tags": [
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00089",
+  "name": "Marjorie Kinnan Rawlings Historic State Park",
+  "county": "Alachua",
+  "region": "North Florida",
+  "acres": 124.0,
+  "access": "Open-Fee Required",
+  "tagline": "This authentic Florida Cracker homestead inspired a Pulitzer Prize winning author",
+  "hours": "Park grounds, including farmyard and trails, are open daily from 9 a.m. to 5 p.m. Access to the interior of the farmhouse is by guided tour only. Tours are conducted on select days.",
+  "fees": "$3 per vehicleThere is no fee for guided tours. Donations are gratefully accepted.",
+  "alert": "Effective Oct. 19, 2026: Marjorie Kinnan Rawlings Historic State Park is currently experiencing intermittent telephone outages due to utility work in the area.",
+  "intro": "Visitors to this old Florida homestead can walk back in time to 1930s farm life when Marjorie Kinnan Rawlings lived and worked in the tiny community of Cross Creek. Her cracker-style home and farm, where she wrote her Pulitzer prize-winning novel \"The Yearling\" and other wonderful works of fiction,",
+  "experiences": [
+   "Geo-Seeking",
+   "Hiking",
+   "Tours"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Gardens",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Pets"
+  ],
+  "tags": [
+   "historic",
+   "pet friendly",
+   "hiking",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00263",
+  "name": "Florida Keys Overseas Heritage Trail",
+  "county": "Monroe",
+  "region": "Florida Keys",
+  "acres": 775.0,
+  "access": "Open-No Fee Required",
+  "tagline": "90 miles of multi-use trails link the Keys, offering visitors a spectacular way to experience the islands",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "Florida Keys Overseas Heritage Trail (FKOHT) features more than 90 linear miles of existing trail paved in segments along a planned 106-mile corridor from Key Largo to Key West. From a locally inspired vision and master plan, the FKOHT is a multi-use bicycle and pedestrian resource that serves as a",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Boating",
+   "Fishing",
+   "Hiking",
+   "Mountain Biking",
+   "Paddling",
+   "Picnicking",
+   "Roller Blading",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Boat Ramp",
+   "Canoe Kayak Launch",
+   "Historic Site",
+   "Mountain Bike Trail",
+   "Nature Trail",
+   "Parking",
+   "Pets"
+  ],
+  "tags": [
+   "trail",
+   "keys",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Keys are packed and pricey Dec\u2013Apr; summer is hot, buggy but quiet"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.3,
+   "Apr": 3.85,
+   "May": 2.9,
+   "Jun": 2.3,
+   "Jul": 1.95,
+   "Aug": 1.95,
+   "Sep": 2.45,
+   "Oct": 3.15,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00259",
+  "name": "Werner-Boyce Salt Springs State Park",
+  "county": "Pasco",
+  "region": "Central Florida",
+  "acres": 3378.0,
+  "access": "Open-Fee Required",
+  "tagline": "Paddle the inlets and bayous that wind through this tranquil salt marsh",
+  "hours": "8 a.m. to sunset",
+  "fees": "$2 for bicycle or pedestrian$4 for vehicle (up to eight people)Please use the ROK unit to pay fees.",
+  "alert": "Effective Oct. 6, 2026: Entrance fees at Werner-Boyce Salt Springs State Park are now paid at the Remote Off Grid Kiosk (ROK) located as you enter the park. Vis",
+  "intro": "Paddle through the tangled mangroves, tidal creeks and expansive salt marshes or take to the open waterways to explore the Gulf of America. You are welcome to bring your own kayaks and canoes or rent them at the park. Our concessionaire, Salty Dog Kayak Rentals, is open 9 a.m. to 4 p.m., Thursday th",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Camping, Primitive Group",
+   "Fishing",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Canoe Kayak Launch",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "camping",
+   "pet friendly",
+   "paddling",
+   "fishing",
+   "hiking",
+   "biking"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Apr"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.05,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.7,
+   "Oct": 3.65,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00222",
+  "name": "Egmont Key State Park",
+  "county": "Hillsborough",
+  "region": "Central Florida",
+  "acres": 311.0,
+  "access": "Open-No Fee Required",
+  "tagline": "secluded island at the mouth of Tampa Bay holds rich American history and stunning natural beauty",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "Although this park is primarily a wildlife refuge, it can be a personal refuge - a place to relax and collect shells along secluded, pristine beaches. Accessible only by boat, Egmont Key has a unique natural and cultural history, including a lighthouse that has stood since 1858. During the 19th cent",
+  "experiences": [
+   "Birding",
+   "Boating",
+   "Fishing",
+   "Hiking",
+   "Picnicking",
+   "Shelling",
+   "Snorkeling",
+   "Swimming",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Beach",
+   "Fort",
+   "Historic Site",
+   "Nature Trail",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "beach",
+   "historic",
+   "boat access only",
+   "snorkel/dive",
+   "fishing",
+   "hiking",
+   "swimming"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.25,
+   "Feb": 4.6,
+   "Mar": 4.45,
+   "Apr": 4.35,
+   "May": 3.5,
+   "Jun": 2.75,
+   "Jul": 2.15,
+   "Aug": 2.3,
+   "Sep": 2.95,
+   "Oct": 4.4,
+   "Nov": 4.5,
+   "Dec": 4.25
+  }
+ },
+ {
+  "id": "S00271",
+  "name": "Gainesville-to-Hawthorne State Trail",
+  "county": "Alachua",
+  "region": "North Florida",
+  "acres": 140.0,
+  "access": "Open-Fee Required",
+  "tagline": "Travel this meandering 16-mile trail for scenic vistas, wildlife sightings and glimpses of railroad history",
+  "hours": "8 a.m. to sunset 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "Gainesville-Hawthorne State Trail stretches 16 miles from the city of Gainesville's Boulware Springs Park through the Paynes Prairie Preserve State Park and other local and state conservation lands. On this historic rail bed turned greenway, you will pass by native plants and wildlife, diverse scene",
+  "experiences": [
+   "Bicycling",
+   "Birding",
+   "Fishing",
+   "Hiking",
+   "Horseback Riding",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Equestrian Trail",
+   "Mountain Bike Trail",
+   "Nature Trail",
+   "Parking",
+   "Pets"
+  ],
+  "tags": [
+   "trail",
+   "pet friendly",
+   "fishing",
+   "hiking",
+   "biking",
+   "equestrian"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.4,
+   "Jun": 2.45,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00050",
+  "name": "Long Key State Park",
+  "county": "Monroe",
+  "region": "Florida Keys",
+  "acres": 1002.0,
+  "access": "Open-Fee Required",
+  "tagline": "Once only for the rich and famous, savor natural luxury found nowhere else.",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "One person, $4.50Two or more people, $6.00 plus 50 cents per additional person.",
+  "alert": "Effective Sept. 26, 2026: Long Key State Park may be closed for portions of the day due to tidal surge flooding from King Tides.Effective July 12, 2026: All pri",
+  "intro": "Historically a favorite tourist spot for the rich and well-to-do, Long Key now serves as a tranquil haven for bird-watching, swimming, kayaking or relaxing on the shoreline as you gaze across the Atlantic Ocean. In the early 20th century, Henry Flagler's Long Key Fishing Camp was a popular luxury de",
+  "experiences": [
+   "Birding",
+   "Camping",
+   "Fishing",
+   "Geo-Seeking",
+   "Hiking",
+   "Paddling",
+   "Picnicking",
+   "Snorkeling",
+   "Star Gazing",
+   "Swimming",
+   "Walking and Running",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Campgrounds",
+   "Parking",
+   "Pets",
+   "Picnic Pavilion",
+   "Restroom Facilities",
+   "Water Fountain"
+  ],
+  "tags": [
+   "keys",
+   "camping",
+   "pet friendly",
+   "snorkel/dive",
+   "paddling",
+   "fishing",
+   "hiking",
+   "swimming"
+  ],
+  "best_months": [
+   "Jan",
+   "Feb",
+   "Dec"
+  ],
+  "season_notes": [
+   "Calmest, clearest water for snorkel/dive May\u2013Aug",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Campgrounds book up ~11 months out for Jan\u2013Mar; reserve early",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips",
+   "Keys are packed and pricey Dec\u2013Apr; summer is hot, buggy but quiet",
+   "Dark skies: best in the dry, clear winter months"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.3,
+   "Feb": 4.3,
+   "Mar": 4.3,
+   "Apr": 3.85,
+   "May": 3.15,
+   "Jun": 2.55,
+   "Jul": 2.2,
+   "Aug": 2.2,
+   "Sep": 2.45,
+   "Oct": 3.15,
+   "Nov": 3.85,
+   "Dec": 4.45
+  }
+ },
+ {
+  "id": "S00004",
+  "name": "Anclote Key Preserve State Park",
+  "county": "Pinellas, Pasco",
+  "region": "Central Florida",
+  "acres": 12210.0,
+  "access": "Open-Fee Required",
+  "tagline": "",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee required",
+  "alert": "Effective Feb. 13, 2025: Please contact the Friends of Anclote Key at anclotecso.org for information on monthly lighthouse tours.",
+  "intro": "Located three miles off the coast of Tarpon Springs, the park is accessible only by private boat or ferry service. Enjoy the blue-green Gulf of America waters that lap gently along the sandy beaches of the four islands that make up Anclote Key Preserve State Park - Anclote Key, North Anclote Bar, So",
+  "experiences": [
+   "Birding",
+   "Boating",
+   "Camping Primitive",
+   "Fishing",
+   "Shelling",
+   "Snorkeling",
+   "Swimming"
+  ],
+  "amenities": [
+   "Beach",
+   "Historic Site",
+   "Restroom Facilities"
+  ],
+  "tags": [
+   "beach",
+   "historic",
+   "preserve",
+   "boat access only",
+   "camping",
+   "snorkel/dive",
+   "fishing",
+   "swimming"
+  ],
+  "best_months": [
+   "Feb",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Sea turtle nesting Mar\u2013Oct (peak Jun\u2013Jul); some beaches restrict lights/access at night",
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration",
+   "Peak hurricane season Aug\u2013Oct; check forecasts for coastal trips"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 4.0,
+   "Feb": 4.35,
+   "Mar": 4.2,
+   "Apr": 4.35,
+   "May": 3.25,
+   "Jun": 2.5,
+   "Jul": 2.15,
+   "Aug": 2.3,
+   "Sep": 2.95,
+   "Oct": 4.15,
+   "Nov": 4.25,
+   "Dec": 4.0
+  }
+ },
+ {
+  "id": "S00109",
+  "name": "Devil's Millhopper Geological State Park",
+  "county": "Alachua",
+  "region": "North Florida",
+  "acres": 67.0,
+  "access": "Open-Fee Required",
+  "tagline": "Discover an unexpected landscape within this remarkable geological wonderland",
+  "hours": "8 a.m. to sunset 365 days a year",
+  "fees": "$4 per vehicle, up to eight visitors. $2 pedestrians and bicyclists.",
+  "alert": "",
+  "intro": "This National Natural Landmark has attracted curious visitors since the 1880s. In the midst of North Florida's sandy terrain and pine forests, there is a bowl-shaped cavity that is 120 feet deep and 500 feet across. Small streams trickle down the steep slopes of the limestone sinkhole, disappearing",
+  "experiences": [
+   "Hiking",
+   "Picnicking",
+   "Tours",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Parking",
+   "Pets",
+   "Restroom Facilities",
+   "Visitor Center"
+  ],
+  "tags": [
+   "historic",
+   "pet friendly",
+   "hiking",
+   "tours"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00189",
+  "name": "Dudley Farm Historic State Park",
+  "county": "Alachua",
+  "region": "North Florida",
+  "acres": 333.0,
+  "access": "Open-Fee Required",
+  "tagline": "Step back in time at this authentic farm preserving a piece of Florida's agricultural past",
+  "hours": "9 a.m. to 5 p.m. Wednesday through SundayClosed Monday and Tuesday",
+  "fees": "$5 per vehicle",
+  "alert": "",
+  "intro": "Experience farm life as it was more than a century ago \u2013 plow the garden, pump water, grind corn and feed the chickens. This National Historic Landmark is a one-of-a-kind, authentic working Florida farm rather than a re-created farmstead. The rural vernacular architecture and cultural landscape help",
+  "experiences": [
+   "Birding",
+   "Geo-Seeking",
+   "Hiking",
+   "Tours",
+   "Weddings",
+   "Wildlife Viewing"
+  ],
+  "amenities": [
+   "Accessible Amenities",
+   "Gardens",
+   "Historic Site",
+   "Interpretive Exhibit",
+   "Nature Trail",
+   "Parking",
+   "Pets",
+   "Restroom Facilities",
+   "Visitor Center"
+  ],
+  "tags": [
+   "historic",
+   "pet friendly",
+   "hiking",
+   "tours"
+  ],
+  "best_months": [
+   "Mar",
+   "Apr",
+   "Nov"
+  ],
+  "season_notes": [
+   "Spring (Mar\u2013Apr) and fall (Sep\u2013Oct) bird migration"
+  ],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.6,
+   "Apr": 4.5,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 3.05,
+   "Oct": 4.25,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ },
+ {
+  "id": "S00081",
+  "name": "Yellow Bluff Fort Historic State Park",
+  "county": "Duval",
+  "region": "North Florida",
+  "acres": 2.0,
+  "access": "Open-No Fee Required",
+  "tagline": "A preserved Civil War encampment lets visitors step back in time",
+  "hours": "8 a.m. to sunset; 365 days a year",
+  "fees": "No fee required",
+  "alert": "",
+  "intro": "This site was an important military position during the Civil War. Located near the mouth of the St. Johns River, this site was an important military position during the Civil War, allowing access to the inland areas of Florida's east coast. There was never an actual fort on Yellow Bluff but an enca",
+  "experiences": [
+   "Picnicking",
+   "Walking and Running"
+  ],
+  "amenities": [
+   "Historic Site",
+   "Nature Trail",
+   "Parking",
+   "Pets"
+  ],
+  "tags": [
+   "historic",
+   "pet friendly"
+  ],
+  "best_months": [
+   "Feb",
+   "Mar",
+   "Nov"
+  ],
+  "season_notes": [],
+  "worst_months": [
+   "Jul",
+   "Aug"
+  ],
+  "month_scores": {
+   "Jan": 3.9,
+   "Feb": 4.25,
+   "Mar": 4.35,
+   "Apr": 4.25,
+   "May": 3.65,
+   "Jun": 2.7,
+   "Jul": 2.1,
+   "Aug": 2.1,
+   "Sep": 2.8,
+   "Oct": 4.0,
+   "Nov": 4.5,
+   "Dec": 3.9
+  }
+ }
+]

@@ -3755,7 +3755,6 @@
   "experiences": [],
   "amenities": [],
   "tags": [
-   "manatees",
    "call ahead / restricted"
   ],
   "drive_miles": 138,
@@ -3764,9 +3763,9 @@
   "tier": "Weekend",
   "months": {
    "overall": [
-    4.7,
-    4.7,
-    4.45,
+    4.2,
+    4.2,
+    3.95,
     3.75,
     3.3,
     2.7,
@@ -3774,8 +3773,8 @@
     2.1,
     2.45,
     3.3,
-    4.25,
-    4.85
+    3.75,
+    4.35
    ],
    "comfort": [
     5,
@@ -3820,9 +3819,6 @@
     4
    ],
    "activity": [
-    5,
-    5,
-    5,
     3,
     3,
     3,
@@ -3830,8 +3826,11 @@
     3,
     3,
     3,
-    5,
-    5
+    3,
+    3,
+    3,
+    3,
+    3
    ]
   },
   "best_months": [
@@ -3839,9 +3838,7 @@
    "Feb",
    "Dec"
   ],
-  "season_notes": [
-   "Manatee season: Nov\u2013Mar (peak Dec\u2013Feb cold snaps)"
-  ],
+  "season_notes": [],
   "counts_toward_175": true
  },
  {
@@ -8492,7 +8489,6 @@
   ],
   "tags": [
    "beach",
-   "boat access only",
    "pet friendly",
    "snorkel/dive",
    "paddling",
@@ -8766,7 +8762,6 @@
   ],
   "tags": [
    "beach",
-   "boat access only",
    "paddling",
    "fishing",
    "hiking",

@@ -38,6 +38,10 @@ def hav(a, b, c, d):
 def hm(m): return f"{m//60}h {m%60:02d}m" if m >= 60 else f"{m} min"
 
 parks = json.load(open(os.path.join(ROOT, "data", "parks.json")))
+CONTENT = {}
+cpath = os.path.join(ROOT, "content", "fl.json")
+if os.path.exists(cpath):
+    CONTENT = {c["id"]: c for c in json.load(open(cpath))}
 outline = json.load(open(os.path.join(ROOT, "data", "fl_outline.json")))
 slugs = set()
 for p in parks:
@@ -49,7 +53,13 @@ for p in parks:
 
 # ---------------- app data (trimmed) ----------------
 app_fields = ["id","slug","name","county","region","lat","lon","address","url","acres","access","tagline","hours","fees","fee_num","alert","intro","experiences","amenities","tags","months","best_months","season_notes","counts"]
-app_parks = [{k: p[k] for k in app_fields} for p in parks]
+app_parks = []
+for p in parks:
+    rec = {k: p[k] for k in app_fields}
+    c = CONTENT.get(p["id"])
+    if c:
+        rec["tagline"] = c["headline"]; rec["intro"] = c["summary"]; rec["why_go"] = c.get("why_go", []); rec["good_to_know"] = c.get("good_to_know", [])
+    app_parks.append(rec)
 
 # ---------------- shared page chrome ----------------
 CSS = """
@@ -104,7 +114,11 @@ def when_text(p):
     peak_act = [MONTH_FULL[i] for i in range(12) if a[i] >= 5]
     if hot: s.append(f"Heat and humidity peak in {hot[0]}–{hot[-1]}" + ("." if not buggy else f", and mosquitoes are at their worst {buggy[0]}–{buggy[-1]}."))
     if crowded: s.append(f"Expect the biggest crowds in {crowded[0]}" + (f" through {crowded[-1]}" if len(crowded) > 1 else "") + "; go midweek or arrive at opening.")
-    if peak_act: s.append(f"If you're coming specifically for what this park does best, {peak_act[0]}" + (f"–{peak_act[-1]}" if len(peak_act) > 1 else "") + " is when it shines.")
+    if peak_act and len(peak_act) <= 6:
+        idx = [i for i in range(12) if a[i] >= 5]
+        contiguous = idx == list(range(idx[0], idx[-1]+1))
+        span = (f"{peak_act[0]}–{peak_act[-1]}" if contiguous and len(peak_act) > 1 else ", ".join(peak_act))
+        s.append(f"If you're coming specifically for what this park does best, {span} is when it shines.")
     s.append(f"The months to skip, if you can, are {low[0]} and {low[1]}.")
     return " ".join(s)
 
@@ -135,16 +149,17 @@ urls = []
 for p in parks:
     near = sorted([(hav(p["lat"], p["lon"], q["lat"], q["lon"]), q) for q in parks if q is not p and q["counts"]], key=lambda x: x[0])[:6]
     feats = [t for t in p["tags"] if t not in ("CLOSED","call ahead / restricted")]
+    c = CONTENT.get(p["id"])
     title = f"{p['name']}: Best Time to Visit, Fees, Camping & What to Do"
-    desc = f"When to visit {p['name']} ({p['county']} County, {p['region']}): best months are {', '.join(p['best_months'])}. Fees, hours, camping, amenities and drive times."
-    ld = {"@context":"https://schema.org","@type":"TouristAttraction","name":p["name"],"description":p["tagline"] or desc,
+    desc = (c and c.get("meta_description")) or f"When to visit {p['name']} ({p['county']} County, {p['region']}): best months are {', '.join(p['best_months'])}. Fees, hours, camping, amenities and drive times."
+    ld = {"@context":"https://schema.org","@type":"TouristAttraction","name":p["name"],"description":(c["headline"] if c else p["tagline"]) or desc,
           "address":{"@type":"PostalAddress","streetAddress":p["address"],"addressRegion":"FL","addressCountry":"US"},
           "geo":{"@type":"GeoCoordinates","latitude":p["lat"],"longitude":p["lon"]},"url":DOMAIN+f"/{STATE['slug']}/{p['slug']}/",
           "sameAs":[p["url"]] if p["url"] else [], "isAccessibleForFree": p["fee_num"] == 0, "touristType": p["tags"][:6]}
     body = f"""
 <div class="wrap">
 <section class="hero"><div class="note"><a href="/florida/">Florida state parks</a> › {esc(p['region'])}</div>
-<h1>{esc(p['name'])}</h1><div class="tag">{esc(p['tagline'])}</div>
+<h1>{esc(p['name'])}</h1><div class="tag">{esc(c['headline'] if c else p['tagline'])}</div>
 <p><b>Best months: {', '.join(p['best_months'])}</b> · {esc(p['county'])} County · {int(round(p['acres'])):,} acres · {esc(p['fees'].split('.')[0]) if p['fees'] else 'Fee not listed'}</p>
 <a class="cta" href="/#{p['slug']}">See it on the map &amp; get your drive time →</a>{f'<a class="cta alt" href="{p["url"]}" rel="noopener">Official page ↗</a>' if p['url'] else ''}</section>
 
@@ -157,7 +172,9 @@ for p in parks:
 {('<ul class="plain">' + ''.join(f'<li>{esc(n)}</li>' for n in p['season_notes']) + '</ul>') if p['season_notes'] else ''}
 </div>
 <div class="ad">ad</div>
-<div class="card"><h2>About the park</h2><p>{esc(p['intro'])}…</p>
+<div class="card"><h2>About the park</h2>{''.join(f"<p>{esc(par)}</p>" for par in c['summary'].split(chr(10)+chr(10))) if c else f"<p>{esc(p['intro'])}…</p>"}
+{('<h3 style="font-size:16px;margin-top:10px">Why go</h3><ul class="plain">' + ''.join(f'<li>{esc(b)}</li>' for b in c['why_go']) + '</ul>') if c and c.get('why_go') else ''}
+{('<h3 style="font-size:16px;margin-top:10px">Good to know</h3><ul class="plain">' + ''.join(f'<li>{esc(b)}</li>' for b in c['good_to_know']) + '</ul>') if c and c.get('good_to_know') else ''}
 <div class="facts">
 <div><b>Hours</b>{esc(p['hours']) or '—'}</div><div><b>Fees</b>{esc(p['fees']) or '—'}</div><div><b>Address</b>{esc(p['address'])}</div>
 <div><b>Access</b>{esc(p['access'])}</div><div><b>Region</b>{esc(p['region'])} · {esc(p['county'])} County</div><div><b>Size</b>{int(round(p['acres'])):,} acres</div>
