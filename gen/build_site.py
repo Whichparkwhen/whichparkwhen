@@ -27,7 +27,9 @@ MONTH_WHY = {
  11:"Cool and dry. Manatees, clear skies, stargazing. Holiday weeks fill campgrounds and the Keys."}
 RAMP = ["#e5e1d6","#c9ddd3","#93c6b2","#4faa8d","#0f766e"]
 TODAY = datetime.date.today().isoformat()
-ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")  # e.g. ca-pub-1234567890123456 once approved
+CONFIG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")))
+ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", CONFIG.get("adsense_client", ""))
+ADS_HEAD = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>' if ADSENSE_CLIENT else ""
 
 def slugify(s):
     s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
@@ -92,7 +94,7 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{url}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script><script src="/assets/consent.js" defer></script>{extra}</head><body>
+<style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script>{ads_head}<script src="/assets/consent.js" defer></script>{extra}</head><body>
 <header class="site"><div class="wrap"><a class="brand" href="/">Which Park <span>When</span></a><nav><a href="/">Map</a><a href="/florida/">All parks</a><a href="/florida/lists/">Lists</a><a href="/about/">About</a></nav></div></header>
 """
 FOOT = f"""<footer class="site"><div class="wrap"><a href="/">Map &amp; planner</a><a href="/florida/">All Florida state parks</a><a href="/florida/lists/">Lists &amp; guides</a><a href="/about/">About &amp; data sources</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><div style="margin-top:8px">Park details come from official state park sources and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: {TODAY}.</div></div></footer></body></html>"""
@@ -101,7 +103,7 @@ def page(path, title, desc, body, extra=""):
     url = DOMAIN + path
     os.makedirs(os.path.join(SITE, path.strip("/")), exist_ok=True)
     with open(os.path.join(SITE, path.strip("/"), "index.html"), "w") as f:
-        f.write(HEAD.format(title=esc(title), desc=esc(desc), url=url, css=CSS, extra=extra, adsense=ADSENSE_CLIENT) + body + FOOT)
+        f.write(HEAD.format(title=esc(title), desc=esc(desc), url=url, css=CSS, extra=extra, adsense=ADSENSE_CLIENT, ads_head=ADS_HEAD) + body + FOOT)
     return url
 
 # ---------------- park page content ----------------
@@ -278,7 +280,7 @@ app = (tpl.replace("{{TITLE}}", "Which Park When — every Florida state park, w
           .replace("{{DESC}}", "Interactive map of all 175 Florida state parks with the best month to visit each one, real drive times from your home, filters for camping, beaches, springs and more, and a checklist to track your visits.")
           .replace("{{STATE}}", json.dumps(STATE)).replace("{{OUTLINE}}", json.dumps(outline, separators=(",",":")))
           .replace("{{PARKS}}", json.dumps(app_parks, separators=(",",":")).replace("</script", "<\\/script"))
-          .replace("{{MONTH_WHY}}", json.dumps(MONTH_WHY)).replace("{{ADSENSE}}", ADSENSE_CLIENT).replace("{{DEFAULT_HOME}}", json.dumps(STATE["default_home"])))
+          .replace("{{MONTH_WHY}}", json.dumps(MONTH_WHY)).replace("{{ADSENSE}}", ADSENSE_CLIENT).replace("{{ADS_HEAD}}", ADS_HEAD).replace("{{DEFAULT_HOME}}", json.dumps(STATE["default_home"])))
 os.makedirs(SITE, exist_ok=True)
 open(os.path.join(SITE, "index.html"), "w").write(app)
 import shutil; shutil.copytree(os.path.join(ROOT, "gen", "assets"), os.path.join(SITE, "assets"), dirs_exist_ok=True)
@@ -289,7 +291,7 @@ json.dump(app_parks, open(os.path.join(SITE, "data", f"{STATE['abbr'].lower()}.j
 urls.insert(0, DOMAIN + "/")
 open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls) + "</urlset>")
 open(os.path.join(SITE, "404.html"), "w").write(open(os.path.join(ROOT, "gen", "404.html")).read()) if os.path.exists(os.path.join(ROOT, "gen", "404.html")) else None
-open(os.path.join(SITE, "ads.txt"), "w").write(f"google.com, {ADSENSE_CLIENT.replace(chr(99)+chr(97)+chr(45),chr(0)) if False else ADSENSE_CLIENT.replace('ca-','')}, DIRECT, f08c47fec0942fa0\n" if ADSENSE_CLIENT else "")
+open(os.path.join(SITE, "ads.txt"), "w").write(("google.com, " + ADSENSE_CLIENT.replace("ca-", "") + ", DIRECT, f08c47fec0942fa0\n") if ADSENSE_CLIENT else "")
 open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 open(os.path.join(SITE, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/data/*\n  Cache-Control: public, max-age=3600\n")
 print(f"built {len(urls)} pages → {SITE}")
