@@ -156,7 +156,7 @@ function hav(a,b,c,d){const R=3958.8,t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b);cons
 function applyDrive(d){ PARKS.forEach(p=>{ const r=d&&d[p.id]; if(r){p.drive_miles=r[0];p.drive_min=r[1];p.estimated=!!r[2];} else {p.drive_miles=null;p.drive_min=null;} p.tier=tierOf(p.drive_min); }); }
 function estimateDrive(){ const d={}; PARKS.forEach(p=>{ const mi=Math.round(hav(home.lat,home.lon,p.lat,p.lon)*1.3); d[p.id]=[mi,Math.round(mi/(mi<40?38:mi<120?52:60)*60),1]; }); return d; }
 async function routeAll(){
-  const key="wpw.drive."+home.lat.toFixed(3)+","+home.lon.toFixed(3);
+  const key="wpw.drive."+STATE.abbr+"."+(+home.lat).toFixed(3)+","+(+home.lon).toFixed(3);
   const cached=ls(key); if(cached){ applyDrive(cached); return; }
   applyDrive(estimateDrive()); refreshAll();
   try{
