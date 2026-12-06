@@ -1,0 +1,441 @@
+[
+ {
+  "id": "nps-rocr",
+  "headline": "A forested city park that rewards cool months",
+  "summary": "Rock Creek Park is a city park in Washington, D.C., authorized back in 1890. It counts as the third national park the federal government ever designated. People use it to get out of the urban grind: walking, biking, paddling, fishing, horseback riding, or just sitting under big trees.\n\nGo in fall or late winter. October and November score highest, with February also strong. Early to mid October usually brings the best color, and fall and winter new-moon nights give the clearest skies. Skip July and August. Summer here is hot and humid, with July the hottest month, and bugs peak from June through September. Spring is pleasant, with highs around 67 degrees, though D.C. weather can swing without warning. Crowds are light in winter and a bit heavier in summer, but heat is the real reason to stay away then.",
+  "why_go": [
+   "Hike or bike through forest within the city",
+   "Paddle or fish the water",
+   "Ride horses on the equestrian routes",
+   "Picnic and let kids use the playground",
+   "Watch wildlife and catch fall color"
+  ],
+  "good_to_know": [
+   "Open sunrise to sunset",
+   "Has a museum and a playground",
+   "Weather is erratic; pack layers in spring and fall"
+  ],
+  "meta_description": "Rock Creek Park in Washington, D.C.: best in October, November and February for hiking and biking. Skip the hot, buggy July and August."
+ },
+ {
+  "id": "nps-romo",
+  "headline": "Peaks, lakes and elk country, best at the edges",
+  "summary": "Rocky Mountain National Park covers 415 square miles of Colorado high country, from montane meadows up through alpine lakes to peaks above 14,000 feet. There is hiking, fishing, climbing, wildlife viewing, camping with RV sites, a visitor center, and waterfalls. Winter adds skiing, snowshoeing and sledding on groomed areas.\n\nSeptember scores best, followed by a run of winter months from December through February. Summer is the most comfortable for temperature, but July and August are the most crowded and the bugs are worse in June and July. Snowmelt and spring rain make waterfalls strongest from March to May. November is the weak month: it is cold and uncomfortable and not yet good for winter sports. Weather shifts fast with elevation, which starts at 7,800 feet, so bring layers any day you go. Fall and winter new-moon nights give the darkest skies.",
+  "why_go": [
+   "Hike through meadows, alpine lakes and high peaks",
+   "Watch wildlife across several life zones",
+   "Ski or snowshoe on groomed winter terrain",
+   "See waterfalls at full flow in spring",
+   "Climb, fish or camp with an RV"
+  ],
+  "good_to_know": [
+   "Entrance is $30 per private vehicle",
+   "Open all day",
+   "Elevation runs from 7,800 feet to over 14,000; weather can change within hours"
+  ],
+  "meta_description": "Rocky Mountain National Park: best in September and winter (Dec to Feb). Summer is warm but crowded; November is the weakest month. Entrance is $30."
+ },
+ {
+  "id": "nps-rowi",
+  "headline": "A short urban history stop, best in fall",
+  "summary": "Roger Williams National Memorial sits in Providence, Rhode Island, on the ground where Williams founded the city in 1636 after being banished by the English. It is a small historic site rather than a nature park, so plan on a brief visit, not a full day. The record lists no hiking, water access or other activities here, only the history and a family-friendly setting.\n\nThe best times are September, October and March. Spring and fall are mild, with temperatures from the 50s to 60s Fahrenheit and occasional rain. Summer is comfortable, but mosquitoes and bugs are worst in June, and crowds peak in July and August. January and February are the weak months: cold, and many facilities and some roads close in winter. Check what is open before you go in the cold season.",
+  "why_go": [
+   "Learn how Providence was founded in 1636",
+   "Take a short, easy history visit",
+   "Walk the grounds with a stroller",
+   "Combine it with time in downtown Providence"
+  ],
+  "good_to_know": [
+   "Open sunrise to sunset",
+   "No entrance fee is listed",
+   "Some facilities close in winter; check ahead"
+  ],
+  "meta_description": "Roger Williams National Memorial in Providence: best in September, October and March. January and February are cold and some facilities close."
+ },
+ {
+  "id": "nps-roca",
+  "headline": "A memorial island park for the mild months",
+  "summary": "Roosevelt Campobello International Park is a memorial to Franklin D. Roosevelt and a symbol of cooperation between the United States and Canada. FDR summered on Campobello Island for many years and kept his connection to it even after he contracted polio and visited less often. It is a history and museum stop, family friendly and stroller friendly, rather than an outdoor adventure destination.\n\nSeptember, October and March score best. Summer runs roughly 50 to 80 degrees Fahrenheit and is the most comfortable season, though bugs peak in June and crowds in July and August. Fall ranges from about 25 to 70 degrees, so dress in layers. January and February are the worst months: cold, and many facilities and some roads close in winter. Confirm opening details before heading out in the off season, because the island has all four seasons.",
+  "why_go": [
+   "Visit the memorial to FDR",
+   "Tour the museum",
+   "Learn about his family summers on the island",
+   "Stroll the grounds with kids"
+  ],
+  "good_to_know": [
+   "Open sunrise to sunset",
+   "Many facilities and some roads close in winter",
+   "Plan for layers; fall can drop to 25 degrees"
+  ],
+  "meta_description": "Roosevelt Campobello International Park in Maine: best in September, October and March. Winter closures make January and February a poor choice."
+ },
+ {
+  "id": "nps-rori",
+  "headline": "A Bay Area history stop, best in spring and fall",
+  "summary": "Rosie the Riveter WWII Home Front National Historical Park honors the work and sacrifice of American civilians during the war. Its stories cover how varied communities lived, worked and shared space in a time of both opportunity and loss. It is mostly a museum and history visit, with a scenic drive component, and it suits families and strollers.\n\nGo in March, April or October, when comfort scores are at their highest. Spring and fall also bring fewer people than summer. Skip July and August: crowds peak and the Bay Area stays cold and windy year round, so summer is not warm in any useful way. Bring a jacket whatever month you pick. Hours are 10:00AM to 5:00PM, so plan the visit within that window.",
+  "why_go": [
+   "Learn how civilians powered the WWII home front",
+   "Visit the museum",
+   "Hear a range of community stories",
+   "Take the scenic drive"
+  ],
+  "good_to_know": [
+   "Open 10:00AM to 5:00PM",
+   "No entrance fee is listed",
+   "Weather can be cold and windy any time of year"
+  ],
+  "meta_description": "Rosie the Riveter WWII Home Front National Historical Park in California: best March, April and October. July and August bring crowds and wind."
+ },
+ {
+  "id": "nps-ruca",
+  "headline": "A cave site you view, not enter, in cool months",
+  "summary": "Russell Cave National Monument in Alabama is an archeological site with one of the most complete prehistoric records in the Southeast. Artifacts found in the 1950s span 12,000 years of use in a single place. You cannot go inside the cave, so the visit centers on the museum and exhibits. There is also hiking and wildlife viewing.\n\nThe best months are October, November and February. Bridgeport has mild winters, with average temperatures in the low 50s, and summers in the high 80s, with about 50 inches of rain a year. July and August are the worst: hot, humid and buggy. Early to mid October usually brings peak fall color. Hours are 8:00AM to 4:30PM, so arrive early enough to see the museum and walk. Crowds are light most of the year.",
+  "why_go": [
+   "See artifacts spanning 12,000 years",
+   "Tour the museum",
+   "Hike around the monument",
+   "Look for wildlife",
+   "Learn how the cave was used"
+  ],
+  "good_to_know": [
+   "Open 8:00AM to 4:30PM",
+   "You cannot enter the cave",
+   "No entrance fee is listed"
+  ],
+  "meta_description": "Russell Cave National Monument in Alabama: best in October, November and February. Skip hot, buggy July and August. You cannot enter the cave."
+ },
+ {
+  "id": "nps-sahi",
+  "headline": "Theodore Roosevelt's home, best in early fall",
+  "summary": "Sagamore Hill was the home of Theodore Roosevelt from 1885 until his death in 1919, and the base of his \"Summer White House\" while he was president. The site covers 83 acres with historic buildings, trails and natural surroundings. You can hike, bike, picnic, watch wildlife and visit the museum.\n\nSeptember, October and November are the best months, and September and October also score highest for activity. Early to mid October usually brings peak fall color. Summer is comfortable but buggy in June, with highs from 70 to the upper 80s Fahrenheit and possible thunderstorms. The Atlantic and Long Island Sound moderate the climate. January and February are the worst: cold, and many facilities and some roads close in winter. New-moon nights in fall and winter give the clearest skies for stargazing.",
+  "why_go": [
+   "Tour the historic buildings",
+   "Hike the trails across 83 acres",
+   "Bike and picnic on site",
+   "Watch wildlife",
+   "Visit the museum"
+  ],
+  "good_to_know": [
+   "Open sunrise to sunset",
+   "No entrance fee is listed",
+   "Some facilities close in winter"
+  ],
+  "meta_description": "Sagamore Hill National Historic Site in New York: best September to November. Winter closures make January and February a poor time to visit."
+ },
+ {
+  "id": "nps-sagu",
+  "headline": "Giant cactus country, best from winter to spring",
+  "summary": "Saguaro National Park protects the large saguaro cactus on two sides of Tucson, Arizona. It suits drivers, hikers, bikers and campers, and the visitor center is a good place to start. Sunsets and dark skies are a big part of the appeal.\n\nGo from January through April, with March the top month. Comfort is excellent from November to March, and wildflowers peak in March and April in a wet year. Winter daytime highs run from the low 50s to the high 70s Fahrenheit. Avoid June through August. Summer temperatures range from the mid-90s to low 110s, and the park advises limiting outdoor activity to before 10am or after 4pm. Crowds are heavier in winter, but that trade beats the heat. New-moon nights in fall and winter give the clearest skies.",
+  "why_go": [
+   "See giant saguaros at sunset",
+   "Hike or bike the desert",
+   "Take a scenic drive",
+   "Camp and stargaze",
+   "Stop at the visitor center"
+  ],
+  "good_to_know": [
+   "Entrance is $25 per private vehicle",
+   "Open all day",
+   "In summer, stay out before 10am or after 4pm"
+  ],
+  "meta_description": "Saguaro National Park near Tucson: best January through April, with March on top. Summer highs reach the 110s, so skip June to August."
+ },
+ {
+  "id": "nps-sacr",
+  "headline": "A small paddling and history site for early autumn",
+  "summary": "Saint Croix Island International Historic Site marks the harsh winter of 1604-1605, when Pierre Dugua's French expedition was iced in and 35 of 79 men died. Trade with native people in spring helped the survivors, and the party left by summer. Today it is a quiet Maine site for history, paddling, wildlife viewing and water views.\n\nSeptember, October and March score best. Summer runs about 50 to 80 degrees Fahrenheit, but bugs peak in June and crowds in July and August. Fall ranges from about 25 to 70, so layer up. January and February are the worst months: cold, and many facilities and some roads close in winter. Hours vary by day, so check the official page before you drive out, especially in the off season.",
+  "why_go": [
+   "Learn the story of the 1604 winter",
+   "Paddle the nearby water",
+   "Watch for wildlife",
+   "Enjoy the water views"
+  ],
+  "good_to_know": [
+   "Hours vary by day; check the official page",
+   "No entrance fee is listed",
+   "Winter closures are common"
+  ],
+  "meta_description": "Saint Croix Island International Historic Site in Maine: best in September, October and March. January and February bring cold and closures."
+ },
+ {
+  "id": "nps-sacn",
+  "headline": "River paddling, best late summer into fall",
+  "summary": "Saint Croix National Scenic Riverway joins the St. Croix and Namekagon rivers into more than 200 miles of clean water through forest. You can paddle, boat, fish, tube, camp, hike and hunt, and there are historic towns along the way. A boat ramp and camping are available.\n\nThe best months are August, September and October. The water is warm enough for swimming from mid-June through August, and early to mid October usually brings peak color. Activity scores peak from June through September. Avoid January and February: the cold is hard and many facilities and some roads close. Early spring is risky too, because melting snow and ice make the water high, fast and cold. Bugs are worst in June, and severe weather can hit from mid-spring through late summer.",
+  "why_go": [
+   "Paddle or tube the rivers",
+   "Fish and boat from the ramp",
+   "Camp along the riverway",
+   "Hike and explore historic towns",
+   "See fall color on the water"
+  ],
+  "good_to_know": [
+   "Open all day; access is year-round",
+   "Many facilities close in winter",
+   "Spring water is high, fast and cold"
+  ],
+  "meta_description": "Saint Croix National Scenic Riverway in Wisconsin: best August to October for paddling, tubing and fall color. Spring water is fast and cold."
+ },
+ {
+  "id": "nps-sapa",
+  "headline": "A small colonial church site for mild months",
+  "summary": "Saint Paul's Church National Historic Site in Eastchester, New York, preserves a church that has played a role in local life since 1665. Townspeople voted nearby and the militia drilled outside. During the American Revolution, troops tore down the old wooden meetinghouse for firewood and turned the unfinished stone chapel into a hospital. It is a small history and museum stop with picnicking.\n\nSeptember, October and March score best. Weather matches New York City. Summer is comfortable, though crowds peak in July and August and bugs in June. January and February are the worst: cold, and many facilities and some roads close in winter. Hours vary by day, so check the official page first and confirm what is open in the cold months.",
+  "why_go": [
+   "Learn about colonial Eastchester",
+   "Hear how the Revolution hit the church",
+   "Visit the museum",
+   "Picnic nearby"
+  ],
+  "good_to_know": [
+   "Hours vary by day; check the official page",
+   "No entrance fee is listed",
+   "Winter closures are common"
+  ],
+  "meta_description": "Saint Paul's Church National Historic Site in New York: best September, October and March. Winter closures make January and February a poor choice."
+ },
+ {
+  "id": "nps-saga",
+  "headline": "Art, gardens and snow in New Hampshire",
+  "summary": "Saint-Gaudens National Historical Park preserves the home and studio of sculptor Augustus Saint-Gaudens, who lived from 1848 to 1907. You can study his bronze sculptures, walk the grounds, and follow the tradition of the Cornish Colony of artists. There are trails, a museum, a waterfall, picnicking and wildlife viewing.\n\nThe top months are January, February, March, September and October. Winter earns its score because the grounds are groomed for skiing, snowshoeing or sledding. Early to mid October usually brings peak fall color, and waterfalls run strongest from March to May. June and July score lowest: bugs are worst in June, and summer days can be hot and humid, with averages in the 70s and low 80s Fahrenheit. Fall evenings drop into the upper 40s and low 50s.",
+  "why_go": [
+   "See Augustus Saint-Gaudens' bronze sculptures",
+   "Tour his home and studio",
+   "Hike the grounds and see the waterfall",
+   "Ski or snowshoe in winter",
+   "Picnic and watch wildlife"
+  ],
+  "good_to_know": [
+   "Entrance is $10 per person",
+   "Hours vary by day; check the official page",
+   "Fall evenings can be cool"
+  ],
+  "meta_description": "Saint-Gaudens National Historical Park in New Hampshire: best in January, September and October. June and July bring bugs and humid heat. $10 entry."
+ },
+ {
+  "id": "nps-sama",
+  "headline": "Salem's waterfront history, best in fall",
+  "summary": "Salem Maritime National Historical Park was established in 1938 as the first National Historic Site in the country. It covers nine acres and twelve historic structures along the Salem waterfront, plus a downtown visitor center. The park interprets more than 600 years of New England maritime history. There is a museum, a lighthouse and water views.\n\nSeptember, October and November are the best months. Early to mid October usually brings peak fall color. Summer is comfortable, but crowds peak in July and August and bugs in June. January and February are the worst: cold, and many facilities and some roads close in winter. New England weather is unpredictable in every season, so bring layers and check what is open before you visit, especially from December through March.",
+  "why_go": [
+   "Walk the historic waterfront",
+   "Tour twelve historic structures",
+   "Visit the museum and visitor center",
+   "See the lighthouse and harbor views"
+  ],
+  "good_to_know": [
+   "Open all day",
+   "No entrance fee is listed",
+   "Some facilities close in winter"
+  ],
+  "meta_description": "Salem Maritime National Historical Park in Massachusetts: best September to November. Winter closures make January and February a poor time to go."
+ },
+ {
+  "id": "nps-sapu",
+  "headline": "Three mission sites on the high desert",
+  "summary": "Salinas Pueblo Missions National Monument in central New Mexico has three separate sites that tell of early encounters between Spanish and Pueblo peoples, including cultural borrowing and conflict. You can hike, picnic, watch wildlife and visit the museum, and dark skies are a draw.\n\nThe best months are April, March and October. Wildflowers peak in March and April in a wet year. At 6,100 to 6,500 feet in an arid climate, winters can be cold and snowy, while summer highs top 90 degrees Fahrenheit with cool evenings. July and August are the worst, and June to September often brings thunderstorms. Crowds are low in winter and heavier through spring. New-moon nights in fall and winter give the clearest skies. Hours are 9:00AM to 5:00PM.",
+  "why_go": [
+   "Explore three mission sites",
+   "Hike the grounds",
+   "See wildflowers in a wet spring",
+   "Visit the museum",
+   "Stargaze on dark nights"
+  ],
+  "good_to_know": [
+   "Open 9:00AM to 5:00PM",
+   "No entrance fee is listed",
+   "Thunderstorms are common from June to September"
+  ],
+  "meta_description": "Salinas Pueblo Missions National Monument in New Mexico: best in March, April and October. July and August are hot with afternoon storms."
+ },
+ {
+  "id": "nps-sari",
+  "headline": "Closed for now; a Caribbean bay with deep history",
+  "summary": "Salt River Bay National Historical Park and Ecological Preserve is listed as closed, so check with the park before planning any trip. When open, it documents the human and natural story of the Caribbean, from the earliest indigenous settlements to clashes among seven European colonial powers. Paddling, swimming and snorkeling are the recorded activities, along with a museum.\n\nIf access returns, the best months are December through February, when comfort is highest and bugs are low. Swimming season runs roughly May to September, but summer is hot, buggy and uncomfortable, and July and August score lowest. Fall adds hurricane-season risk for the region. Crowd levels are lower in winter, and winter is the time to pick for the best balance.",
+  "why_go": [
+   "Learn Caribbean history across many eras",
+   "Paddle the bay",
+   "Swim and snorkel",
+   "Visit the museum"
+  ],
+  "good_to_know": [
+   "Listed as closed; call ahead before going",
+   "No entrance fee is listed",
+   "Best conditions are December to February"
+  ],
+  "meta_description": "Salt River Bay National Historical Park (VI) is listed as closed. If it reopens, winter (Dec to Feb) is best; July and August are hot and buggy."
+ },
+ {
+  "id": "nps-saan",
+  "headline": "Four-season history, best in mild winter and fall",
+  "summary": "San Antonio Missions National Historical Park is the only UNESCO World Heritage Site in Texas. Its missions have been community centers since the early 1700s, and they brought new technology and new cultural rules to the region. You can hike, bike, watch wildlife, take a scenic drive and visit the museum.\n\nThe best months are November, December and February. Comfort peaks from February to April and in October and November. The warm season runs May through September, with daily highs above 90 degrees Fahrenheit and lows around 75, and bugs build up in summer. July and August are the worst. Over a year, temperatures typically vary from 40 to 95 degrees. Crowd levels are low in winter. Hours are 6:00AM to 8:00PM, so you can go early in the day to beat the heat.",
+  "why_go": [
+   "Explore the historic missions",
+   "Bike or hike between sites",
+   "Watch for wildlife",
+   "Drive the scenic route",
+   "Visit the museum"
+  ],
+  "good_to_know": [
+   "Open 6:00AM to 8:00PM",
+   "No entrance fee is listed",
+   "Go early in warm months"
+  ],
+  "meta_description": "San Antonio Missions National Historical Park in Texas: best in November, December and February. Summer highs top 90 degrees; skip July and August."
+ },
+ {
+  "id": "nps-safr",
+  "headline": "A bay-side maritime stop for spring and fall",
+  "summary": "San Francisco Maritime National Historical Park was established in 1988 and celebrates the maritime heritage of the Pacific Coast. The 50-acre park centers on Aquatic Park Cove, a protected part of San Francisco Bay, with historic landmarks around it. There is a museum, boat tours, a boat ramp and water views.\n\nMarch, April and October are the best months. San Francisco has a Mediterranean climate: the rainy season runs from November to March, and September and October are usually the warmest. Fog rolls through the Golden Gate in spring and can last through summer, so July and August are cool and crowded and score lowest. Bring a jacket whenever you go. Hours are 10:00AM to 5:00PM.",
+  "why_go": [
+   "See historic ships and landmarks",
+   "Walk around Aquatic Park Cove",
+   "Take a boat tour",
+   "Visit the museum"
+  ],
+  "good_to_know": [
+   "Open 10:00AM to 5:00PM",
+   "No entrance fee is listed",
+   "Fog and wind are common in summer"
+  ],
+  "meta_description": "San Francisco Maritime National Historical Park: best in March, April and October. Fog and crowds make July and August the weakest months."
+ },
+ {
+  "id": "nps-sajh",
+  "headline": "Orcas, prairie and a near-war over a pig",
+  "summary": "San Juan Island National Historical Park in Washington covers waterfront, woodlands, one of the last native prairies in the Puget Sound region, and the story of an 1859 standoff between the United States and Great Britain that began with a dead pig. You can hike, bike, paddle, swim, picnic, hunt and watch wildlife, including orcas.\n\nUnusually, this park works well across most of the warm season: April, June and September are the top picks, and activity scores peak from June through August. Water is warm enough for swimming from mid-June through August. Wildflowers peak around May. Summer days range from 45 to 70 degrees Fahrenheit, but sunny days can bring heat exhaustion for those without water. Skip December and January, which are cold. Crowds peak in July and August.",
+  "why_go": [
+   "Watch for orcas and other wildlife",
+   "Hike and bike the island",
+   "Paddle the saltwater shores",
+   "See prairie wildflowers",
+   "Swim in summer"
+  ],
+  "good_to_know": [
+   "Open all day",
+   "No entrance fee is listed",
+   "Carry water on sunny days"
+  ],
+  "meta_description": "San Juan Island National Historical Park in Washington: best in April, June and September. Summer is warm for swimming; skip cold December and January."
+ },
+ {
+  "id": "nps-saju",
+  "headline": "Spanish forts in Puerto Rico, best in the dry winter",
+  "summary": "San Juan National Historic Site in Puerto Rico preserves forts that countries fought over for centuries. It is a World Heritage Site, valued for its architecture and the engineering of its design. You can hike, picnic, see a lighthouse and watch wildlife, with water views throughout.\n\nThe best months are December, January and February. Temperatures in winter run in the 80s Fahrenheit, with breezes. Summer is hot and humid, with the 90s common, and bugs peak in June to September. July and August score lowest. It rains all year, with April the \"dry\" month. Hurricane season runs from June through November, which adds risk from late summer into fall. Crowds are lighter in winter and build through the summer months. Hours are 9:00AM to 5:00PM.",
+  "why_go": [
+   "Walk the historic forts",
+   "See the lighthouse",
+   "Enjoy views over the water",
+   "Picnic and watch wildlife"
+  ],
+  "good_to_know": [
+   "Entrance is $10 per person",
+   "Open 9:00AM to 5:00PM",
+   "Hurricane season runs June to November"
+  ],
+  "meta_description": "San Juan National Historic Site in Puerto Rico: best December to February. Summer is hot, humid and hurricane season runs June to November. $10 entry."
+ },
+ {
+  "id": "nps-sand",
+  "headline": "A somber plains site; visit in early fall or June",
+  "summary": "Sand Creek Massacre National Historic Site in Colorado remembers November 29, 1864, when about 750 Arapaho and Cheyenne people were camped in a valley by Big Sandy Creek and many were killed despite Chief Black Kettle's hopes for peace. It is a place of memory for generations of Native Americans. The record lists hiking and wildlife viewing here.\n\nSeptember, October and June score best. Weather varies a lot: summer can top 100 degrees Fahrenheit and winter can fall under 20. Expect blowing dust and sand all year, especially in storms. Many facilities and some roads close in winter, so January and February are the worst months. Crowds are small in any season. Hours vary by day, so check the official page before driving out, since services here are limited.",
+  "why_go": [
+   "Reflect at the site of the 1864 massacre",
+   "Learn about Cheyenne and Arapaho history",
+   "Hike on the plains",
+   "Watch for wildlife"
+  ],
+  "good_to_know": [
+   "Hours vary by day; check the official page",
+   "No entrance fee is listed",
+   "Expect blowing dust year-round"
+  ],
+  "meta_description": "Sand Creek Massacre National Historic Site in Colorado: best in June, September and October. Winter closures and extreme heat or cold limit other months."
+ },
+ {
+  "id": "nps-safe",
+  "headline": "A trail across five states, so check local weather",
+  "summary": "Santa Fe National Historic Trail follows the route freight wagons took between western Missouri and Santa Fe, New Mexico, passing through five states. This record is for the Colorado portion. The trail combines hiking, scenic driving, a museum and historic sites, and some of it allows off-road vehicles.\n\nBecause the route is so long, check weather for the exact stretch you plan to visit. As a general guide, June, September and October score best, with fall highest. Summers on the plains are warm and bugs are moderate. January and February are the worst months: cold, and many facilities and some roads close in winter. Crowds are small throughout the year. Confirm what is open on any given section before you go.",
+  "why_go": [
+   "Follow the historic freight wagon route",
+   "Hike sections of the trail",
+   "Take scenic drives",
+   "Visit the museum"
+  ],
+  "good_to_know": [
+   "Open all day",
+   "No entrance fee is listed",
+   "Check local weather for your stretch of trail"
+  ],
+  "meta_description": "Santa Fe National Historic Trail (Colorado): best in June, September and October. Winter closures make January and February a poor time to go."
+ },
+ {
+  "id": "nps-samo",
+  "headline": "Malibu beaches and chaparral trails, best in spring",
+  "summary": "Santa Monica Mountains National Recreation Area puts wild country close to Los Angeles. It combines the beaches of Malibu with more than 500 miles of trails, plus movie ranches and Native American cultural sites. You can hike, bike, mountain bike, ride horses, climb and camp.\n\nMarch and April are the best months, followed by May and October. Wildflowers peak in March and April in a wet year. Comfort is highest from March to May and in October. July and August score lowest because of heat and crowds, though the beach swimming season runs roughly May to September. Winter is fine for trails, with comfort scores of 3 to 4. Pick spring if you want trails and flowers, and summer only for beach time.",
+  "why_go": [
+   "Hike more than 500 miles of trails",
+   "Spend time on the Malibu beaches",
+   "Mountain bike or ride horses",
+   "Climb and camp",
+   "See wildflowers in a wet spring"
+  ],
+  "good_to_know": [
+   "Open all day",
+   "No entrance fee is listed",
+   "Beach swimming season is roughly May to September"
+  ],
+  "meta_description": "Santa Monica Mountains National Recreation Area: best in March and April, with wildflowers, then May and October. July and August are hot and crowded."
+ },
+ {
+  "id": "nps-sara",
+  "headline": "Revolutionary War battlefield, good in fall and winter",
+  "summary": "Saratoga National Battlefield Park marks the 1777 campaign in which a British invasion force met an American army of similar size. After two battles, an eight-mile retreat and a three-day siege, General John Burgoyne surrendered his entire force. It was the first surrender of a British army, and a turning point in the Revolutionary War. You can hike, bike, ride horses, picnic, tube and drive the scenic route.\n\nSeptember, October, January and February score best. Early to mid October usually brings peak fall color, and winter is groomed for skiing, snowshoeing or sledding. April and May are the weakest months. Summer is good for swimming from mid-June through August, though bugs peak in June. Temperatures range from about minus 20 in winter to 100 Fahrenheit in summer, so dress for the season. Hours are 9:00AM to 5:00PM.",
+  "why_go": [
+   "Walk the 1777 battlefield",
+   "Hike and bike the grounds",
+   "Drive the scenic route",
+   "Ski or snowshoe in winter",
+   "Visit the museum"
+  ],
+  "good_to_know": [
+   "Open 9:00AM to 5:00PM",
+   "No entrance fee is listed",
+   "Winter can drop to -20 degrees Fahrenheit"
+  ],
+  "meta_description": "Saratoga National Battlefield Park in New York: best in September, October and winter (Jan, Feb). April and May are the weakest months."
+ },
+ {
+  "id": "nps-sair",
+  "headline": "A working-waterwheel iron site for fall",
+  "summary": "Saugus Iron Works National Historic Site in Massachusetts covers twelve acres on the Saugus River. It is where European ironmakers brought their skills to a young colony in the 1600s. You can see working waterwheels, forges, mills and a 17th century house, set beside a green river basin. There is also a museum and some walking.\n\nSeptember, October and November are the best months, and early to mid October usually brings peak fall color. Summer is comfortable but crowded in July and August, and bugs peak in June. January and February are the worst: cold, and many facilities and some roads close in winter. New England weather is unpredictable year-round, so bring layers. The site is listed as open all day, but check which buildings are open before you go in the off season.",
+  "why_go": [
+   "See working waterwheels in action",
+   "Tour forges and mills",
+   "Visit the 17th century house",
+   "Walk by the river basin",
+   "Browse the museum"
+  ],
+  "good_to_know": [
+   "Open all day",
+   "No entrance fee is listed",
+   "Some facilities close in winter"
+  ],
+  "meta_description": "Saugus Iron Works National Historic Site in Massachusetts: best September to November. Winter closures make January and February a poor time to go."
+ },
+ {
+  "id": "nps-scbl",
+  "headline": "A prairie landmark for June and early fall",
+  "summary": "Scotts Bluff National Monument rises 800 feet above the North Platte River in Nebraska. It served as a landmark for Native Americans, then for emigrants on the Oregon, California and Mormon Trails. The 3,000-acre monument also holds geological and paleontological history. You can hike, bike, picnic, take a scenic drive and visit the museum.\n\nJune, September and October score best. Summers are generally dry, with highs in the 80s and 90s Fahrenheit and occasionally above 100, so hikers should carry water. Bugs are moderate in summer. January and February are the worst months: cold, and many facilities and some roads close in winter. Crowds are light outside July and August. Hours run sunrise to sunset, so start early in summer for the cooler part of the day.",
+  "why_go": [
+   "Hike up to the bluff",
+   "Take the scenic drive",
+   "Learn about the Oregon, California and Mormon Trails",
+   "Bike and picnic",
+   "Visit the museum"
+  ],
+  "good_to_know": [
+   "Open sunrise to sunset",
+   "No entrance fee is listed",
+   "Carry water in summer"
+  ],
+  "meta_description": "Scotts Bluff National Monument in Nebraska: best in June, September and October. Summers are hot and dry; many facilities close in winter."
+ }
+]
