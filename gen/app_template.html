@@ -29,7 +29,7 @@ header h1{font-size:21px;font-weight:700;letter-spacing:-.01em}header h1 a{color
 .homebox .geo{background:#fff;color:var(--teal-2);border:1px solid var(--line)}
 .progress{display:flex;align-items:center;gap:10px;min-width:180px}.bar{flex:1;height:10px;background:var(--sand-2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--palm));width:0;transition:width .4s}.progress b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .tabs{display:flex;gap:4px;margin-left:auto;background:var(--sand-2);padding:4px;border-radius:10px}.tabs button{border:0;background:transparent;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--muted);font-weight:600}.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.monthpick{display:flex;align-items:center;gap:8px}.monthpick select{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.monthpick{display:flex;align-items:center;gap:8px}.monthpick select{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card)}.monthpick .chips{gap:4px}.monthpick .chip{padding:3px 8px;font-size:12px}
 main{display:grid;grid-template-columns:280px 1fr 400px;min-height:0}
 aside{border-right:1px solid var(--line);background:var(--card);overflow:auto;padding:14px}
 aside h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-family:Inter;margin:14px 0 8px;font-weight:700}aside h3:first-child{margin-top:0}
@@ -87,7 +87,7 @@ footer a{color:var(--muted)}
   <div><h1><a href="/">Which Park <span>When</span></a></h1><div class="sub" id="subtitle">Every Florida state park · when to go · how far from you</div></div>
   <div class="homebox">🏠 <input id="homeIn" placeholder="Your city or ZIP" title="Drive times are measured from here"><button id="homeGo">Set</button><button class="geo" id="homeGeo" title="Use my location">📍</button></div>
   <div class="progress"><div class="bar"><i id="pbar"></i></div><b id="pcount">0 / 0</b></div>
-  <div class="monthpick"><label for="month">Plan for</label><select id="month"><option value="-1">Any month</option></select></div>
+  <div class="monthpick"><label for="month">Plan for</label><select id="month"><option value="-1">Any month</option></select><span class="chips" id="mthresh" style="display:none"><span class="chip on" data-m="top">Top 30</span><span class="chip" data-m="4">4.0+</span><span class="chip" data-m="0">All</span></span></div>
   <div class="tabs" id="views"><button data-v="map" class="on">Map</button><button data-v="calendar">By month</button><button data-v="table">Table</button></div>
   <div class="mobile-nav" id="mnav"><button data-p="aside">Filters</button><button data-p="center" class="on">Map</button><button data-p="right">Parks</button></div>
 </header>
@@ -136,7 +136,7 @@ const DEFAULT_HOME={{DEFAULT_HOME}};
 const TOTAL=PARKS.filter(p=>p.counts).length;
 const byId={}; PARKS.forEach(p=>byId[p.id]=p);
 const $=s=>document.querySelector(s);
-const S={q:"",tiers:new Set(),regions:new Set(),tags:new Set(),hideVisited:false,onlyVisited:false,hideClosed:true,sort:"drive",month:-1,view:"map",sel:null};
+const S={q:"",tiers:new Set(),regions:new Set(),tags:new Set(),hideVisited:false,onlyVisited:false,hideClosed:true,sort:"drive",month:-1,mthresh:"top",view:"map",sel:null};
 let visits={}, home=null; // home: {name,lat,lon}
 function ls(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
 visits=ls("wpw.visits")||{};
@@ -180,10 +180,13 @@ async function geocode(q){
 // ---------- filtering ----------
 function filtered(){
   const q=S.q.trim().toLowerCase();
+  let topCut=-1; if(S.month>=0&&S.mthresh==="top"){ const sc=PARKS.filter(p=>!(S.hideClosed&&isClosedish(p))).map(p=>p.months.overall[S.month]).sort((a,b)=>b-a); topCut=sc[Math.min(29,sc.length-1)]; }
   let out=PARKS.filter(p=>{
     if(S.hideClosed&&isClosedish(p)) return false; if(S.hideVisited&&isVisited(p)) return false; if(S.onlyVisited&&!isVisited(p)) return false;
     if(S.tiers.size&&!S.tiers.has(p.tier)) return false; if(S.regions.size&&!S.regions.has(p.region)) return false;
     for(const t of S.tags){ if(!p.tags.includes(t)) return false; }
+    if(S.month>=0&&S.mthresh==="top"&&p.months.overall[S.month]<topCut) return false;
+    if(S.month>=0&&S.mthresh!=="top"&&+S.mthresh>0&&p.months.overall[S.month]<+S.mthresh) return false;
     if(q){ const hay=(p.name+" "+p.county+" "+p.region+" "+p.tags.join(" ")+" "+p.experiences.join(" ")+" "+p.amenities.join(" ")).toLowerCase(); if(!hay.includes(q)) return false; }
     return true; });
   const sort=S.sort==="month"&&S.month<0?"drive":S.sort;
@@ -230,7 +233,7 @@ function styleMarkers(list){
 function renderLegend(){
   let h="";
   if(S.month<0){ h+='<div style="font-weight:600;margin-bottom:4px">One-way drive from '+(home?esc(home.name.split(",")[0]):"home")+'</div>'; [["Day trip","≤ 1.5 h"],["Long day / overnight","1.5–3 h"],["Weekend","3–5 h"],["Road trip","5 h +"]].forEach(([t,d])=>h+=`<div class="k"><i class="dot" style="background:${TIER_COLOR[t]}"></i>${t} <span style="color:#777">· ${d}</span></div>`); }
-  else { h+=`<div style="font-weight:600;margin-bottom:4px">How good is ${MONTH_FULL[S.month]}?</div><div class="ramp">${RAMP.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div style="display:flex;justify-content:space-between;color:#777"><span>skip it</span><span>perfect</span></div>`; }
+  else { h+=`<div style="font-weight:600;margin-bottom:4px">How good is ${MONTH_FULL[S.month]}?</div><div class="ramp">${RAMP.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div style="display:flex;justify-content:space-between;color:#777"><span>skip it</span><span>perfect</span></div>${S.mthresh==="top"?`<div style="color:#777;margin-top:3px">Showing the top 30 parks for this month</div>`:(+S.mthresh>0?`<div style="color:#777;margin-top:3px">Showing parks scoring ${S.mthresh}+ this month</div>`:"")}`; }
   h+='<div class="k" style="margin-top:6px"><i class="dot" style="background:#fff;border:3px solid #1f8a70;box-shadow:none"></i>Visited (hollow)</div><div style="color:#777;margin-top:4px">Rings = straight-line miles</div>';
   $("#legend").innerHTML=h;
 }
@@ -297,11 +300,12 @@ function showMobile(p){ if(window.innerWidth>1000){ ["aside","center","right"].f
 function refreshAll(){ const list=filtered(); const n=PARKS.filter(p=>p.counts&&isVisited(p)).length; $("#pcount").textContent=`${n} / ${TOTAL}`; $("#pbar").style.width=(100*n/TOTAL)+"%"; if(S.view==="map"){ styleMarkers(list); if(S.sel) renderDetail(byId[S.sel]); else renderList(list); } if(S.view==="calendar") renderCalendar(); if(S.view==="table") renderTable(); }
 function initUI(){
   const ms=$("#month"); MONTHS.forEach((m,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=MONTH_FULL[i]; ms.appendChild(o); });
-  ms.onchange=()=>{ S.month=+ms.value; if(S.month>=0&&S.sort==="drive"){ S.sort="month"; $("#sort").value="month"; } refreshAll(); };
+  ms.onchange=()=>{ S.month=+ms.value; $("#mthresh").style.display=S.month>=0?"inline-flex":"none"; if(S.month>=0&&S.sort==="drive"){ S.sort="month"; $("#sort").value="month"; } S.fitPending=true; refreshAll(); };
+  document.querySelectorAll("#mthresh .chip").forEach(c=>c.onclick=()=>{ S.mthresh=c.dataset.m==="top"?"top":+c.dataset.m; document.querySelectorAll("#mthresh .chip").forEach(x=>x.classList.toggle("on",x===c)); S.fitPending=true; refreshAll(); });
   const regions=[...new Set(PARKS.map(p=>p.region))].sort(); const rc=$("#regions");
   regions.forEach(r=>{ const c=document.createElement("span"); c.className="chip"; c.textContent=r; c.onclick=()=>{ S.regions.has(r)?S.regions.delete(r):S.regions.add(r); c.classList.toggle("on"); S.fitPending=true; refreshAll(); }; rc.appendChild(c); });
   const tagCount={}; PARKS.forEach(p=>p.tags.forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
-  const tagOrder=["beach","springs","camping","cabins","RV","pet friendly","paddling","swimming","snorkel/dive","fishing","hiking","biking","equestrian","tubing","tours","historic","trail","preserve","manatees","keys","boat access only"];
+  const tagOrder=["family friendly","stroller friendly","water views","beach","springs","camping","cabins","RV","pet friendly","paddling","swimming","snorkel/dive","fishing","hiking","biking","equestrian","tubing","tours","historic","trail","preserve","manatees","keys","boat access only"];
   const tc=$("#tags"); tagOrder.filter(t=>tagCount[t]).forEach(t=>{ const c=document.createElement("span"); c.className="chip"; c.textContent=`${t} · ${tagCount[t]}`; c.onclick=()=>{ S.tags.has(t)?S.tags.delete(t):S.tags.add(t); c.classList.toggle("on"); S.fitPending=true; refreshAll(); }; tc.appendChild(c); });
   document.querySelectorAll("#tiers .chip").forEach(c=>c.onclick=()=>{ const t=c.dataset.t; S.tiers.has(t)?S.tiers.delete(t):S.tiers.add(t); c.classList.toggle("on"); S.fitPending=true; refreshAll(); });
   $("#q").oninput=e=>{ S.q=e.target.value; S.fitPending=true; refreshAll(); }; $("#hideVisited").onchange=e=>{ S.hideVisited=e.target.checked; S.fitPending=true; refreshAll(); }; $("#onlyVisited").onchange=e=>{ S.onlyVisited=e.target.checked; S.fitPending=true; refreshAll(); }; $("#hideClosed").onchange=e=>{ S.hideClosed=e.target.checked; refreshAll(); }; $("#sort").onchange=e=>{ S.sort=e.target.value; refreshAll(); };

@@ -45,7 +45,8 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "water views"
   ],
   "drive_miles": 5,
   "drive_min": 8,
@@ -173,7 +174,8 @@
   "tags": [
    "preserve",
    "hiking",
-   "biking"
+   "biking",
+   "stroller friendly"
   ],
   "drive_miles": 13,
   "drive_min": 25,
@@ -311,7 +313,10 @@
    "paddling",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 13,
   "drive_min": 26,
@@ -575,7 +580,10 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 19,
   "drive_min": 35,
@@ -734,7 +742,9 @@
    "hiking",
    "biking",
    "equestrian",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 23,
   "drive_min": 38,
@@ -868,7 +878,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 23,
   "drive_min": 42,
@@ -1014,7 +1026,9 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 39,
   "drive_min": 58,
@@ -1135,7 +1149,8 @@
    "Restroom Facilities"
   ],
   "tags": [
-   "historic"
+   "historic",
+   "water views"
   ],
   "drive_miles": 43,
   "drive_min": 71,
@@ -1278,7 +1293,8 @@
    "hiking",
    "biking",
    "equestrian",
-   "tours"
+   "tours",
+   "water views"
   ],
   "drive_miles": 56,
   "drive_min": 75,
@@ -1442,7 +1458,10 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 48,
   "drive_min": 82,
@@ -1554,7 +1573,8 @@
   "experiences": [],
   "amenities": [],
   "tags": [
-   "preserve"
+   "preserve",
+   "water views"
   ],
   "drive_miles": 54,
   "drive_min": 94,
@@ -1832,7 +1852,10 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 89,
   "drive_min": 117,
@@ -1975,7 +1998,9 @@
    "paddling",
    "fishing",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 95,
   "drive_min": 122,
@@ -2118,7 +2143,10 @@
    "paddling",
    "fishing",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 102,
   "drive_min": 131,
@@ -2242,7 +2270,8 @@
   "tags": [
    "preserve",
    "fishing",
-   "hiking"
+   "hiking",
+   "water views"
   ],
   "drive_miles": 92,
   "drive_min": 141,
@@ -2399,7 +2428,9 @@
    "hiking",
    "biking",
    "equestrian",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 107,
   "drive_min": 144,
@@ -2542,7 +2573,8 @@
    "hiking",
    "biking",
    "equestrian",
-   "tours"
+   "tours",
+   "family friendly"
   ],
   "drive_miles": 99,
   "drive_min": 145,
@@ -2665,7 +2697,8 @@
   "tags": [
    "historic",
    "pet friendly",
-   "tours"
+   "tours",
+   "water views"
   ],
   "drive_miles": 116,
   "drive_min": 148,
@@ -2811,7 +2844,10 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 120,
   "drive_min": 156,
@@ -2940,7 +2976,8 @@
    "camping",
    "fishing",
    "hiking",
-   "equestrian"
+   "equestrian",
+   "water views"
   ],
   "drive_miles": 122,
   "drive_min": 168,
@@ -3093,7 +3130,9 @@
    "hiking",
    "biking",
    "equestrian",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 145,
   "drive_min": 174,
@@ -3246,7 +3285,9 @@
    "hiking",
    "biking",
    "equestrian",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 145,
   "drive_min": 175,
@@ -3384,6 +3425,8 @@
    "fishing",
    "hiking",
    "biking",
+   "family friendly",
+   "water views",
    "CLOSED"
   ],
   "drive_miles": 131,
@@ -3647,7 +3690,8 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 160,
   "drive_min": 188,
@@ -3755,6 +3799,7 @@
   "experiences": [],
   "amenities": [],
   "tags": [
+   "water views",
    "call ahead / restricted"
   ],
   "drive_miles": 138,
@@ -3902,7 +3947,8 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "water views"
   ],
   "drive_miles": 141,
   "drive_min": 194,
@@ -4029,7 +4075,8 @@
    "trail",
    "pet friendly",
    "biking",
-   "equestrian"
+   "equestrian",
+   "stroller friendly"
   ],
   "drive_miles": 161,
   "drive_min": 195,
@@ -4155,7 +4202,8 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 140,
   "drive_min": 196,
@@ -4303,7 +4351,9 @@
    "hiking",
    "swimming",
    "tubing",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 167,
   "drive_min": 197,
@@ -4541,7 +4591,8 @@
   "tags": [
    "paddling",
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 173,
   "drive_min": 198,
@@ -4678,7 +4729,8 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 170,
   "drive_min": 198,
@@ -4828,7 +4880,9 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 150,
   "drive_min": 199,
@@ -4964,7 +5018,8 @@
    "fishing",
    "hiking",
    "swimming",
-   "tours"
+   "tours",
+   "water views"
   ],
   "drive_miles": 175,
   "drive_min": 202,
@@ -5109,7 +5164,9 @@
    "fishing",
    "hiking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 170,
   "drive_min": 202,
@@ -5259,7 +5316,8 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "water views"
   ],
   "drive_miles": 156,
   "drive_min": 203,
@@ -5400,7 +5458,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 171,
   "drive_min": 203,
@@ -5653,7 +5713,9 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 177,
   "drive_min": 205,
@@ -5793,7 +5855,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 168,
   "drive_min": 205,
@@ -5922,7 +5986,8 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 174,
   "drive_min": 206,
@@ -6047,7 +6112,8 @@
   "tags": [
    "keys",
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 165,
   "drive_min": 206,
@@ -6189,7 +6255,9 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 150,
   "drive_min": 207,
@@ -6321,7 +6389,8 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 172,
   "drive_min": 207,
@@ -6460,7 +6529,9 @@
    "pet friendly",
    "paddling",
    "fishing",
-   "hiking"
+   "hiking",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 146,
   "drive_min": 209,
@@ -6721,7 +6792,9 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 163,
   "drive_min": 211,
@@ -6856,7 +6929,8 @@
    "pet friendly",
    "hiking",
    "biking",
-   "tours"
+   "tours",
+   "family friendly"
   ],
   "drive_miles": 181,
   "drive_min": 214,
@@ -7004,7 +7078,9 @@
    "fishing",
    "hiking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 169,
   "drive_min": 214,
@@ -7141,7 +7217,9 @@
    "pet friendly",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 189,
   "drive_min": 216,
@@ -7271,7 +7349,8 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 148,
   "drive_min": 216,
@@ -7414,7 +7493,9 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 169,
   "drive_min": 217,
@@ -7542,7 +7623,9 @@
    "trail",
    "pet friendly",
    "biking",
-   "equestrian"
+   "equestrian",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 180,
   "drive_min": 218,
@@ -7677,7 +7760,8 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 192,
   "drive_min": 219,
@@ -7829,7 +7913,10 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 160,
   "drive_min": 221,
@@ -7965,7 +8052,8 @@
    "camping",
    "pet friendly",
    "hiking",
-   "biking"
+   "biking",
+   "family friendly"
   ],
   "drive_miles": 193,
   "drive_min": 222,
@@ -8215,7 +8303,8 @@
    "paddling",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "water views"
   ],
   "drive_miles": 161,
   "drive_min": 227,
@@ -8360,7 +8449,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 189,
   "drive_min": 228,
@@ -8494,7 +8585,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 158,
   "drive_min": 230,
@@ -8629,7 +8722,9 @@
    "paddling",
    "fishing",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 158,
   "drive_min": 232,
@@ -8766,7 +8861,8 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "water views"
   ],
   "drive_miles": 162,
   "drive_min": 232,
@@ -8884,7 +8980,8 @@
    "preserve",
    "boat access only",
    "paddling",
-   "fishing"
+   "fishing",
+   "water views"
   ],
   "drive_miles": 177,
   "drive_min": 233,
@@ -8997,7 +9094,8 @@
   "amenities": [],
   "tags": [
    "preserve",
-   "paddling"
+   "paddling",
+   "water views"
   ],
   "drive_miles": 193,
   "drive_min": 235,
@@ -9115,7 +9213,8 @@
    "preserve",
    "paddling",
    "fishing",
-   "hiking"
+   "hiking",
+   "water views"
   ],
   "drive_miles": 167,
   "drive_min": 235,
@@ -9234,7 +9333,8 @@
    "trail",
    "pet friendly",
    "hiking",
-   "biking"
+   "biking",
+   "stroller friendly"
   ],
   "drive_miles": 206,
   "drive_min": 235,
@@ -9349,7 +9449,8 @@
    "historic",
    "boat access only",
    "paddling",
-   "hiking"
+   "hiking",
+   "water views"
   ],
   "drive_miles": 163,
   "drive_min": 235,
@@ -9503,7 +9604,9 @@
    "hiking",
    "biking",
    "equestrian",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 199,
   "drive_min": 237,
@@ -9746,7 +9849,8 @@
    "historic",
    "keys",
    "hiking",
-   "tours"
+   "tours",
+   "water views"
   ],
   "drive_miles": 186,
   "drive_min": 240,
@@ -9895,7 +9999,9 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 209,
   "drive_min": 242,
@@ -10048,7 +10154,10 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 211,
   "drive_min": 242,
@@ -10165,7 +10274,8 @@
   ],
   "tags": [
    "pet friendly",
-   "fishing"
+   "fishing",
+   "water views"
   ],
   "drive_miles": 176,
   "drive_min": 243,
@@ -10296,7 +10406,9 @@
    "historic",
    "pet friendly",
    "paddling",
-   "tours"
+   "tours",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 209,
   "drive_min": 244,
@@ -10430,7 +10542,8 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "water views"
   ],
   "drive_miles": 163,
   "drive_min": 244,
@@ -10559,7 +10672,8 @@
    "snorkel/dive",
    "paddling",
    "fishing",
-   "swimming"
+   "swimming",
+   "water views"
   ],
   "drive_miles": 163,
   "drive_min": 245,
@@ -10705,7 +10819,9 @@
    "fishing",
    "hiking",
    "swimming",
-   "tubing"
+   "tubing",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 208,
   "drive_min": 246,
@@ -10838,7 +10954,8 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "water views"
   ],
   "drive_miles": 204,
   "drive_min": 248,
@@ -10979,7 +11096,8 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "family friendly"
   ],
   "drive_miles": 224,
   "drive_min": 250,
@@ -11109,7 +11227,8 @@
    "fishing",
    "hiking",
    "biking",
-   "tours"
+   "tours",
+   "water views"
   ],
   "drive_miles": 211,
   "drive_min": 250,
@@ -11245,7 +11364,8 @@
    "pet friendly",
    "hiking",
    "biking",
-   "tours"
+   "tours",
+   "family friendly"
   ],
   "drive_miles": 209,
   "drive_min": 250,
@@ -11374,7 +11494,9 @@
    "historic",
    "paddling",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 202,
   "drive_min": 250,
@@ -11503,7 +11625,8 @@
    "paddling",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "water views"
   ],
   "drive_miles": 193,
   "drive_min": 251,
@@ -11636,7 +11759,8 @@
    "springs",
    "manatees",
    "hiking",
-   "tours"
+   "tours",
+   "water views"
   ],
   "drive_miles": 209,
   "drive_min": 251,
@@ -11764,7 +11888,8 @@
    "paddling",
    "fishing",
    "swimming",
-   "tours"
+   "tours",
+   "water views"
   ],
   "drive_miles": 194,
   "drive_min": 253,
@@ -11903,7 +12028,9 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 191,
   "drive_min": 254,
@@ -12031,7 +12158,8 @@
    "historic",
    "pet friendly",
    "fishing",
-   "hiking"
+   "hiking",
+   "water views"
   ],
   "drive_miles": 213,
   "drive_min": 255,
@@ -12144,7 +12272,8 @@
    "preserve",
    "keys",
    "snorkel/dive",
-   "swimming"
+   "swimming",
+   "water views"
   ],
   "drive_miles": 195,
   "drive_min": 255,
@@ -12392,7 +12521,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 195,
   "drive_min": 256,
@@ -12768,7 +12899,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 198,
   "drive_min": 259,
@@ -12902,7 +13035,8 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 202,
   "drive_min": 262,
@@ -13032,7 +13166,8 @@
    "snorkel/dive",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "water views"
   ],
   "drive_miles": 205,
   "drive_min": 262,
@@ -13162,7 +13297,8 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "stroller friendly"
   ],
   "drive_miles": 235,
   "drive_min": 266,
@@ -13298,7 +13434,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 204,
   "drive_min": 267,
@@ -13430,7 +13568,8 @@
    "camping",
    "snorkel/dive",
    "fishing",
-   "swimming"
+   "swimming",
+   "water views"
   ],
   "drive_miles": 196,
   "drive_min": 270,
@@ -14061,7 +14200,9 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 215,
   "drive_min": 282,
@@ -14218,7 +14359,9 @@
    "hiking",
    "biking",
    "equestrian",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 241,
   "drive_min": 293,
@@ -14372,7 +14515,9 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 260,
   "drive_min": 293,
@@ -14521,7 +14666,10 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 255,
   "drive_min": 295,
@@ -14655,7 +14803,8 @@
    "camping",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 260,
   "drive_min": 295,
@@ -14785,7 +14934,9 @@
    "snorkel/dive",
    "paddling",
    "hiking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 259,
   "drive_min": 296,
@@ -14927,7 +15078,9 @@
    "fishing",
    "hiking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 258,
   "drive_min": 298,
@@ -15062,7 +15215,8 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "water views"
   ],
   "drive_miles": 256,
   "drive_min": 299,
@@ -15210,7 +15364,10 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 261,
   "drive_min": 300,
@@ -15347,7 +15504,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 258,
   "drive_min": 301,
@@ -15481,7 +15640,8 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "water views"
   ],
   "drive_miles": 262,
   "drive_min": 303,
@@ -15617,7 +15777,9 @@
    "hiking",
    "biking",
    "swimming",
-   "tubing"
+   "tubing",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 269,
   "drive_min": 306,
@@ -15757,7 +15919,10 @@
    "fishing",
    "hiking",
    "biking",
-   "tours"
+   "tours",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 265,
   "drive_min": 307,
@@ -15885,7 +16050,10 @@
    "pet friendly",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 265,
   "drive_min": 308,
@@ -16004,7 +16172,8 @@
   "tags": [
    "pet friendly",
    "fishing",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 267,
   "drive_min": 308,
@@ -16129,7 +16298,8 @@
    "paddling",
    "fishing",
    "biking",
-   "equestrian"
+   "equestrian",
+   "water views"
   ],
   "drive_miles": 267,
   "drive_min": 309,
@@ -16394,7 +16564,9 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 234,
   "drive_min": 313,
@@ -16529,7 +16701,9 @@
    "pet friendly",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 271,
   "drive_min": 316,
@@ -16657,7 +16831,8 @@
    "historic",
    "pet friendly",
    "paddling",
-   "hiking"
+   "hiking",
+   "water views"
   ],
   "drive_miles": 269,
   "drive_min": 317,
@@ -16805,7 +16980,9 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 291,
   "drive_min": 323,
@@ -16938,7 +17115,8 @@
    "snorkel/dive",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "water views"
   ],
   "drive_miles": 283,
   "drive_min": 324,
@@ -17095,7 +17273,10 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 277,
   "drive_min": 324,
@@ -17331,7 +17512,8 @@
    "Interpretive Exhibit"
   ],
   "tags": [
-   "historic"
+   "historic",
+   "water views"
   ],
   "drive_miles": 278,
   "drive_min": 326,
@@ -17451,7 +17633,8 @@
    "camping",
    "pet friendly",
    "paddling",
-   "fishing"
+   "fishing",
+   "water views"
   ],
   "drive_miles": 235,
   "drive_min": 326,
@@ -17585,7 +17768,8 @@
    "fishing",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "water views"
   ],
   "drive_miles": 297,
   "drive_min": 340,
@@ -17725,7 +17909,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 310,
   "drive_min": 342,
@@ -17854,7 +18040,9 @@
    "pet friendly",
    "snorkel/dive",
    "hiking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 301,
   "drive_min": 350,
@@ -17995,7 +18183,9 @@
    "paddling",
    "fishing",
    "equestrian",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 302,
   "drive_min": 352,
@@ -18127,7 +18317,9 @@
    "paddling",
    "fishing",
    "biking",
-   "equestrian"
+   "equestrian",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 303,
   "drive_min": 355,
@@ -18258,7 +18450,9 @@
    "paddling",
    "fishing",
    "swimming",
-   "tubing"
+   "tubing",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 321,
   "drive_min": 355,
@@ -18381,7 +18575,8 @@
   ],
   "tags": [
    "historic",
-   "pet friendly"
+   "pet friendly",
+   "family friendly"
   ],
   "drive_miles": 313,
   "drive_min": 367,
@@ -18522,7 +18717,8 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "water views"
   ],
   "drive_miles": 271,
   "drive_min": 376,
@@ -18787,7 +18983,8 @@
    "hiking",
    "biking",
    "equestrian",
-   "tours"
+   "tours",
+   "water views"
   ],
   "drive_miles": 342,
   "drive_min": 412,
@@ -18934,7 +19131,9 @@
    "biking",
    "equestrian",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 378,
   "drive_min": 415,
@@ -19050,7 +19249,8 @@
   ],
   "tags": [
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 374,
   "drive_min": 421,
@@ -19173,7 +19373,8 @@
   "tags": [
    "historic",
    "hiking",
-   "tours"
+   "tours",
+   "water views"
   ],
   "drive_miles": 384,
   "drive_min": 424,
@@ -19305,7 +19506,10 @@
    "pet friendly",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 359,
   "drive_min": 429,
@@ -19429,7 +19633,8 @@
    "historic",
    "fishing",
    "hiking",
-   "tours"
+   "tours",
+   "water views"
   ],
   "drive_miles": 359,
   "drive_min": 431,
@@ -19582,7 +19787,10 @@
    "biking",
    "equestrian",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 363,
   "drive_min": 433,
@@ -19830,7 +20038,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "tours"
+   "tours",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 397,
   "drive_min": 443,
@@ -19978,7 +20188,10 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 382,
   "drive_min": 462,
@@ -20113,7 +20326,9 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 387,
   "drive_min": 470,
@@ -20264,7 +20479,9 @@
    "fishing",
    "hiking",
    "biking",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 429,
   "drive_min": 474,
@@ -20404,7 +20621,9 @@
    "RV",
    "paddling",
    "fishing",
-   "hiking"
+   "hiking",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 426,
   "drive_min": 480,
@@ -20545,7 +20764,9 @@
    "paddling",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 445,
   "drive_min": 491,
@@ -20685,7 +20906,10 @@
    "pet friendly",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 462,
   "drive_min": 508,
@@ -21072,7 +21296,10 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 423,
   "drive_min": 524,
@@ -21209,7 +21436,9 @@
    "snorkel/dive",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 485,
   "drive_min": 530,
@@ -21444,7 +21673,8 @@
   ],
   "tags": [
    "hiking",
-   "biking"
+   "biking",
+   "water views"
   ],
   "drive_miles": 504,
   "drive_min": 559,
@@ -21597,7 +21827,10 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 447,
   "drive_min": 561,
@@ -21757,7 +21990,9 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 489,
   "drive_min": 563,
@@ -21893,7 +22128,8 @@
    "paddling",
    "fishing",
    "hiking",
-   "tours"
+   "tours",
+   "water views"
   ],
   "drive_miles": 523,
   "drive_min": 577,
@@ -22024,7 +22260,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 503,
   "drive_min": 577,
@@ -22169,7 +22407,9 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 523,
   "drive_min": 579,
@@ -22323,7 +22563,9 @@
    "hiking",
    "biking",
    "swimming",
-   "tours"
+   "tours",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 525,
   "drive_min": 580,
@@ -22462,7 +22704,9 @@
    "paddling",
    "fishing",
    "hiking",
-   "biking"
+   "biking",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 530,
   "drive_min": 585,
@@ -22590,7 +22834,9 @@
    "pet friendly",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "water views"
   ],
   "drive_miles": 510,
   "drive_min": 589,
@@ -22730,7 +22976,10 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 534,
   "drive_min": 595,
@@ -22874,7 +23123,10 @@
    "hiking",
    "biking",
    "swimming",
-   "tubing"
+   "tubing",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 545,
   "drive_min": 605,
@@ -23011,7 +23263,9 @@
    "pet friendly",
    "hiking",
    "biking",
-   "equestrian"
+   "equestrian",
+   "family friendly",
+   "stroller friendly"
   ],
   "drive_miles": 554,
   "drive_min": 609,
@@ -23129,7 +23383,8 @@
   ],
   "tags": [
    "preserve",
-   "hiking"
+   "hiking",
+   "water views"
   ],
   "drive_miles": 560,
   "drive_min": 613,
@@ -23257,7 +23512,8 @@
    "preserve",
    "pet friendly",
    "fishing",
-   "hiking"
+   "hiking",
+   "water views"
   ],
   "drive_miles": 584,
   "drive_min": 647,
@@ -23405,7 +23661,10 @@
    "fishing",
    "hiking",
    "biking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 587,
   "drive_min": 650,
@@ -23537,7 +23796,10 @@
    "beach",
    "fishing",
    "hiking",
-   "swimming"
+   "swimming",
+   "family friendly",
+   "stroller friendly",
+   "water views"
   ],
   "drive_miles": 591,
   "drive_min": 657,

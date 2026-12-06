@@ -169,6 +169,12 @@ for r in rows:
     if "Swimming" in exp: tags.append("swimming")
     if "Tubing" in exp: tags.append("tubing")
     if "Boat Tours" in exp or "Tours" in exp: tags.append("tours")
+    family = "Playground" in am or (("Swimming" in exp or is_beach) and "Restroom Facilities" in am and "Picnic Pavilion" in am)
+    stroller = "Wheelchair Accessible" in am or "Roller Blading" in exp or is_trail or bool(re.search(r"boardwalk|paved", lo))
+    water = is_beach or is_spring or bool(am & {"Boat Ramp","Canoe Kayak Launch"}) or bool(re.search(r"\b(river|lake|bay|lagoon|gulf|ocean|coast|creek|inlet|harbor|sound|bayou|shore|island|key|pier|waterfall|cavern)s?\b", (name + " " + s["sub"]).lower()))
+    if family: tags.append("family friendly")
+    if stroller: tags.append("stroller friendly")
+    if water: tags.append("water views")
     if closed: tags.append("CLOSED")
     if restricted: tags.append("call ahead / restricted")
 
