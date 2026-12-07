@@ -544,6 +544,8 @@ page("/", f"Which Park When — every state park and national park in the US, an
 
 
 # ---------------- partners ----------------
+STRIPE_FOUNDING = "https://buy.stripe.com/00w14pfKz3XbbyAbIL48000"   # $19.50/mo, founding
+STRIPE_LOCAL = "https://buy.stripe.com/28E8wR1TJ65j4689AD48001"      # $39/mo
 partners_body = f"""<div class="wrap"><section class="hero"><h1>Be the local partner on the page people read before they visit the park</h1>
 <div class="tagline">Every one of our {total_parks:,} park pages answers one question: when is this park worth the drive? The business listed on that page is the one they call next.</div></section>
 <div class="card"><h2>Who this is for</h2><p>Outfitters, kayak and bike rentals, guides, campgrounds and RV parks, cabins and lodges, bait shops, restaurants, breweries, gear stores — any business within a short drive of a state or national park whose customers are the people planning a visit.</p>
@@ -555,6 +557,7 @@ partners_body = f"""<div class="wrap"><section class="hero"><h1>Be the local par
 <div><b>Region or month sponsor</b><span style="font-size:22px;font-family:Fraunces,serif">from $500/mo</span><br><span class="note">Your brand on a whole region's pages ("Panhandle state parks presented by…") or a month list statewide. Limited to one sponsor per region.</span></div>
 </div>
 <p style="margin-top:14px"><b>Founding partners:</b> the first 100 businesses to sign up get their plan at half price for as long as they stay. We will tell you your number when you apply.</p>
+<p style="margin-top:10px"><a class="cta" href="{STRIPE_FOUNDING}" rel="nofollow" id="pay-founding">Start the founding plan — $19.50/mo</a> <span class="note">Secure checkout by Stripe. Already know which park you serve? Apply below first and we'll send you a preview, or pay now and we'll email you for the details.</span></p>
 <p class="note">No contracts. Cancel any month. Listings are labeled "sponsored" and never change a park's scores or rankings.</p></div>
 <div class="card" id="apply"><h2>Apply</h2><p class="note">Takes two minutes. We reply within one business day with your park page preview and a payment link.</p>
 <form id="pf" class="pform">
@@ -582,12 +585,12 @@ preview_body = """<div class="wrap"><section class="hero"><div class="eyebrow" s
 <div class="card partner" id="pv"><h2 id="pv-park">Near the park <span class="sponsored-label">Sponsored</span></h2>
 <div class="pt feat"><b id="pv-name">Your Business</b> <span class="note" id="pv-kind">What you do</span><p id="pv-blurb">Your one-line pitch goes here.</p><p class="note"><a id="pv-url" href="#" rel="sponsored noopener">Website ↗</a><span id="pv-phone"></span></p></div>
 <p class="note">Listed on <a id="pv-link" href="#">the park page</a>, its list pages and in the map planner.</p></div>
-<div class="card"><h2>Founding partner plan</h2><p><b>$19.50/month</b> (half of the $39 Local plan, for as long as you stay), no contract, cancel any month. A click report arrives on the first of each month.</p><p class="note">Questions: hello@whichparkwhen.com</p></div></div>
+<div class="card"><h2>Founding partner plan</h2><p><b>$19.50/month</b> (half of the $39 Local plan, for as long as you stay), no contract, cancel any month. A click report arrives on the first of each month.</p><p><a class="cta" id="pv-pay" href="__PAY__" rel="nofollow">Confirm and start — $19.50/mo</a></p><p class="note">Secure checkout by Stripe. Your listing goes live within one business day of payment. Questions: hello@whichparkwhen.com</p></div></div>
 <script>(function(){var q=new URLSearchParams(location.search);function g(k,d){return q.get(k)||d;}var st=g('state','florida'),pk=g('park','');var t=document.getElementById.bind(document);
 t('pv-name').textContent=g('name','Your Business');t('pv-kind').textContent=g('kind','');t('pv-blurb').textContent=g('blurb','Your one-line pitch goes here.');
 var u=g('url','');var a=t('pv-url');if(u){a.href=u;}else{a.style.display='none';}var ph=g('phone','');t('pv-phone').textContent=ph?(u?' · ':'')+ph:'';
-var pn=g('parkname',pk.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}));t('pv-park').firstChild.textContent='Near '+pn+' ';t('pv-link').href='/'+st+'/'+pk+'/';t('pv-h1').textContent=g('name','Your listing')+' on the '+pn+' page';})();</script>"""
-page("/partners/preview/", "Partner listing preview — Which Park When", "Preview of a local partner listing on a Which Park When park page.", preview_body, st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
+var pn=g('parkname',pk.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}));t('pv-park').firstChild.textContent='Near '+pn+' ';t('pv-link').href='/'+st+'/'+pk+'/';t('pv-h1').textContent=g('name','Your listing')+' on the '+pn+' page';var pay=t('pv-pay');if(pay){var ref=(st+'__'+pk+'__'+g('name','')).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,200);pay.href=pay.href+'?client_reference_id='+encodeURIComponent(ref);}})();</script>"""
+page("/partners/preview/", "Partner listing preview — Which Park When", "Preview of a local partner listing on a Which Park When park page.", preview_body.replace("__PAY__", STRIPE_FOUNDING), st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
 
 # ---------------- about / privacy / terms ----------------
 zone_rows = "".join(f"<li><b>{esc(z['label'])}:</b> {esc(z['why'])}</li>" for z in ZONES.values())

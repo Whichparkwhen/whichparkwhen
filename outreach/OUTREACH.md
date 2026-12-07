@@ -64,6 +64,6 @@ Keep a sheet: business, park, date contacted, channel (in person / phone / email
 ## Payment links (live, Stripe)
 
 - Founding partner, $19.50/month, locked for life: https://buy.stripe.com/00w14pfKz3XbbyAbIL48000
-- Local partner at full price ($39/month): not created yet — make it in Stripe → Payment links when the founding 100 are gone.
+- Local partner at full price ($39/month): https://buy.stripe.com/28E8wR1TJ65j4689AD48001 (use after the founding 100)
 
 The checkout collects email and business name, so a payment tells us who to list. Build the listing from their application form or the preview link you already sent them.
