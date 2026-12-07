@@ -110,6 +110,7 @@ a{color:var(--link);text-underline-offset:3px}a:hover{color:var(--link-hover)}
 h1,h2,h3{font-family:var(--font-display);color:var(--text);margin:0 0 .4em}h1{font-size:var(--h1-size);font-weight:500;line-height:1.06;letter-spacing:-.035em}h2{font-size:var(--h2-size);font-weight:500;line-height:1.15;letter-spacing:-.025em}h3{font-size:var(--h3-size);font-weight:600;line-height:1.25;letter-spacing:-.015em}
 .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}.reading{max-width:var(--container-reading)}
 header.site{background:var(--nav-bg);border-bottom:1px solid var(--rule)}header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px var(--gutter);flex-wrap:wrap;gap:10px}
+header.site.masthead .wrap{flex-direction:column;gap:14px;padding:22px var(--gutter) 16px}header.site.masthead nav a{margin:0 11px;font-size:16px}
 header.site nav a{margin-left:18px;font-weight:600;text-decoration:none;font-size:14px;color:var(--spruce)}header.site nav a:hover{color:var(--link-hover)}
 .hero{padding:40px 0 16px}.hero h1{font-size:clamp(34px,4.5vw,56px)}.hero .tagline{font-family:var(--font-display);font-style:italic;font-weight:400;color:var(--text-secondary);font-size:21px;line-height:1.35;max-width:760px}
 .hero .crumbs{font-size:var(--caption-size);color:var(--text-muted);margin-bottom:6px}
@@ -118,6 +119,8 @@ header.site nav a{margin-left:18px;font-weight:600;text-decoration:none;font-siz
 .park-hero__title{font-family:var(--font-display);font-size:clamp(36px,4vw,56px);font-weight:500;line-height:1.06;letter-spacing:-.035em;margin:12px 0 16px}.park-hero__title::after{content:"";display:block;width:64px;height:1px;background:var(--clay);margin-top:20px}
 .park-hero__score{font-family:var(--font-display);font-size:40px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.park-hero__summary{color:var(--text-secondary);font-size:var(--body-size);line-height:1.6}
 .park-hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.home-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;padding:28px 0 8px}.home-hero .park-hero__image{aspect-ratio:16/10}.home-hero h1{font-size:clamp(34px,4.2vw,54px);margin:6px 0 10px}.home-hero .intro{font-family:var(--font-body);font-size:18px;line-height:1.5;color:var(--text-secondary);max-width:520px}
+.contour{display:block;width:100%;height:28px;margin:6px 0 2px;opacity:.55}
 .credit{font-size:11px;color:var(--text-muted);margin-top:4px}
 .card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-card);padding:20px 22px;margin:18px 0}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 18px;font-size:15px}.facts b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-secondary);font-weight:600}
@@ -138,9 +141,9 @@ footer.site{margin-top:48px;padding:22px 0 36px;border-top:1px solid var(--rule)
 .ad{background:var(--surface);border:1px dashed var(--rule);border-radius:var(--radius-card);padding:10px;text-align:center;font-size:12px;color:var(--text-muted);margin:14px 0;display:none}
 .partner .pt{border-top:1px solid var(--rule);padding:10px 0}.partner .pt:first-of-type{border-top:0}.partner .pt.feat{background:var(--sponsored-bg);margin:0 -22px;padding:12px 22px}.partner .pt p{margin:4px 0}
 .pform label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}.pform input,.pform select,.pform textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--rule);border-radius:var(--radius-control);background:#fff}.pform .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.pform .g2{grid-template-columns:1fr}}
-.engine .g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}@media(max-width:700px){.engine .g3{grid-template-columns:1fr}}.engine label{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary)}.engine input,.engine select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--radius-control);background:#fff;margin-top:4px;color:var(--text)}.engine .row{display:flex;gap:8px;align-items:center}.engine .row button[type=button]{font-size:18px;padding:8px 10px;border:1px solid var(--rule);border-radius:var(--radius-control);background:#fff;margin-top:4px;cursor:pointer}
+.engine .g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}.engine label{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary)}.engine input,.engine select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--radius-control);background:#fff;margin-top:4px;color:var(--text)}.engine .row{display:flex;gap:8px;align-items:center}.engine .row button[type=button]{display:inline-flex;align-items:center;justify-content:center;color:var(--spruce);padding:0 11px;min-height:44px;border:1px solid var(--rule);border-radius:var(--radius-control);background:#fff;margin-top:4px;cursor:pointer}
 .moods{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{font-size:14px;border:1px solid var(--rule-strong);border-radius:var(--radius-pill);padding:6px 12px;background:var(--surface);cursor:pointer;color:var(--text)}.chip.on{background:var(--spruce);color:var(--parchment);border-color:var(--spruce)}
-@media (max-width:767px){.park-hero{grid-template-columns:1fr;gap:20px;padding:16px 0 24px}.park-hero__image{aspect-ratio:16/10}.park-hero__title{font-size:36px}.park-hero__score{font-size:32px}.heat{grid-template-columns:70px repeat(12,1fr);font-size:10px}.heat .c{height:20px;font-size:9px}.hero{padding:24px 0 10px}}
+@media (max-width:767px){.home-hero{grid-template-columns:1fr;gap:12px;padding:12px 0 0}.home-hero .park-hero__image{aspect-ratio:16/9}.home-hero h1{font-size:34px;margin:4px 0 6px}.home-hero .intro{font-size:17px}.engine{padding:14px}.engine .g3{grid-template-columns:1fr 1fr}.engine .g3 label:first-child{grid-column:1 / -1}.engine .cta{width:100%}.moods{margin-top:10px}.moods .chip{padding:7px 12px}header.site.masthead .wrap{padding:16px var(--gutter) 10px;gap:10px}header.site.masthead nav a{margin:0 8px;font-size:15px}.park-hero{grid-template-columns:1fr;gap:20px;padding:16px 0 24px}.park-hero__image{aspect-ratio:16/10}.park-hero__title{font-size:36px}.park-hero__score{font-size:32px}.heat{grid-template-columns:70px repeat(12,1fr);font-size:10px}.heat .c{height:20px;font-size:9px}.hero{padding:24px 0 10px}}
 """
 HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="google-site-verification" content="AvQ6W6nyFdJJZsQFfB3b9cvjxQdUViKacZWGEDTQn34"><meta name="msvalidate.01" content="EBF782128B12EFFE58189582CC5DFF15"><link rel="canonical" href="{url}">
@@ -148,7 +151,7 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/brand.css"><style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script>{ads_head}<script src="/assets/consent.js" defer></script><script src="/assets/wpw.js" defer></script>{extra}</head><body{bodyattr}>
-<header class="site"><div class="wrap"><a class="brand-lockup brand-lockup--compact" href="/"><span class="brand-wordmark">Which Park <em>When.</em></span><span class="brand-descriptor">The American Park Almanac</span></a><nav><a href="/{mapslug}/map/">Map</a><a href="{navhref}">{navlabel}</a><a href="/{slug}/lists/">Lists</a><a href="/">All states</a><a href="/about/">About</a></nav></div></header>
+{masthead}
 """
 FOOT = """<footer class="site"><div class="wrap"><a href="/{mapslug}/map/">Map &amp; planner</a><a href="/{slug}/">{footlabel}</a><a href="/{slug}/lists/">Lists &amp; guides</a><a href="/">All states</a><a href="/about/">About &amp; data sources</a><a href="/partners/">For businesses</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><div style="margin-top:8px">Park details come from official state park sources and Wikipedia and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: """ + TODAY + """. Questions or corrections: hello@whichparkwhen.com</div></div></footer></body></html>"""
 
@@ -158,11 +161,15 @@ def page(path, title, desc, body, extra="", st=None, og_image="", index=True, pa
     os.makedirs(os.path.join(SITE, path.strip("/")), exist_ok=True)
     slug = st["slug"] if st else "florida"; name = st["name"] if st else "Florida"
     navlabel = "National parks" if slug == "national-parks" else f"{name} parks"; navhref = f"/{slug}/"
-    if path in ("/", "/about/", "/privacy/", "/terms/", "/partners/"): navlabel, navhref = "For businesses", "/partners/"
+    if path in ("/", "/about/", "/privacy/", "/terms/", "/partners/"): navlabel, navhref = "About", "/about/"
+    if path == "/":
+        masthead = '<header class="site masthead"><div class="wrap"><a class="brand-lockup" href="/"><span class="brand-wordmark">Which Park <em>When.</em></span><span class="brand-descriptor">The American Park Almanac</span></a><nav><a href="#explore">Explore</a><a href="/florida/map/">Map</a><a href="/florida/lists/">Lists</a><a href="#states">All states</a></nav></div></header>'
+    else:
+        masthead = f'<header class="site"><div class="wrap"><a class="brand-lockup brand-lockup--compact" href="/"><span class="brand-wordmark">Which Park <em>When.</em></span><span class="brand-descriptor">The American Park Almanac</span></a><nav><a href="/{slug}/map/">Map</a><a href="{navhref}">{navlabel}</a><a href="/{slug}/lists/">Lists</a><a href="/">All states</a>{"" if navlabel == "About" else "<a href=/about/>About</a>"}</nav></div></header>'
     footlabel = "All national park sites" if slug == "national-parks" else f"All {name} state parks"
     ogi = f'<meta property="og:image" content="{esc(og_image)}">' if og_image else ""
     with open(os.path.join(SITE, path.strip("/"), "index.html"), "w") as f:
-        f.write(HEAD.format(title=esc(title), desc=esc(desc), url=url, css=CSS, extra=extra, adsense=ADSENSE_CLIENT, ads_head=ADS_HEAD, slug=slug, state=name, mapslug=slug, og_image=ogi, navlabel=navlabel, navhref=navhref, bodyattr=(f' data-park="{esc(park_id)}"' if park_id else ""))
+        f.write(HEAD.format(title=esc(title), desc=esc(desc), url=url, css=CSS, extra=extra, adsense=ADSENSE_CLIENT, ads_head=ADS_HEAD, slug=slug, state=name, mapslug=slug, og_image=ogi, navlabel=navlabel, navhref=navhref, masthead=masthead, bodyattr=(f' data-park="{esc(park_id)}"' if park_id else ""))
                 + body + FOOT.format(slug=slug, state=name, mapslug=slug, footlabel=footlabel))
     if index: urls.append(url)
     return url
@@ -414,7 +421,10 @@ def edit_cards(summary, month, k=6):
     ps = [p for p in summary["parks"] if p.get("image")]
     ps.sort(key=lambda p: -p["months"]["overall"][month])
     return ps[:k]
-hero_pick = edit_cards(nps, m_now, 1)[0]
+HERO_EXCLUDE = {"nps-hosp","nps-jeff","nps-indu","nps-cuva","nps-gate","nps-wica","nps-mammoth","nps-maca","nps-pinn"}
+hero_pool = [p for p in nps["parks"] if p.get("image") and p["counts"] and p["id"] not in HERO_EXCLUDE]
+hero_pool.sort(key=lambda p: -p["months"]["overall"][m_now])
+hero_pick = hero_pool[0]
 hero_c = nps["st"]["content"].get(hero_pick["id"])
 edit = edit_cards(nps, m_now, 6)
 def edit_card(summary, p, month):
@@ -425,12 +435,14 @@ def whyline(p, m):
     c, b, cr, a = p["months"]["comfort"][m], p["months"]["bugs"][m], p["months"]["crowds"][m], p["months"]["activity"][m]
     good = [t for v, t in ((c, "comfortable weather"), (b, "few bugs"), (cr, "light crowds"), (a, "its best season")) if v >= 4]
     return (", ".join(good).capitalize() + ".") if good else f"Best months {', '.join(p['best_months'])}."
-home_body = f"""<div class="wrap"><section class="park-hero" style="padding-top:28px"><div><div class="park-hero__image" style="aspect-ratio:16/11"><img src="{esc(hero_pick["image"])}" alt="{esc(hero_pick["name"])}"></div><div class="credit">{esc(hero_pick["name"])} · {MONTH_FULL[m_now]} {hero_pick["months"]["overall"][m_now]:.1f}{" · " + esc(hero_c["headline"]) if hero_c else ""}{" · Photo: " + esc(hero_pick.get("image_credit","")) if hero_pick.get("image_credit") else ""}</div></div>
-<div><div class="eyebrow" style="color:var(--clay)">Every place has its season.</div><h1 class="park-hero__title" style="margin-top:6px">Your next great day outside.</h1>
-<div class="park-hero__summary" style="font-family:var(--font-display);font-style:italic;font-size:19px">Find the right park for the right time of year — {total_parks:,} state parks and every national park, scored month by month, with real drive times from your door.</div></div></section>
+CONTOUR = '<svg class="contour" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#788D98" stroke-width=".8" aria-hidden="true"><path d="M0 20c80-10 140-14 220-8s150 14 240 6 170-22 260-14 160 18 250 10 150-14 230-6"/><path d="M0 12c90-8 150-6 230 2s160 10 250 0 170-16 250-8 150 14 240 6 140-8 230-2"/><path d="M0 26c70-4 130-12 210-10s150 8 240 2 170-14 260-10 160 10 250 4 150-6 240 0"/></svg>'
+home_body = f"""<div class="wrap"><section class="home-hero"><div><div class="park-hero__image"><img src="{esc(hero_pick["image"])}" alt="{esc(hero_pick["name"])}"></div><div class="credit">{esc(hero_pick["name"])} · {MONTH_FULL[m_now]} {hero_pick["months"]["overall"][m_now]:.1f}{" · Photo: " + esc(hero_pick.get("image_credit","")) if hero_pick.get("image_credit") else ""}</div></div>
+<div><div class="eyebrow" style="color:var(--clay)">Every place has its season.</div><h1>Your next great day outside.</h1>
+<p class="intro">Discover the right park for the right time of year. {total_parks:,} American parks, scored month by month, with real drive times from your door.</p></div></section>
+<a id="explore"></a>
 <div class="card engine"><form id="eng">
 <div class="g3">
-<label>Where are you starting from?<div class="row"><input id="eng-home" placeholder="City or ZIP" autocomplete="postal-code"><button type="button" id="eng-loc" title="Use my location">📍</button></div></label>
+<label>Where are you starting from?<div class="row"><input id="eng-home" placeholder="City or ZIP" autocomplete="postal-code"><button type="button" id="eng-loc" title="Use my location" aria-label="Use my location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div></label>
 <label>When?<select id="eng-month"><option value="">Any month</option>{"".join(f'<option value="{i}"{" selected" if i == m_now else ""}>{MONTH_FULL[i]}</option>' for i in range(12))}</select></label>
 <label>Maximum drive<select id="eng-tier"><option value="day">90 minutes</option><option value="long" selected>3 hours</option><option value="weekend">5 hours</option><option value="">Any distance</option></select></label>
 </div>
@@ -438,9 +450,9 @@ home_body = f"""<div class="wrap"><section class="park-hero" style="padding-top:
 <div class="row" style="margin-top:12px"><button class="cta" type="submit" style="margin:0">Show me parks →</button><span id="eng-msg" class="note"></span></div>
 </form></div>
 <p id="resume" class="note"></p>
-<section id="edit" style="margin-top:36px"><div class="eyebrow" style="color:var(--clay)">The seasonal edit · {MONTH_FULL[m_now]}</div><h2 id="edit-h">What's extraordinary this month</h2>
+<section id="edit" style="margin-top:28px">{CONTOUR}<div class="eyebrow" style="color:var(--clay)">The seasonal edit · {MONTH_FULL[m_now]}</div><h2 id="edit-h">What's extraordinary this month</h2>
 <div class="grid" id="edit-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">{"".join(edit_card(nps, p, m_now) for p in edit)}</div></section>
-<h2 style="margin-top:40px">Or browse by state</h2>
+<h2 id="states" style="margin-top:40px">Or browse by state</h2>
 <div class="states">{cards}</div>
 <div class="card"><h2>How it works</h2><p>Official park pages tell you what a park has. They don't tell you when it's worth the drive. Which Park When scores every park for every month — comfort, biting insects, crowds, and whether the thing the park is famous for is actually happening — using its climate zone and its features. Then it measures the drive from wherever you live. <a href="/about/">More on the data and the scoring.</a></p></div>
 </div>
