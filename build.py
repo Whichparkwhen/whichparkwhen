@@ -49,9 +49,10 @@ COMFORT = {
 BUGS_BASE = [5,5,4,4,3,2,1,1,1,3,4,5]
 
 def fee_num(s):
-    m = re.search(r"\$(\d+(?:\.\d+)?)", s)
+    # entrance fee first; 'no entrance fee' wins over pavilion/boat/other prices mentioned later
+    if re.search(r"no (entrance |park entry |entry |admission )?fee|free (admission|entry|entrance)", s, re.I): return 0.0
+    m = re.search(r"\$(\d+(?:\.\d+)?)\s*(?:per|/)\s*(vehicle|car|person|adult|pedestrian|bicyclist|single)", s, re.I) or re.search(r"\$(\d+(?:\.\d+)?)", s)
     if m: return float(m.group(1))
-    if re.search(r"no (entrance |park entry |entry )?fee", s, re.I): return 0.0
     return None
 
 parks = []

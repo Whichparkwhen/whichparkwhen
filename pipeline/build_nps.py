@@ -69,7 +69,7 @@ for r in raw:
         "experiences": [DISPLAY.get(t, t.capitalize()) for t in EXP_TAGS if t in tags], "amenities": [DISPLAY.get(t, t.capitalize()) for t in AM_TAGS if t in tags],
         "tags": tags, "zone": zone, "zone_label": ZONES[zone]["label"], "designation": r.get("designation",""), "nearest_city": nearest,
         "months": months, "best_months": best, "season_notes": notes + ([r["weatherInfo"][:300].rsplit(". ",1)[0] + "."] if r.get("weatherInfo") and len(r["weatherInfo"]) > 60 else []),
-        "straight_miles": None, "drive_miles": None, "drive_min": None, "tier": "Unknown", "counts": r.get("designation","") in ("National Park","National Park & Preserve"),
+        "straight_miles": None, "drive_miles": None, "drive_min": None, "tier": "Unknown", "counts": ("National Park" in r.get("designation","") and "Parkway" not in r.get("designation","")),
         "wikipedia": "", "inception": None,
     })
 parks.sort(key=lambda p: p["name"])

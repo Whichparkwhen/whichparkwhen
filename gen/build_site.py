@@ -242,7 +242,7 @@ def build_state(st):
                       else (f"<p>{esc(p['intro'])}</p>" + ('<p class="note">Description adapted from <a href="'+esc(p.get("wikipedia",""))+'" rel="noopener">Wikipedia</a> (CC BY-SA).</p>' if p.get("intro_src") == "wikipedia" and p.get("wikipedia") else "")) if p.get("intro")
                       else f"<p>{esc(p['name'])} is a {S} {N1} in the {esc(p['region'])}. The official page below has the current description, hours and fees; our month scores are based on its climate zone ({esc(p.get('zone_label',''))}) and what the park offers.</p>")
         ref = p.get("ref_drive")
-        drive_fact = (f"<div><b>Drive from {esc(ref['from'])}</b>{hm(ref['min'])} · {ref['miles']} mi <span class=note>(set your own home base on the <a href=\"/{slug}/map/#{p['slug']}\">map</a>)</span></div>" if ref and ref.get("min") is not None
+        drive_fact = (f"<div><b>Drive from {esc(ref['from'])}</b>{hm(ref['min'])} · {ref['miles']} mi <span class=note>(our test home base — set your own on the <a href=\"/{slug}/map/#{p['slug']}\">map</a>)</span></div>" if ref and ref.get("min") is not None
                       else (f"<div><b>Distance from {esc(st['default_home']['name'].split(',')[0])}</b>about {p['drive_miles']} road miles <span class=note>(set your own home base on the <a href=\"/{slug}/map/#{p['slug']}\">map</a>)</span></div>" if p.get("drive_miles") else ""))
         hero_img = f'<img class="heroimg" src="{esc(p["image"])}" alt="{esc(p["name"])}" loading="lazy">' if p.get("image") else ""
         body = f"""
@@ -303,7 +303,7 @@ def build_state(st):
         else: cards = "".join(park_card(st, q) for q in col["parks"])
         extra = ""
         if col["kind"] == "month":
-            extra = f'<div class="card"><h2>Parks to skip in {MONTH_FULL[col["month"]]}</h2><p class="note">Lowest scores this month. Fine if you must, miserable if you have a choice.</p><div class="grid">{"".join(park_card(st, q, month=col["month"]) for q in col["worst"])}</div></div>'
+            extra = f'<div class="card"><h2>Parks to skip in {MONTH_FULL[col["month"]]}</h2><p class="note">The lowest-scoring parks this month. Still fine on a good day — just not the month they shine.</p><div class="grid">{"".join(park_card(st, q, month=col["month"]) for q in col["worst"])}</div></div>'
             extra += f'<div class="card"><h2>Other months</h2><p>{" · ".join(f"<a href=/{slug}/lists/best-in-{MONTH_FULL[i].lower()}/>{MONTH_FULL[i]}</a>" for i in range(12) if i != col["month"])}</p></div>'
         if col["kind"] in ("city","combo"):
             extra += f'<div class="card"><p><a class="cta" href="/{slug}/map/?home={html.escape(col["city"])},+{st["abbr"]}">Open the map with {esc(col["city"])} as home for real drive times →</a></p></div>'
@@ -378,7 +378,7 @@ def best_now(s):
     return sorted(s["parks"], key=lambda p: -p["months"]["overall"][m])[:3]
 m_now = datetime.date.today().month - 1
 summaries.sort(key=lambda s: (s["abbr"] != "NP", s["name"]))
-cards = "".join(f'<a href="/{s["slug"]}/map/"><b>{esc(s["name"])}</b><small>{s["n"]} {"state parks" if s["abbr"] != "NP" else "national parks (" + str(s["units"]) + " NPS sites)"} · best in {MONTH_FULL[m_now]}: {esc(best_now(s)[0]["name"]) if s["parks"] else "—"}</small></a>' for s in summaries)
+cards = "".join(f'<a href="/{s["slug"]}/map/"><b>{esc(s["name"])}</b><small>{str(s["n"]) + " state parks" if s["abbr"] != "NP" else "all 63 national parks + " + str(s["units"]-s["n"]) + " other NPS sites"} · best in {MONTH_FULL[m_now]}: {esc(best_now(s)[0]["name"]) if s["parks"] else "—"}</small></a>' for s in summaries)
 home_body = f"""<div class="wrap"><section class="hero"><h1>Every state park and national park in America — and the right month to go</h1>
 <div class="tag">{total_parks:,} parks in {len(summaries)-1} states plus the National Park Service, each scored for comfort, bugs, crowds and what it's best at, with real drive times from your door.</div>
 <p>Pick your state to open the map. Set your home base once and every park shows its drive time; check parks off as you visit them.</p><p id="resume"></p></section>
@@ -426,7 +426,7 @@ page("/partners/", "Partner with Which Park When — reach people planning a tri
 
 # ---------------- about / privacy / terms ----------------
 zone_rows = "".join(f"<li><b>{esc(z['label'])}:</b> {esc(z['why'])}</li>" for z in ZONES.values())
-about = f"""<div class="wrap"><section class="hero"><h1>About Which Park When</h1><div class="tag">A planning tool built by someone trying to visit every state park in Florida — now covering {len(summaries)} states.</div></section>
+about = f"""<div class="wrap"><section class="hero"><h1>About Which Park When</h1><div class="tag">A planning tool built by someone trying to visit every state park in Florida — now covering all 50 states and the National Park Service.</div></section>
 <div class="card"><h2>What this is</h2><p>Official park websites tell you what a park has. They don't tell you <em>when</em> it's worth the drive. Which Park When scores every park for every month — comfort, bugs, crowds, and whether the thing the park is famous for is actually happening — and measures the drive from wherever you live. It started as a personal checklist for Florida's 175 state parks and now covers {total_parks:,} parks nationwide.</p></div>
 <div class="card"><h2>Where the data comes from</h2><ul class="plain">
 <li><b>Florida:</b> park list, boundaries, entrances, acreage and counties from the Florida Department of Environmental Protection's public GIS data; hours, fees, amenities, alerts and descriptions from each park's official page at floridastateparks.org.</li>
