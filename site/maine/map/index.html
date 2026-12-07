@@ -49,7 +49,7 @@ select.sort{width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(-
 .card .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.card .name{font-weight:600;font-size:14px;line-height:1.25}.card .name .vis{color:var(--palm);margin-right:4px}.card .meta{font-size:12px;color:var(--muted);margin-top:3px}
 .badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:600;color:#fff;white-space:nowrap}.badge.t1{background:var(--t1)}.badge.t2{background:var(--t2)}.badge.t3{background:var(--t3);color:#222}.badge.t4{background:var(--t4)}.badge.t0{background:#8a8f90}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.tag{font-size:11px;background:var(--sand-2);border-radius:5px;padding:1px 6px;color:#3b4748}.tag.warn{background:#fde2dc;color:#8a2d1d}
-.strip{display:flex;gap:2px;margin-top:7px}.strip i{flex:1;height:9px;border-radius:2px}.strip i.now{outline:2px solid var(--ink);outline-offset:1px}
+.strip{display:flex;gap:2px;margin-top:7px;align-items:flex-end;height:14px}.strip i{flex:1;border-radius:2px 2px 0 0;min-height:3px}.strip i.now{outline:2px solid var(--ink);outline-offset:1px}
 .group-h{font-family:Fraunces,serif;font-size:16px;margin:12px 4px 6px;color:var(--teal-2)}
 #detail{display:none;flex-direction:column;overflow:auto;flex:1}#detail.on{display:flex}
 #detail .top{padding:14px 16px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:2}#detail .top h2{font-size:20px;line-height:1.2}#detail .top .tag-line{font-style:italic;color:var(--muted);margin-top:4px;font-family:Fraunces,serif;font-size:14px}
@@ -74,7 +74,7 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:12.5px}th,td
 footer{font-size:11px;color:var(--muted);padding:6px 16px;border-top:1px solid var(--line);background:var(--card);display:flex;gap:14px;flex-wrap:wrap}
 footer a{color:var(--muted)}
 .maplibregl-popup-content{font-family:Inter,sans-serif;font-size:13px;padding:8px 12px;border-radius:8px}.maplibregl-popup-content b{font-size:14px}
-.mk{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);cursor:pointer}
+.mk{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);cursor:pointer;font:700 9px/1 Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;color:#fff}.mk.num{width:22px;height:22px}.mk.num.lt{color:#222}
 .mk.visited{background:#fff !important;border-width:3px}
 .mk.dim{opacity:.18}.mk.sel{width:20px;height:20px;box-shadow:0 0 0 3px #1e2a2b;z-index:5}
 .homepin{font-size:24px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
@@ -141,8 +141,8 @@ const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov",
 const MONTH_FULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const MONTH_WHY=["January is a good month for Maine state parks (statewide average 3.6/5): weather is the limiting factor, parks are quiet. Top picks: Aroostook State Park, Bradbury Mountain State Park, Camden Hills State Park.", "February is a good month for Maine state parks (statewide average 3.6/5): weather is the limiting factor, parks are quiet. Top picks: Aroostook State Park, Bradbury Mountain State Park, Camden Hills State Park.", "March is a good month for Maine state parks (statewide average 3.9/5): parks are quiet. Top picks: Aroostook State Park, Bradbury Mountain State Park, Camden Hills State Park.", "April is a good month for Maine state parks (statewide average 3.4/5). Top picks: Grafton Notch State Park, Holbrook Island Sanctuary State Park, Mount Blue State Park.", "May is a mixed month for Maine state parks (statewide average 3.3/5): bugs are at their worst. Top picks: Rangeley Lake State Park, Vaughan Woods State Park, Aroostook State Park.", "June is a good month for Maine state parks (statewide average 3.4/5): weather is about as good as it gets, bugs are at their worst, expect peak crowds and full campgrounds. Top picks: Aroostook State Park, Birch Point State Park, Cobscook Bay State Park.", "July is a good month for Maine state parks (statewide average 3.5/5): weather is about as good as it gets, bugs are at their worst, expect peak crowds and full campgrounds. Top picks: Aroostook State Park, Birch Point State Park, Cobscook Bay State Park.", "August is a good month for Maine state parks (statewide average 3.8/5): weather is about as good as it gets, expect peak crowds and full campgrounds. Top picks: Aroostook State Park, Birch Point State Park, Cobscook Bay State Park.", "September is one of the best months of the year for Maine state parks (statewide average 4.4/5): weather is about as good as it gets. Top picks: Aroostook State Park, Birch Point State Park, Bradbury Mountain State Park.", "October is one of the best months of the year for Maine state parks (statewide average 4.3/5). Top picks: Aroostook State Park, Baxter State Park, Birch Point State Park.", "November is a good month for Maine state parks (statewide average 3.7/5): parks are quiet. Top picks: Aroostook State Park, Baxter State Park, Birch Point State Park.", "December is a good month for Maine state parks (statewide average 3.6/5): weather is the limiting factor, parks are quiet. Top picks: Aroostook State Park, Bradbury Mountain State Park, Camden Hills State Park."];
 const TIER_CLASS={"Day trip":"t1","Long day / overnight":"t2","Weekend":"t3","Road trip":"t4","Unknown":"t0"};
-const TIER_COLOR={"Day trip":"#1f8a70","Long day / overnight":"#3f9d8a","Weekend":"#e0a53a","Road trip":"#c0504d","Unknown":"#8a8f90"};
-const RAMP=["#e5e1d6","#c9ddd3","#93c6b2","#4faa8d","#0f766e"];
+const TIER_COLOR={"Day trip":"#263c36","Long day / overnight":"#5f7f75","Weekend":"#c5ad73","Road trip":"#b85c39","Unknown":"#8a8f90"};
+const RAMP=["#ece6d8","#cfc8b3","#a3ab9d","#5f7f75","#263c36"];
 const DEFAULT_HOME={"name": "Portland, ME", "lat": 43.6574, "lon": -70.2589};
 const TOTAL=PARKS.filter(p=>p.counts).length;
 const byId={}; PARKS.forEach(p=>byId[p.id]=p);
@@ -247,6 +247,7 @@ function bbox(f){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; const walk=c=>{ if(typeof c
 function styleMarkers(list){
   const vis=new Set(list.map(p=>p.id));
   PARKS.forEach(p=>{ const mk=markers[p.id]; if(!mk) return; const col=S.month<0?TIER_COLOR[p.tier]:rampColor(monthScore(p,S.month)); const v=isVisited(p);
+    if(S.month>=0){ const sc=monthScore(p,S.month); mk.textContent=sc.toFixed(1); mk.classList.add("num"); mk.classList.toggle("lt",sc<3.5); } else { mk.textContent=""; mk.classList.remove("num","lt"); }
     mk.el.style.background=col; mk.el.style.borderColor=v?col:"#fff"; mk.el.classList.toggle("visited",v); mk.el.style.display=vis.has(p.id)?"":"none"; mk.el.classList.toggle("sel",S.sel===p.id); });
   if(S.fitPending&&map){ S.fitPending=false; if(list.length&&list.length<PARKS.length){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; list.forEach(p=>{ if(p.lon<x0)x0=p.lon; if(p.lon>x1)x1=p.lon; if(p.lat<y0)y0=p.lat; if(p.lat>y1)y1=p.lat; }); if(home){ /* keep home in view only if it's reasonably close */ } map.fitBounds([[x0-.15,y0-.15],[x1+.15,y1+.15]],{padding:40,maxZoom:10,duration:700}); } else if(list.length===PARKS.length){ map.fitBounds(OUTLINE?bbox(OUTLINE):[[-71.08183, 43.057759], [-66.979601, 47.461219]],{padding:20,duration:700}); } }
   renderLegend();
@@ -254,15 +255,15 @@ function styleMarkers(list){
 function renderLegend(){
   let h="";
   if(S.month<0){ h+='<div style="font-weight:600;margin-bottom:4px">One-way drive from '+(home?esc(home.name.split(",")[0]):"home")+'</div>'; [["Day trip","≤ 1.5 h"],["Long day / overnight","1.5–3 h"],["Weekend","3–5 h"],["Road trip","5 h +"]].forEach(([t,d])=>h+=`<div class="k"><i class="dot" style="background:${TIER_COLOR[t]}"></i>${t} <span style="color:#777">· ${d}</span></div>`); }
-  else { h+=`<div style="font-weight:600;margin-bottom:4px">How good is ${MONTH_FULL[S.month]}?</div><div class="ramp">${RAMP.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div style="display:flex;justify-content:space-between;color:#777"><span>skip it</span><span>perfect</span></div>${S.mthresh==="top"?`<div style="color:#777;margin-top:3px">Showing the top 30 parks for this month</div>`:(+S.mthresh>0?`<div style="color:#777;margin-top:3px">Showing parks scoring ${S.mthresh}+ this month</div>`:"")}`; }
+  else { h+=`<div style="font-weight:600;margin-bottom:4px">How good is ${MONTH_FULL[S.month]}?</div><div class="ramp">${RAMP.map((c,i)=>`<i style="background:${c};color:${i>=3?'#fff':'#222'};font-size:9px;text-align:center;line-height:10px">${i+1}</i>`).join("")}</div><div style="display:flex;justify-content:space-between;color:#777"><span>1 = skip it</span><span>5 = perfect</span></div>${S.mthresh==="top"?`<div style="color:#777;margin-top:3px">Showing the top 30 parks for this month</div>`:(+S.mthresh>0?`<div style="color:#777;margin-top:3px">Showing parks scoring ${S.mthresh}+ this month</div>`:"")}`; }
   h+='<div class="k" style="margin-top:6px"><i class="dot" style="background:#fff;border:3px solid #1f8a70;box-shadow:none"></i>Visited (hollow)</div><div style="color:#777;margin-top:4px">Rings = straight-line miles</div>';
   $("#legend").innerHTML=h;
 }
 
 // ---------- list / detail ----------
-const strip=p=>`<div class="strip">${p.months.overall.map((v,i)=>`<i class="${i===S.month?'now':''}" style="background:${rampColor(v)}" title="${MONTHS[i]}: ${v.toFixed(1)}/5"></i>`).join("")}</div>`;
+const strip=p=>`<div class="strip" aria-label="Month scores">${p.months.overall.map((v,i)=>`<i class="${i===S.month?'now':''}" style="background:${rampColor(v)};height:${Math.round(14*Math.max(0.2,(v-1)/4))}px" title="${MONTHS[i]}: ${v.toFixed(1)}/5"></i>`).join("")}</div>`;
 function cardHtml(p){
-  const v=isVisited(p); const ms=S.month>=0?`<span class="badge" style="background:${rampColor(monthScore(p,S.month))};color:${monthScore(p,S.month)>=3.5?'#fff':'#333'}">${MONTHS[S.month]} ${monthScore(p,S.month).toFixed(1)}</span> `:"";
+  const v=isVisited(p); const ms=S.month>=0?`<span class="badge" style="background:${rampColor(monthScore(p,S.month))};color:${monthScore(p,S.month)>=3.5?'#fff':'#222'}">${MONTHS[S.month]} ${monthScore(p,S.month).toFixed(1)}</span> `:"";
   const warn=p.tags.filter(t=>t==="CLOSED"||t==="call ahead / restricted"||t==="boat access only");
   return `<div class="card ${v?'visited':''} ${S.sel===p.id?'sel':''}" data-id="${p.id}"><div class="t"><div class="name">${v?'<span class="vis">✓</span>':''}${esc(p.name)}</div><div>${ms}<span class="badge ${TIER_CLASS[p.tier]}">${hrs(p.drive_min)}${p.estimated?"~":""}</span></div></div>
   <div class="meta">${esc(p.region)} · ${esc(p.county)} · ${p.drive_miles??'?'} mi · ${p.fee_num==null?esc((p.fees||"").slice(0,30)):(p.fee_num===0?'Free':'$'+p.fee_num)}</div>

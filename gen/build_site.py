@@ -16,7 +16,7 @@ exec(open("/tmp/month_why_fl.txt").read()) if os.path.exists("/tmp/month_why_fl.
 if "MONTH_WHY" in globals() and not os.path.exists(os.path.join(ROOT, "gen", "month_why_fl.json")):
     json.dump([MONTH_WHY[i] for i in range(12)], open(os.path.join(ROOT, "gen", "month_why_fl.json"), "w"), indent=0)
 FL_MONTH_WHY = json.load(open(os.path.join(ROOT, "gen", "month_why_fl.json")))
-RAMP = ["#e5e1d6","#c9ddd3","#93c6b2","#4faa8d","#0f766e"]
+RAMP = ["#ece6d8","#cfc8b3","#a3ab9d","#5f7f75","#263c36"]
 TODAY = datetime.date.today().isoformat()
 CONFIG = json.load(open(os.path.join(ROOT, "gen", "config.json")))
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", CONFIG.get("adsense_client", ""))
@@ -117,7 +117,7 @@ header.site nav a{margin-left:14px;font-weight:600;text-decoration:none;font-siz
 .note{font-size:13px;color:var(--muted)}.alert{background:#fff4e5;border:1px solid #f3d9a4;border-radius:8px;padding:10px 12px;font-size:14px}
 ul.plain{padding-left:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.pk{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);display:block}.pk:hover{border-color:var(--teal)}.pk b{display:block}.pk small{color:var(--muted)}.pk .hook{display:block;font-style:italic;color:var(--muted);font-size:13px;margin:2px 0 3px}
-.strip{display:flex;gap:2px;margin-top:6px}.strip i{flex:1;height:7px;border-radius:2px}
+.strip{display:flex;gap:2px;margin-top:6px;align-items:flex-end;height:12px}.strip i{flex:1;border-radius:2px 2px 0 0;min-height:2px}
 .states{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.states a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}.states a:hover{border-color:var(--teal)}.states b{display:block;font-family:Fraunces,serif;font-size:18px}.states small{color:var(--muted)}
 footer.site{margin-top:40px;padding:18px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}footer.site a{color:var(--muted);margin-right:14px}
 .partner .pt{border-top:1px solid var(--line);padding:10px 0}.partner .pt:first-of-type{border-top:0}.partner .pt.feat{background:#f3faf7;margin:0 -20px;padding:12px 20px;border-radius:8px}.partner .pt p{margin:4px 0}
@@ -192,7 +192,7 @@ def heat_html(p):
         h += f'<div class="lbl">{l}</div>'
         for v in p["months"][k]:
             txt = f"{v:.1f}" if k == "overall" else str(v)
-            h += f'<div class="c" style="background:{ramp(v)};color:{"#fff" if v>=3.5 else "#333"}">{txt}</div>'
+            h += f'<div class="c" style="background:{ramp(v)};color:{"#fff" if v>=3.5 else "#222"}">{txt}</div>'
     return h + "</div>"
 
 def park_card(st, q, dist=None, month=None):
@@ -202,7 +202,7 @@ def park_card(st, q, dist=None, month=None):
     ms = f' · <b style="display:inline;color:var(--teal2)">{q["months"]["overall"][month]:.1f}/5</b>' if month is not None else ""
     fee = "Free" if q["fee_num"] == 0 else (f"${q['fee_num']:g}" if q["fee_num"] is not None else "")
     return (f'<a class="pk" href="/{st["slug"]}/{q["slug"]}/"><b>{esc(q["name"])}</b>{hook}<small>{esc(q["region"])}{extra}{ms} · best {", ".join(q["best_months"])}{" · "+fee if fee else ""}</small>'
-            f'<div class="strip">{"".join(f"<i style=background:{ramp(v)}></i>" for v in q["months"]["overall"])}</div></a>')
+            f'<div class="strip" aria-label="Month scores">{"".join(f"<i style=\"background:{ramp(v)};height:{round(12*max(0.2,(v-1)/4))}px\" title=\"{MONTHS[i]} {v:.1f}\"></i>" for i, v in enumerate(q["months"]["overall"]))}</div></a>')
 
 def partner_box(st, p):
     pts = sorted(PARTNERS_BY_PARK.get(p["id"], []), key=lambda x: (x.get("tier") != "featured", x["name"]))[:3]
