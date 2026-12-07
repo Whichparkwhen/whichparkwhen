@@ -53,8 +53,8 @@ FL_EXTRA = [
 ]
 FL_REGION_BLURB = {
  "Treasure Coast":"Martin, St. Lucie, Indian River and Okeechobee counties: Atlantic beaches, the Loxahatchee River, and the big prairie preserves inland.",
- "South Florida":"From Palm Beach and Broward down through Miami-Dade, and across to Naples, Fort Myers and Charlotte Harbor. Prime from November to April; brutal in summer.",
- "Florida Keys":"Key Largo to Key West. Snorkeling, beaches and sunsets, plus the worst mosquitoes in the state from June to October.",
+ "South Florida":"From Palm Beach and Broward down through Miami-Dade, and across to Naples, Fort Myers and Charlotte Harbor. Prime from November to April; summer is for early mornings and the water.",
+ "Florida Keys":"Key Largo to Key West. Snorkeling, beaches and sunsets, with the heaviest mosquito season in the state from June to October — bring repellent and go at dawn.",
  "Central Florida":"Orlando, Tampa Bay, the Nature Coast and the Lake Wales Ridge: this is spring country, with most of the swimmable springs and the Gulf barrier islands.",
  "North Florida":"Gainesville, Jacksonville, St. Augustine, the Suwannee and the Big Bend. More first-magnitude springs, the oldest parks in the system, and real seasons.",
  "Panhandle":"Tallahassee to Pensacola: the whitest beaches, the only caverns, the highest waterfall, and the coolest weather. Great in October and May; packed in June and July.",
@@ -140,6 +140,6 @@ def build_collections(parks, MONTH_FULL, MONTH_WHY, st):
         ps = sorted(live, key=lambda p: -p["months"]["overall"][m])[:25]
         worst = sorted(live, key=lambda p: p["months"]["overall"][m])[:6]
         cols.append(dict(kind="month", slug=f"best-in-{MONTH_FULL[m].lower()}", month=m, title=f"Best {S} {NT} to Visit in {MONTH_FULL[m]} (ranked)",
-                         h1=f"The best {S} {N} in {MONTH_FULL[m]}", desc=f"The {len(ps)} {S} {N} that score highest for {MONTH_FULL[m]} on comfort, bugs, crowds and activities, plus the ones to avoid this month.",
+                         h1=f"The best {S} {N} in {MONTH_FULL[m]}", desc=f"The {len(ps)} {S} {N} that score highest for {MONTH_FULL[m]} on comfort, bugs, crowds and activities, plus the quietest parks this month.",
                          intro=MONTH_WHY[m], parks=ps, mode="month", worst=worst))
     return cols

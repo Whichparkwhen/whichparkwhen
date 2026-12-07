@@ -120,7 +120,7 @@ def list_intro(col, st, parks_all):
         o = [sum(p["months"]["overall"])/12 for p in ps]
         bestm = max(range(12), key=lambda i: statistics.mean(p["months"]["overall"][i] for p in ps))
         worstm = min(range(12), key=lambda i: statistics.mean(p["months"]["overall"][i] for p in ps))
-        out.append(f"{n} of {S}'s {len(parks_all)} parks qualify. As a group they score best in {MONTH_FULL[bestm]} and worst in {MONTH_FULL[worstm]}; {ps[0]['name']} ranks first across the year.")
+        out.append(f"{n} of {S}'s {len(parks_all)} parks qualify. As a group they score best in {MONTH_FULL[bestm]} and are quietest in {MONTH_FULL[worstm]}; {ps[0]['name']} ranks first across the year.")
         facts = [f"{free} are free to enter" if free else "", f"{camp} have camping" if camp and col["feature"] not in ("camping","rv-camping") else "", f"{cab} have cabins" if cab and col["feature"] != "cabins" else ""]
         facts = [f for f in facts if f]
         if facts: out.append(_join(facts).capitalize() + ".")
@@ -154,5 +154,5 @@ def list_intro(col, st, parks_all):
         facts = [f"{camp} with camping" if camp else "", f"{cab} with cabins" if cab else "", f"{free} free to enter" if free else ""]
         facts = [f for f in facts if f]
         out.append(f"{n} parks, " + _join(facts) + "." if facts else f"{n} parks.")
-        out.append(f"The region as a whole peaks in {MONTH_FULL[bestm]} and bottoms out in {MONTH_FULL[worstm]}.")
+        out.append(f"The region as a whole peaks in {MONTH_FULL[bestm]} and is quietest in {MONTH_FULL[worstm]}.")
     return " ".join(x for x in out if x)

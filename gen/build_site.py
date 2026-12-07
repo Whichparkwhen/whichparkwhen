@@ -211,13 +211,13 @@ def when_text(p):
     cold_zone = p.get("zone") in ("humid_continental","semi_arid_plains","mountain_west","marine_west","alaska")
     if hot:
         word = "Cold, snow and short days" if cold_zone else "Heat and humidity"
-        s.append(f"{word} make {spans(hot)} the hardest stretch" + ("." if not buggy else f", and biting insects are at their worst in {spans(buggy)}."))
+        s.append(f"{word} make {spans(hot)} the most demanding stretch" + ("." if not buggy else f", and biting insects are at their worst in {spans(buggy)}."))
     elif buggy:
         s.append(f"Biting insects are at their worst in {spans(buggy)}.")
     if crowded: s.append(f"Expect the biggest crowds in {spans(crowded)}; go midweek or arrive at opening.")
     if peak and len(peak) <= 6:
         s.append(f"If you're coming specifically for what this park does best, {spans(peak)} is when it shines.")
-    s.append(f"The months to skip, if you can, are {low[0]} and {low[1]}.")
+    s.append(f"{low[0]} and {low[1]} are the quietest months here" + (" — start early, carry water and plan around the midday heat." if (hot and not cold_zone) else " — shorter days and weather call for layers and a flexible plan." if hot else " — a fine time if you want the place to yourself."))
     return " ".join(s)
 
 def heat_html(p):
@@ -310,7 +310,7 @@ def build_state(st):
 <div class="card"><h2>When to visit {esc(p['name'])}</h2>
 <p>{esc(when_text(p))}</p>
 {heat_html(p)}
-<p class="note">Scores are 1 (skip) to 5 (ideal). Overall blends comfort 35%, bugs 25%, activity fit 25% and crowds 15%. They're rules of thumb built from the climate zone ({esc(p.get('zone_label','Florida'))}) and what the park offers — not a forecast.</p>
+<p class="note">Scores run 1 (off-season) to 5 (ideal). Overall blends comfort 35%, bugs 25%, activity fit 25% and crowds 15%. They're rules of thumb built from the climate zone ({esc(p.get('zone_label','Florida'))}) and what the park offers — not a forecast.</p>
 {('<ul class="plain">' + ''.join(f'<li>{esc(n)}</li>' for n in p['season_notes']) + '</ul>') if p.get('season_notes') else ''}
 </div>
 <div class="ad">ad</div>
@@ -367,7 +367,7 @@ def build_state(st):
         col_intro = list_intro(col, st, live)
         extra = ""
         if col["kind"] == "month":
-            extra = f'<div class="card"><h2>Parks to skip in {MONTH_FULL[col["month"]]}</h2><p class="note">The lowest-scoring parks this month. Still fine on a good day — just not the month they shine.</p><div class="grid">{"".join(park_card(st, q, month=col["month"]) for q in col["worst"])}</div></div>'
+            extra = f'<div class="card"><h2>Quietest in {MONTH_FULL[col["month"]]}</h2><p class="note">Parks in their off-season this month: fewer people, lower scores, and the ones to pick if solitude is the point.</p><div class="grid">{"".join(park_card(st, q, month=col["month"]) for q in col["worst"])}</div></div>'
             extra += f'<div class="card"><h2>Other months</h2><p>{" · ".join(f"<a href=/{slug}/lists/best-in-{MONTH_FULL[i].lower()}/>{MONTH_FULL[i]}</a>" for i in range(12) if i != col["month"])}</p></div>'
         if col["kind"] in ("city","combo","hours"):
             extra += f'<div class="card"><p><a class="cta" href="/{slug}/map/?home={html.escape(col["city"])},+{st["abbr"]}{"&tier=" + {1:"day",2:"long",3:"weekend"}[col["hours"]] if col["kind"]=="hours" else ""}">Open the map with {esc(col["city"])} as home for real drive times →</a></p></div>'
@@ -379,7 +379,7 @@ def build_state(st):
             if combos: extra += f'<div class="card"><h2>{esc(col["h1"])}, by city</h2><p>{" · ".join(f"<a href=/{slug}/lists/{c2["slug"]}/>{esc(c2["city"])}</a>" for c2 in combos)}</p></div>'
         body = f"""<div class="wrap"><section class="hero"><div class="eyebrow"><a href="/{slug}/lists/" style="color:inherit;text-decoration:none">Lists &amp; guides</a> · {S} · {len(col['parks'])} parks</div><h1>{esc(col['h1'])}</h1><p class="reading" style="font-size:17px;line-height:1.6;color:var(--text-secondary)">{esc(col_intro)}</p></section>
 <div class="card"><div class="grid">{cards}</div></div>{extra}
-<p class="note">Scores blend comfort, bugs, crowds and activity fit for each month (1 = skip, 5 = ideal); see <a href="/about/">how they work</a>. Fees and closures change — confirm on the official page before you go.</p></div>"""
+<p class="note">Scores blend comfort, bugs, crowds and activity fit for each month (1 = off-season, 5 = ideal); see <a href="/about/">how they work</a>. Fees and closures change — confirm on the official page before you go.</p></div>"""
         small = len(col["parks"]) < 4
         il = ldjson({"@context":"https://schema.org","@type":"ItemList","name":col["h1"],"numberOfItems":len(col["parks"]),"itemListElement":[{"@type":"ListItem","position":i+1,"name":q["name"],"url":DOMAIN+f"/{slug}/{q['slug']}/"} for i,q in enumerate(col["parks"][:50])]})
         bc = crumbs([("Which Park When","/"),(S if st["abbr"] != "NP" else "National parks", f"/{slug}/"),("Lists", f"/{slug}/lists/"),(col["h1"], f"/{slug}/lists/{col['slug']}/")])
@@ -391,7 +391,7 @@ def build_state(st):
         return f'<div class="card"><h2>{title}</h2>{f"<p class=note>{note}</p>" if note else ""}<p>{" · ".join(f"<a href=/{slug}/lists/{c["slug"]}/>{esc(c["h1"])}</a>" for c in items)}</p></div>'
     combos = [c for c in COLS if c["kind"]=="combo"]
     hub = f"""<div class="wrap"><section class="hero"><h1>{S} {N1} lists &amp; guides</h1><div class="tagline">Every list is built from the same data as the map, so it stays current.</div></section>
-{hub_group("month","Best parks by month","Ranked by that month's score; also shows the parks to avoid.")}
+{hub_group("month","Best parks by month","Ranked by that month's score, with the quietest parks for the month.")}
 {hub_group("feature","By what you want to do")}
 {hub_group("city","Near a city","Within 75 miles; nearest first.")}
 {hub_group("hours","By drive time from a city","Roughly one, two or three hours out.")}

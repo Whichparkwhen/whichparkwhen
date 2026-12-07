@@ -69,7 +69,7 @@ def compare_page(st, a, b, sig, dist, content, band, ramp, park_card):
 <h1>{esc(a['name'])} vs {esc(b['name'])}</h1>
 <p class="reading" style="font-size:17px;line-height:1.6;color:var(--text-secondary)">Two {esc(S)} parks about {dist:.0f} miles apart that both offer {esc(sig)}. Across the year {esc(winner['name'])} scores slightly higher ({sum(winner['months']['overall'])/12:.1f} vs {sum((b if winner is a else a)['months']['overall'])/12:.1f} average), but the right answer depends on the month and what you're after — {MONTH_FULL[best_m]} is the strongest month for the pair.</p></section>
 <div class="grid" style="grid-template-columns:1fr 1fr">{facts(a)}{facts(b)}</div>
-<div class="card"><h2>Month by month</h2>{heat}<p class="note">Overall score, 1 = skip to 5 = ideal. Scores blend comfort, bugs, activity fit and crowds; see <a href="/about/">how they work</a>.</p></div>
+<div class="card"><h2>Month by month</h2>{heat}<p class="note">Overall score, 1 = off-season to 5 = ideal. Scores blend comfort, bugs, activity fit and crowds; see <a href="/about/">how they work</a>.</p></div>
 <div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><h3>Choose {esc(a['name'].split(' State')[0])} if…</h3><ul class="plain">{"".join(f"<li>{esc(x)}</li>" for x in la) or "<li>you prefer its region or it's the closer drive</li>"}</ul></div>
 <div class="card"><h3>Choose {esc(b['name'].split(' State')[0])} if…</h3><ul class="plain">{"".join(f"<li>{esc(x)}</li>" for x in lb) or "<li>you prefer its region or it's the closer drive</li>"}</ul></div></div>
 {f'<div class="card"><h2>In brief</h2><p><b>{esc(a["name"])}.</b> {esc(sumA)}</p><p><b>{esc(b["name"])}.</b> {esc(sumB)}</p></div>' if sumA or sumB else ''}
