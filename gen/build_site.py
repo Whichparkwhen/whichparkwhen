@@ -21,6 +21,10 @@ TODAY = datetime.date.today().isoformat()
 CONFIG = json.load(open(os.path.join(ROOT, "gen", "config.json")))
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", CONFIG.get("adsense_client", ""))
 ADS_HEAD = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>' if ADSENSE_CLIENT else ""
+PARTNERS = [x for x in json.load(open(os.path.join(ROOT, "data", "partners.json"))) if x.get("active")]
+PARTNERS_BY_PARK = {}
+for _pt in PARTNERS:
+    for _pid in _pt.get("park_ids", []): PARTNERS_BY_PARK.setdefault(_pid, []).append(_pt)
 OUTLINES = {f["properties"]["name"]: f for f in json.load(open(os.path.join(ROOT, "data", "national", "us_states_outline.json")))["features"]}
 
 def slugify(s, legacy=False):
@@ -116,6 +120,8 @@ ul.plain{padding-left:20px}
 .strip{display:flex;gap:2px;margin-top:6px}.strip i{flex:1;height:7px;border-radius:2px}
 .states{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.states a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}.states a:hover{border-color:var(--teal)}.states b{display:block;font-family:Fraunces,serif;font-size:18px}.states small{color:var(--muted)}
 footer.site{margin-top:40px;padding:18px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}footer.site a{color:var(--muted);margin-right:14px}
+.partner .pt{border-top:1px solid var(--line);padding:10px 0}.partner .pt:first-of-type{border-top:0}.partner .pt.feat{background:#f3faf7;margin:0 -20px;padding:12px 20px;border-radius:8px}.partner .pt p{margin:4px 0}
+.pform label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}.pform input,.pform select,.pform textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}.pform .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.pform .g2{grid-template-columns:1fr}}
 .ad{background:#fff;border:1px dashed var(--line);border-radius:8px;padding:10px;text-align:center;font-size:12px;color:var(--muted);margin:14px 0;display:none}
 @media (max-width:640px){.heat{grid-template-columns:70px repeat(12,1fr);font-size:10px}.heat .c{height:20px;font-size:9px}}
 """
@@ -127,7 +133,7 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script>{ads_head}<script src="/assets/consent.js" defer></script>{extra}</head><body>
 <header class="site"><div class="wrap"><a class="brand" href="/">Which Park <span>When</span></a><nav><a href="/{mapslug}/map/">Map</a><a href="/{slug}/">{navlabel}</a><a href="/{slug}/lists/">Lists</a><a href="/">All states</a><a href="/about/">About</a></nav></div></header>
 """
-FOOT = """<footer class="site"><div class="wrap"><a href="/{mapslug}/map/">Map &amp; planner</a><a href="/{slug}/">{footlabel}</a><a href="/{slug}/lists/">Lists &amp; guides</a><a href="/">All states</a><a href="/about/">About &amp; data sources</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><div style="margin-top:8px">Park details come from official state park sources and Wikipedia and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: """ + TODAY + """. Questions or corrections: hello@whichparkwhen.com</div></div></footer></body></html>"""
+FOOT = """<footer class="site"><div class="wrap"><a href="/{mapslug}/map/">Map &amp; planner</a><a href="/{slug}/">{footlabel}</a><a href="/{slug}/lists/">Lists &amp; guides</a><a href="/">All states</a><a href="/about/">About &amp; data sources</a><a href="/partners/">For businesses</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><div style="margin-top:8px">Park details come from official state park sources and Wikipedia and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: """ + TODAY + """. Questions or corrections: hello@whichparkwhen.com</div></div></footer></body></html>"""
 
 urls = []
 def page(path, title, desc, body, extra="", st=None, og_image="", index=True):
@@ -197,6 +203,17 @@ def park_card(st, q, dist=None, month=None):
     return (f'<a class="pk" href="/{st["slug"]}/{q["slug"]}/"><b>{esc(q["name"])}</b>{hook}<small>{esc(q["region"])}{extra}{ms} · best {", ".join(q["best_months"])}{" · "+fee if fee else ""}</small>'
             f'<div class="strip">{"".join(f"<i style=background:{ramp(v)}></i>" for v in q["months"]["overall"])}</div></a>')
 
+def partner_box(st, p):
+    pts = sorted(PARTNERS_BY_PARK.get(p["id"], []), key=lambda x: (x.get("tier") != "featured", x["name"]))[:3]
+    apply = f'/partners/?park={html.escape(p["name"])}&state={st["abbr"]}'
+    if not pts:
+        return (f'<div class="card partner"><h2>Near {esc(p["name"])}</h2><p class="note">No local partner yet. Run an outfitter, campground, cabin, restaurant or guide service near this park? '
+                f'<a href="{apply}">Be the first local partner on this page →</a></p></div>')
+    rows = "".join(f'<div class="pt{" feat" if x.get("tier")=="featured" else ""}"><b>{esc(x["name"])}</b> <span class="note">{esc(x.get("kind",""))}</span><p>{esc(x.get("blurb",""))}</p>'
+                   f'<p class="note">{f"<a href=\"{esc(x["url"])}\" rel=\"sponsored noopener\" target=\"_blank\" data-partner=\"{esc(x["id"])}\">Website ↗</a>" if x.get("url") else ""}'
+                   f'{" · " + esc(x["phone"]) if x.get("phone") else ""}</p></div>' for x in pts)
+    return f'<div class="card partner"><h2>Local partners <span class="note" style="font-weight:400;font-size:13px">sponsored</span></h2>{rows}<p class="note"><a href="{apply}">List your business here →</a></p></div>'
+
 def acres_txt(p): return f"{int(round(p['acres'])):,} acres" if p.get("acres") else ""
 
 def build_state(st):
@@ -244,6 +261,7 @@ def build_state(st):
 {('<ul class="plain">' + ''.join(f'<li>{esc(n)}</li>' for n in p['season_notes']) + '</ul>') if p.get('season_notes') else ''}
 </div>
 <div class="ad">ad</div>
+{partner_box(st, p)}
 <div class="card"><h2>About the park</h2>{intro_html}
 {('<h3 style="font-size:16px;margin-top:10px">Why go</h3><ul class="plain">' + ''.join(f'<li>{esc(b)}</li>' for b in c['why_go']) + '</ul>') if c and c.get('why_go') else ''}
 {('<h3 style="font-size:16px;margin-top:10px">Good to know</h3><ul class="plain">' + ''.join(f'<li>{esc(b)}</li>' for b in c['good_to_know']) + '</ul>') if c and c.get('good_to_know') else ''}
@@ -371,6 +389,40 @@ home_body = f"""<div class="wrap"><section class="hero"><h1>Every state park and
 redirect_js = """<script>(function(){var h=location.hash,q=location.search;if((h&&h.length>1)||/[?&]home=/.test(q)){location.replace('/florida/map/'+q+h);}document.addEventListener('DOMContentLoaded',function(){try{var s=JSON.parse(localStorage.getItem('wpw.state')||'null');if(s){var el=document.getElementById('resume');el.innerHTML='<a class="cta" href="/'+s.slug+'/map/">Back to your '+s.name+' map →</a>';}}catch(e){}});})();</script>"""
 nst = len([s for s in summaries if s["abbr"] != "NP"])
 page("/", f"Which Park When — every state park and national park in the US, and the best month to visit each", f"Interactive maps of {total_parks:,} state parks across all {nst} states plus every National Park Service site, with the best month to visit each one, real drive times from your home, and filters for camping, water, trails and more.", home_body, extra=redirect_js, st={"slug":"florida","name":"Florida"}, og_image=DOMAIN + "/assets/og-home.jpg")
+
+
+# ---------------- partners ----------------
+partners_body = f"""<div class="wrap"><section class="hero"><h1>Be the local partner on the page people read before they visit the park</h1>
+<div class="tag">Every one of our {total_parks:,} park pages answers one question: when is this park worth the drive? The business listed on that page is the one they call next.</div></section>
+<div class="card"><h2>Who this is for</h2><p>Outfitters, kayak and bike rentals, guides, campgrounds and RV parks, cabins and lodges, bait shops, restaurants, breweries, gear stores — any business within a short drive of a state or national park whose customers are the people planning a visit.</p>
+<p>Our visitors arrive with intent: they have picked a park and a month and are deciding what to do there. A partner listing puts your name, a one-line pitch, your phone and your website on that park's page, on the list pages that feature it, and in the map planner.</p></div>
+<div class="card"><h2>Plans</h2>
+<div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+<div><b>Local partner</b><span style="font-size:22px;font-family:Fraunces,serif">$39/mo</span> or $349/yr<br><span class="note">Listing on one park page + its list pages. Name, category, 150-character pitch, phone, website link. Monthly click report.</span></div>
+<div><b>Featured partner</b><span style="font-size:22px;font-family:Fraunces,serif">$99/mo</span> or $899/yr<br><span class="note">Everything in Local, highlighted at the top of the box, on up to three nearby parks, plus a mention in the park's "why go" section when it fits.</span></div>
+<div><b>Region or month sponsor</b><span style="font-size:22px;font-family:Fraunces,serif">from $500/mo</span><br><span class="note">Your brand on a whole region's pages ("Panhandle state parks presented by…") or a month list statewide. Limited to one sponsor per region.</span></div>
+</div>
+<p style="margin-top:14px"><b>Founding partners:</b> the first 100 businesses to sign up get their plan at half price for as long as they stay. We will tell you your number when you apply.</p>
+<p class="note">No contracts. Cancel any month. Listings are labeled "sponsored" and never change a park's scores or rankings.</p></div>
+<div class="card" id="apply"><h2>Apply</h2><p class="note">Takes two minutes. We reply within one business day with your park page preview and a payment link.</p>
+<form id="pf" class="pform">
+<div class="g2"><label>Business name<input name="business" required maxlength="120"></label><label>Your name<input name="contact" required maxlength="120"></label></div>
+<div class="g2"><label>Email<input name="email" type="email" required></label><label>Phone<input name="phone" maxlength="40"></label></div>
+<label>Website<input name="site" maxlength="200" placeholder="https://"></label>
+<div class="g2"><label>Category<select name="category"><option>Outfitter / rentals</option><option>Guide or tour</option><option>Campground / RV park</option><option>Cabins / lodging</option><option>Restaurant / brewery</option><option>Gear or bait shop</option><option>Other</option></select></label>
+<label>Plan<select name="tier"><option>Local partner ($39/mo)</option><option>Featured partner ($99/mo)</option><option>Region or month sponsor</option><option>Not sure yet</option></select></label></div>
+<label>Park(s) you serve<input name="parks" id="pf-parks" maxlength="300" placeholder="e.g. Blue Spring State Park"></label>
+<input type="hidden" name="state" id="pf-state"><input type="hidden" name="source" id="pf-source"><input name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">
+<label>Anything else<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+<button class="cta" type="submit">Send application</button> <span id="pf-msg" class="note"></span>
+</form></div>
+<div class="card"><h2>Questions</h2><p>Email <a href="mailto:hello@whichparkwhen.com">hello@whichparkwhen.com</a>. If you run a park, a friends-of-the-park group or a tourism board, write to us too — public bodies and nonprofits get listed free.</p></div></div>
+<script>
+(function(){{var q=new URLSearchParams(location.search);var pk=q.get('park'),st=q.get('state');if(pk){{document.getElementById('pf-parks').value=pk;}}if(st){{document.getElementById('pf-state').value=st;}}document.getElementById('pf-source').value=document.referrer||'';
+var f=document.getElementById('pf'),m=document.getElementById('pf-msg');f.addEventListener('submit',function(e){{e.preventDefault();m.textContent='Sending…';var d={{}};new FormData(f).forEach(function(v,k){{d[k]=v;}});
+fetch('/api/partner-apply',{{method:'POST',headers:{{'content-type':'application/json'}},body:JSON.stringify(d)}}).then(function(r){{return r.json();}}).then(function(j){{if(j.ok){{f.innerHTML='<p><b>Thanks — got it.</b> We will email you within one business day with a preview of your listing.</p>';}}else{{m.textContent=j.error||'Something went wrong.';}}}}).catch(function(){{m.textContent='Could not send. Email hello@whichparkwhen.com instead.';}});}});}})();
+</script>"""
+page("/partners/", "Partner with Which Park When — reach people planning a trip to the park next to your business", f"Local partner listings on {total_parks:,} state and national park pages. Outfitters, campgrounds, cabins, guides and restaurants: get in front of visitors at the moment they plan. From $39/month; founding partners half price for life.", partners_body, st={"slug":"florida","name":"Florida"})
 
 # ---------------- about / privacy / terms ----------------
 zone_rows = "".join(f"<li><b>{esc(z['label'])}:</b> {esc(z['why'])}</li>" for z in ZONES.values())

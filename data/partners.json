@@ -1,0 +1,15 @@
+[
+  {
+    "_comment": "Example entry (inactive). One object per paying partner. park_ids are park ids (Florida S000xx, Wikidata Qxxx, or nps-xxxx). tier: local | featured. active:false hides it.",
+    "id": "example",
+    "name": "Example Outfitters",
+    "kind": "Kayak rentals & guided trips",
+    "blurb": "Clear-bottom kayak rentals at the spring run, 8am launches beat the crowd.",
+    "url": "https://example.com",
+    "phone": "(555) 555-0100",
+    "park_ids": [],
+    "tier": "local",
+    "founding": true,
+    "active": false
+  }
+]
