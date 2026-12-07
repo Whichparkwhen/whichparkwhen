@@ -43,7 +43,7 @@ Hi {FIRST NAME},
 
 Here's your listing as it will appear on the {PARK} page: {PREVIEW_URL}
 
-If it looks right, this link sets up the founding-partner plan ($19.50/month, half price for life, cancel any time): {STRIPE_LINK}
+If it looks right, this link sets up the founding-partner plan ($19.50/month, half price for life, cancel any time): https://buy.stripe.com/00w14pfKz3XbbyAbIL48000
 
 The listing goes live within a day of payment and you'll get your first click report at the start of next month.
 
@@ -60,3 +60,10 @@ Trevor
 ## What to track
 
 Keep a sheet: business, park, date contacted, channel (in person / phone / email), response, listing live, plan. The first ten conversations will tell us the price is right or wrong; don't change the price before ten.
+
+## Payment links (live, Stripe)
+
+- Founding partner, $19.50/month, locked for life: https://buy.stripe.com/00w14pfKz3XbbyAbIL48000
+- Local partner at full price ($39/month): not created yet — make it in Stripe → Payment links when the founding 100 are gone.
+
+The checkout collects email and business name, so a payment tells us who to list. Build the listing from their application form or the preview link you already sent them.
