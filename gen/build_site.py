@@ -5,6 +5,7 @@ Output: site/
 import json, re, math, os, html, datetime, sys, shutil, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collections_pages import build_collections, FL_CITIES, FL_REGION_BLURB, slugify as cslug
+from list_content import park_reason, list_intro
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline"))
 from seasons import ZONES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -133,7 +134,7 @@ ul.plain{padding-left:20px}
 .pk .media{aspect-ratio:16/10;background:var(--surface-muted);overflow:hidden}.pk .media img{display:block;width:100%;height:100%;object-fit:cover}
 .pk .body{padding:14px 16px 16px}.pk .eyebrow{display:block;margin-bottom:4px}.pk b.name{display:block;font-family:var(--font-display);font-size:19px;font-weight:600;line-height:1.2;margin-bottom:4px}
 .pk .hook{display:block;font-style:italic;font-family:var(--font-display);font-weight:400;color:var(--text-secondary);font-size:15px;margin:2px 0 6px}
-.pk small{display:block;color:var(--text-muted);font-size:13px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.pk .reason{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--text-secondary)}.pk small{display:block;color:var(--text-muted);font-size:13px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
 .pk .score-chip{position:absolute;top:12px;right:12px;font-size:14px;padding:5px 9px;border:1px solid rgba(255,255,255,.7)}.pk.noimg .score-chip{position:static;margin-bottom:6px}
 .strip{display:flex;gap:2px;margin-top:8px;align-items:flex-end;height:12px}.strip i{flex:1;border-radius:1px 1px 0 0;min-height:2px}
 .states{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.states a{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-card);padding:14px 16px;text-decoration:none;color:var(--text);transition:border-color var(--transition)}.states a:hover{border-color:var(--rule-strong);color:var(--text)}.states b{display:block;font-family:var(--font-display);font-size:19px;font-weight:600}.states small{color:var(--text-muted)}
@@ -189,6 +190,10 @@ def spans(idx):
     if len(runs) > 1 and runs[0][0] == 0 and runs[-1][-1] == 11: runs[-1].extend(runs.pop(0))  # wrap
     return ", ".join(f"{MONTH_FULL[r[0]]}–{MONTH_FULL[r[-1]]}" if len(r) > 1 else MONTH_FULL[r[0]] for r in runs)
 
+def ldjson(obj): return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+def crumbs(items):
+    return ldjson({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":DOMAIN+u} for i,(n,u) in enumerate(items)]})
+
 def when_text(p):
     o = p["months"]["overall"]; best = sorted(range(12), key=lambda i: -o[i]); worst = sorted(range(12), key=lambda i: o[i])
     top = [MONTH_FULL[i] for i in sorted(best[:3])]; low = [MONTH_FULL[i] for i in sorted(worst[:2])]
@@ -220,7 +225,7 @@ def heat_html(p):
             h += f'<div class="c" data-score-band="{band(v)}">{txt}</div>'
     return h + "</div>"
 
-def park_card(st, q, dist=None, month=None):
+def park_card(st, q, dist=None, month=None, reason=None):
     extra = f" · {dist:.0f} mi" if dist is not None else ""
     c = st["content"].get(q["id"])
     hook = f'<span class="hook">{esc(c["headline"])}</span>' if c else ""
@@ -231,7 +236,7 @@ def park_card(st, q, dist=None, month=None):
     media = f'<div class="media"><img src="{esc(img)}" alt="" loading="lazy"></div>' if img else ""
     return (f'<a class="pk{"" if img else " noimg"}" href="/{st["slug"]}/{q["slug"]}/">{media}{chip}<div class="body"><span class="eyebrow">{esc(q["region"])}{(" · " + esc(q["county"]) + " County") if q.get("county") else ""}</span><b class="name">{esc(q["name"])}</b>{hook}'
             f'<div class="strip" aria-label="Month scores">{"".join(f"<i style=\"background:{ramp(v)};height:{round(12*max(0.2,(v-1)/4))}px\" title=\"{MONTHS[i]} {v:.1f}\"></i>" for i, v in enumerate(q["months"]["overall"]))}</div>'
-            f'<small>Best {", ".join(q["best_months"])}{extra}{" · "+fee if fee else ""}</small></div></a>')
+            f'{f"<p class=reason>{esc(reason)}</p>" if reason else ""}<small>Best {", ".join(q["best_months"])}{extra}{" · "+fee if fee else ""}</small></div></a>')
 
 def partner_box(st, p):
     pts = sorted(PARTNERS_BY_PARK.get(p["id"], []), key=lambda x: (x.get("tier") != "featured", x["name"]))[:3]
@@ -311,7 +316,12 @@ def build_state(st):
 <div class="card"><h2>Nearby {esc(N)}</h2><div class="grid">{''.join(park_card(st, q, d) for d, q in near)}</div></div>
 </div>"""
         thin = st["abbr"] != "FL" and not p.get("intro") and len(p["tags"]) < 4 and not c
-        page(f"/{slug}/{p['slug']}/", title, desc, body, extra=f'<script type="application/ld+json">{json.dumps(ld)}</script>' + ('<meta name="robots" content="noindex,follow">' if thin else ''), st=st, og_image=p.get("image",""), index=not thin, park_id=p["id"])
+        faq = ldjson({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+            {"@type":"Question","name":f"When is the best time to visit {p['name']}?","acceptedAnswer":{"@type":"Answer","text":when_text(p)}},
+            {"@type":"Question","name":f"How much does it cost to enter {p['name']}?","acceptedAnswer":{"@type":"Answer","text":(p.get('fees') or 'The park has not published an entrance fee; check the official page.')[:300]}},
+            {"@type":"Question","name":f"What can you do at {p['name']}?","acceptedAnswer":{"@type":"Answer","text":(", ".join(p['experiences'] + p['amenities']) or "See the official page for current facilities.")[:300]}}]})
+        bc = crumbs([("Which Park When","/"),(S if st["abbr"] != "NP" else "National parks", f"/{slug}/"),(p["name"], f"/{slug}/{p['slug']}/")])
+        page(f"/{slug}/{p['slug']}/", title, desc, body, extra=f'<script type="application/ld+json">{json.dumps(ld)}</script>' + faq + bc + ('<meta name="robots" content="noindex,follow">' if thin else ''), st=st, og_image=p.get("image",""), index=not thin, park_id=p["id"])
 
     # ---- state index ----
     regions = {}
@@ -328,14 +338,15 @@ def build_state(st):
 <div class="card"><h2>{S}, month by month</h2><ul class="plain">{''.join(f'<li><b>{MONTH_FULL[i]}:</b> {esc(MW[i])}</li>' for i in range(12))}</ul></div>
 {''.join(f'<h2 style="margin-top:28px">{esc(r)} <span class="note">({len(regions[r])} parks)</span></h2><div class="grid">{"".join(park_card(st, q) for q in sorted(regions[r], key=lambda q: q["name"]))}</div>' for r in order if r in regions)}
 </div>"""
-    page(f"/{slug}/", f"All {n} {S} {NT}: Best Time to Visit Each One", f"Every {S} {N1} with the best months to go, scored for weather, bugs, crowds and activities. Camping, trails, water, historic sites and more.", body, st=st)
+    page(f"/{slug}/", f"All {n} {S} {NT}: Best Time to Visit Each One", f"Every {S} {N1} with the best months to go, scored for weather, bugs, crowds and activities. Camping, trails, water, historic sites and more.", body, st=st, extra=crumbs([("Which Park When","/"),(S if st["abbr"] != "NP" else "National parks", f"/{slug}/")]))
 
     # ---- collections ----
     COLS = build_collections(parks, MONTH_FULL, MW, st)
     for col in COLS:
-        if col["mode"] == "dist": cards = "".join(park_card(st, q, col["dists"][q["id"]]) for q in col["parks"])
-        elif col["mode"] == "month": cards = "".join(park_card(st, q, month=col["month"]) for q in col["parks"])
-        else: cards = "".join(park_card(st, q) for q in col["parks"])
+        if col["mode"] == "dist": cards = "".join(park_card(st, q, col["dists"][q["id"]], reason=park_reason(col, q, st)) for q in col["parks"])
+        elif col["mode"] == "month": cards = "".join(park_card(st, q, month=col["month"], reason=park_reason(col, q, st)) for q in col["parks"])
+        else: cards = "".join(park_card(st, q, reason=park_reason(col, q, st)) for q in col["parks"])
+        col_intro = list_intro(col, st, live)
         extra = ""
         if col["kind"] == "month":
             extra = f'<div class="card"><h2>Parks to skip in {MONTH_FULL[col["month"]]}</h2><p class="note">The lowest-scoring parks this month. Still fine on a good day — just not the month they shine.</p><div class="grid">{"".join(park_card(st, q, month=col["month"]) for q in col["worst"])}</div></div>'
@@ -348,10 +359,13 @@ def build_state(st):
         if col["kind"] == "feature":
             combos = [c2 for c2 in COLS if c2["kind"] == "combo" and c2.get("feature") == col["feature"]]
             if combos: extra += f'<div class="card"><h2>{esc(col["h1"])}, by city</h2><p>{" · ".join(f"<a href=/{slug}/lists/{c2["slug"]}/>{esc(c2["city"])}</a>" for c2 in combos)}</p></div>'
-        body = f"""<div class="wrap"><section class="hero"><div class="eyebrow"><a href="/{slug}/lists/" style="color:inherit;text-decoration:none">Lists &amp; guides</a> · {S} · {len(col['parks'])} parks</div><h1>{esc(col['h1'])}</h1><p>{esc(col['intro'])}</p></section>
+        body = f"""<div class="wrap"><section class="hero"><div class="eyebrow"><a href="/{slug}/lists/" style="color:inherit;text-decoration:none">Lists &amp; guides</a> · {S} · {len(col['parks'])} parks</div><h1>{esc(col['h1'])}</h1><p class="reading" style="font-size:17px;line-height:1.6;color:var(--text-secondary)">{esc(col_intro)}</p></section>
 <div class="card"><div class="grid">{cards}</div></div>{extra}
 <p class="note">Scores blend comfort, bugs, crowds and activity fit for each month (1 = skip, 5 = ideal); see <a href="/about/">how they work</a>. Fees and closures change — confirm on the official page before you go.</p></div>"""
-        page(f"/{slug}/lists/{col['slug']}/", col["title"], col["desc"], body, st=st)
+        small = len(col["parks"]) < 4
+        il = ldjson({"@context":"https://schema.org","@type":"ItemList","name":col["h1"],"numberOfItems":len(col["parks"]),"itemListElement":[{"@type":"ListItem","position":i+1,"name":q["name"],"url":DOMAIN+f"/{slug}/{q['slug']}/"} for i,q in enumerate(col["parks"][:50])]})
+        bc = crumbs([("Which Park When","/"),(S if st["abbr"] != "NP" else "National parks", f"/{slug}/"),("Lists", f"/{slug}/lists/"),(col["h1"], f"/{slug}/lists/{col['slug']}/")])
+        page(f"/{slug}/lists/{col['slug']}/", col["title"], col["desc"], body, st=st, index=not small, extra=il + bc + ('<meta name="robots" content="noindex,follow">' if small else ""))
     def hub_group(kind, title, note=""):
         items = [c for c in COLS if c["kind"] == kind]
         if not items: return ""
@@ -468,7 +482,10 @@ try{{var s=JSON.parse(localStorage.getItem('wpw.state')||'null');var hm=JSON.par
 }})();
 </script>"""
 # the root is the national landing; old links to /#slug and /?home= are forwarded to the Florida map
-redirect_js = """<script>(function(){var h=location.hash,q=location.search;if((h&&h.length>1)||/[?&]home=/.test(q)){location.replace('/florida/map/'+q+h);}})();</script>"""
+site_ld = ldjson({"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":DOMAIN+"/#org","name":"Which Park When","alternateName":"The American Park Almanac","url":DOMAIN,"logo":DOMAIN+"/assets/og-home.jpg","email":"hello@whichparkwhen.com"},
+    {"@type":"WebSite","@id":DOMAIN+"/#site","url":DOMAIN,"name":"Which Park When","publisher":{"@id":DOMAIN+"/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":DOMAIN+"/florida/map/?home={search_term_string}"},"query-input":"required name=search_term_string"}}]})
+redirect_js = site_ld + """<script>(function(){var h=location.hash,q=location.search;if((h&&h.length>1)||/[?&]home=/.test(q)){location.replace('/florida/map/'+q+h);}})();</script>"""
 nst = len([s for s in summaries if s["abbr"] != "NP"])
 page("/", f"Which Park When — every state park and national park in the US, and the best month to visit each", f"Interactive maps of {total_parks:,} state parks across all {nst} states plus every National Park Service site, with the best month to visit each one, real drive times from your home, and filters for camping, water, trails and more.", home_body, extra=redirect_js, st={"slug":"florida","name":"Florida"}, og_image=DOMAIN + "/assets/og-home.jpg")
 
