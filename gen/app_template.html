@@ -13,7 +13,7 @@
 <link href="/assets/maplibre-gl.css" rel="stylesheet">
 <script src="/assets/maplibre-gl.js"></script>
 <script>window.WPW_ADSENSE_CLIENT="{{ADSENSE}}";</script>{{ADS_HEAD}}
-<script src="/assets/consent.js" defer></script>
+<script src="/assets/consent.js" defer></script><script src="/assets/wpw.js" defer></script>
 <style>
 .weights label{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:6px;font-size:12px;margin:3px 0}.weights input{width:100%;margin:0}.weights b{text-align:right;font-weight:600}
 #stateSel{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:1px 4px;max-width:200px}
@@ -158,11 +158,12 @@ const rampColor=v=>RAMP[Math.max(0,Math.min(4,Math.round(v)-1))];
 const isClosedish=p=>p.tags.includes("CLOSED")||p.tags.includes("call ahead / restricted")||!p.counts;
 function toast(t){ const el=$("#toast"); el.textContent=t; el.style.display="block"; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display="none",2200); }
 const monthScore=(p,m)=>m<0?null:p.months.overall[m];
+function trk(t,d){ try{ const base={state:STATE.abbr}; if(home&&typeof home.lat==="number"){ base.home_lat=+home.lat; base.home_lon=+home.lon; } if(S.month>=0) base.month=S.month; if(window.wpwTrack) window.wpwTrack(t,Object.assign(base,d||{})); }catch(e){} }
 const W_DEFAULT={comfort:35,bugs:25,activity:25,crowds:15};
 let W=Object.assign({},W_DEFAULT,ls("wpw.weights")||{});
 function applyWeights(){ const tot=W.comfort+W.bugs+W.activity+W.crowds||1; PARKS.forEach(p=>{ const m=p.months; for(let i=0;i<12;i++){ m.overall[i]=Math.round(100*(W.comfort*m.comfort[i]+W.bugs*m.bugs[i]+W.activity*m.activity[i]+W.crowds*m.crowds[i])/tot)/100; } const o=m.overall; const idx=[...Array(12).keys()].sort((a,b)=>o[b]-o[a]).slice(0,3).sort((a,b)=>a-b); p.best_months=idx.map(i=>MONTHS[i]); }); }
 function initWeights(){ const box=$("#weights"); if(!box) return; const tot=()=>W.comfort+W.bugs+W.activity+W.crowds||1; const paint=()=>box.querySelectorAll("input").forEach(r=>{ r.value=W[r.dataset.k]; r.nextElementSibling.textContent=Math.round(100*W[r.dataset.k]/tot())+"%"; });
-  box.querySelectorAll("input").forEach(r=>{ r.oninput=()=>{ W[r.dataset.k]=+r.value; paint(); }; r.onchange=()=>{ try{localStorage.setItem("wpw.weights",JSON.stringify(W));}catch(e){} applyWeights(); refreshAll(); }; });
+  box.querySelectorAll("input").forEach(r=>{ r.oninput=()=>{ W[r.dataset.k]=+r.value; paint(); }; r.onchange=()=>{ try{localStorage.setItem("wpw.weights",JSON.stringify(W));}catch(e){} trk("weights",W); applyWeights(); refreshAll(); }; });
   $("#wReset").onclick=e=>{ e.preventDefault(); W=Object.assign({},W_DEFAULT); try{localStorage.removeItem("wpw.weights");}catch(e){} paint(); applyWeights(); refreshAll(); }; paint();
   if(JSON.stringify(W)!==JSON.stringify(W_DEFAULT)) applyWeights(); }
 const dirLink=p=>"https://www.google.com/maps/dir/?api=1"+(home?"&origin="+home.lat+","+home.lon:"")+"&destination="+p.lat+","+p.lon;
@@ -187,7 +188,8 @@ async function routeAll(){
     ls(key,out); applyDrive(out); toast("Drive times updated from "+home.name); refreshAll();
   }catch(e){ $("#homeNote").textContent="Drive times are estimates (routing service busy)."; }
 }
-async function setHome(h){ home=h; ls("wpw.home",h); $("#homeIn").value=h.name; $("#homeLbl").textContent=h.name.split(",")[0]; $("#homeNote").textContent="Drive times from "+h.name; if(homeMarker) homeMarker.setLngLat([h.lon,h.lat]); drawRings(); await routeAll(); refreshAll(); }
+document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("a[data-dir]"); if(a){ const p=byId[a.dataset.dir]; trk("directions",{park:p.id,drive_min:p.drive_min??-1,drive_miles:p.drive_miles??-1}); } });
+async function setHome(h){ home=h; ls("wpw.home",h); trk("search",{q:(h.name||"").slice(0,60)}); $("#homeIn").value=h.name; $("#homeLbl").textContent=h.name.split(",")[0]; $("#homeNote").textContent="Drive times from "+h.name; if(homeMarker) homeMarker.setLngLat([h.lon,h.lat]); drawRings(); await routeAll(); refreshAll(); }
 async function geocode(q){
   const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q="+encodeURIComponent(q)).then(r=>r.json());
   if(!r.length) throw new Error("not found");
@@ -273,7 +275,7 @@ function renderList(list){
   el.querySelectorAll(".card").forEach(c=>c.onclick=()=>selectPark(c.dataset.id,false));
   $("#count").textContent=`${list.length} of ${PARKS.length} parks shown · ${list.filter(isVisited).length} visited`; const sm=$("#seeMap"); if(sm){ sm.style.display=window.innerWidth<=1000?"block":"none"; sm.textContent=`Show ${list.length} parks on map`; sm.onclick=()=>{ S.fitPending=true; showMobile("center"); refreshAll(); }; }
 }
-function selectPark(id,fromMap){ S.sel=id; S.selFrom=fromMap?"map":"list"; const p=byId[id]; styleMarkers(filtered()); if(!fromMap&&map){ map.flyTo({center:[p.lon,p.lat],zoom:Math.max(map.getZoom(),8),duration:600}); } renderDetail(p); try{ history.replaceState(null,"","#"+p.slug); }catch(e){} if(window.innerWidth<=1000) showMobile("right"); }
+function selectPark(id,fromMap){ S.sel=id; S.selFrom=fromMap?"map":"list"; trk("view",{park:id,source:S.selFrom}); const p=byId[id]; styleMarkers(filtered()); if(!fromMap&&map){ map.flyTo({center:[p.lon,p.lat],zoom:Math.max(map.getZoom(),8),duration:600}); } renderDetail(p); try{ history.replaceState(null,"","#"+p.slug); }catch(e){} if(window.innerWidth<=1000) showMobile("right"); }
 function heat(p){ const rows=[["Overall","overall"],["Comfort","comfort"],["Few bugs","bugs"],["Few crowds","crowds"],["Activity fit","activity"]]; let h='<div class="heat"><div></div>'+MONTHS.map(m=>`<div class="m">${m}</div>`).join(""); rows.forEach(([l,k])=>{ h+=`<div class="lbl">${l}</div>`+p.months[k].map((v,i)=>`<div class="c ${i===S.month?'now':''}" style="background:${rampColor(v)};color:${v>=3.5?'#fff':'#333'}">${k==='overall'?v.toFixed(1):v}</div>`).join(""); }); return h+"</div>"; }
 function renderDetail(p){
   const d=$("#detail"); $("#list").style.display="none"; d.classList.add("on");
@@ -284,7 +286,7 @@ function renderDetail(p){
       <div class="row"><span class="note">Rating</span><div class="stars" id="stars">${[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${v.rating>=n?'on':''}">★</button>`).join("")}</div></div>
       <textarea id="vnotes" placeholder="Notes: what you did, campsite #, would go back?">${esc(v.notes)}</textarea><div class="btns" style="margin:8px 0 0"><button class="btn good" id="vsave">Save visit</button></div></div>
     ${p.alert?`<div class="sec"><h4>Know before you go</h4><div class="alert">${esc(p.alert)}…</div></div>`:""}
-    <div class="btns">${p.url?`<a class="btn primary" href="${p.url}" target="_blank" rel="noopener">Official park page ↗</a>`:""}<a class="btn" href="${dirLink(p)}" target="_blank" rel="noopener">Directions ↗</a><a class="btn" href="/${STATE.slug}/${p.slug}/">Full guide</a></div>
+    <div class="btns">${p.url?`<a class="btn primary" href="${p.url}" target="_blank" rel="noopener">Official park page ↗</a>`:""}<a class="btn" data-dir="${p.id}" href="${dirLink(p)}" target="_blank" rel="noopener">Directions ↗</a><a class="btn" href="/${STATE.slug}/${p.slug}/">Full guide</a></div>
     <div class="kv"><b>Hours</b><span>${esc(p.hours)||"—"}</span><b>Fees</b><span>${esc(p.fees)||"—"}</span><b>Address</b><span>${esc(p.address)}</span><b>Size</b><span>${Math.round(p.acres).toLocaleString()} acres</span><b>Access</b><span>${esc(p.access)}</span></div>
     <div class="sec">${p.why_go?p.intro.split("\n\n").map(x=>`<p style="margin:0 0 8px;line-height:1.5">${esc(x)}</p>`).join(""):`<p style="margin:0;line-height:1.5">${esc(p.intro)}…</p>`}${p.why_go&&p.why_go.length?`<h4 style="margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Why go</h4><ul class="notes-list">${p.why_go.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}${p.good_to_know&&p.good_to_know.length?`<h4 style="margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Good to know</h4><ul class="notes-list">${p.good_to_know.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}</div>
     <div class="sec"><h4>When to go</h4>${heat(p)}<div class="note" style="margin-top:6px">Best months: <b>${p.best_months.join(", ")}</b>. Scores blend comfort (35%), bugs (25%), activity fit (25%) and crowds (15%) — rules of thumb, not forecasts.</div>${p.season_notes.length?`<ul class="notes-list" style="margin-top:6px">${p.season_notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</div>
@@ -294,7 +296,7 @@ function renderDetail(p){
     ${!p.counts?`<div class="note">This is a managed sub-unit, not counted toward the total.</div>`:""}</div>`;
   $("#back").onclick=()=>{ S.sel=null; d.classList.remove("on"); $("#list").style.display="block"; try{history.replaceState(null,"",location.pathname);}catch(e){} refreshAll(); if(window.innerWidth<=1000&&S.selFrom==="map") showMobile("center"); };
   let rating=v.rating||0; d.querySelectorAll("#stars button").forEach(b=>b.onclick=()=>{ rating=+b.dataset.n; d.querySelectorAll("#stars button").forEach(x=>x.classList.toggle("on",+x.dataset.n<=rating)); });
-  $("#vsave").onclick=()=>{ visits[p.id]={visited:$("#vchk").checked,date:$("#vdate").value,rating,notes:$("#vnotes").value,name:p.name}; ls("wpw.visits",visits); toast("Saved"); refreshAll(); };
+  $("#vsave").onclick=()=>{ trk("visit_mark",{park:p.id,on:$("#vchk").checked?1:0}); visits[p.id]={visited:$("#vchk").checked,date:$("#vdate").value,rating,notes:$("#vnotes").value,name:p.name}; ls("wpw.visits",visits); toast("Saved"); refreshAll(); };
   $("#vchk").onchange=()=>{ if($("#vchk").checked&&!$("#vdate").value) $("#vdate").value=new Date().toISOString().slice(0,10); };
 }
 function renderCalendar(){
@@ -321,14 +323,14 @@ function initUI(){
   initWeights();
   const ss=$("#stateSel"); if(ss) ss.onchange=()=>{ location.href=ss.value; };
   const ms=$("#month"); MONTHS.forEach((m,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=MONTH_FULL[i]; ms.appendChild(o); });
-  ms.onchange=()=>{ S.month=+ms.value; $("#mthresh").style.display=S.month>=0?"inline-flex":"none"; if(S.month>=0&&S.sort==="drive"){ S.sort="month"; $("#sort").value="month"; } S.fitPending=true; refreshAll(); };
+  ms.onchange=()=>{ S.month=+ms.value; trk("month",{month:S.month}); $("#mthresh").style.display=S.month>=0?"inline-flex":"none"; if(S.month>=0&&S.sort==="drive"){ S.sort="month"; $("#sort").value="month"; } S.fitPending=true; refreshAll(); };
   document.querySelectorAll("#mthresh .chip").forEach(c=>c.onclick=()=>{ S.mthresh=c.dataset.m==="top"?"top":+c.dataset.m; document.querySelectorAll("#mthresh .chip").forEach(x=>x.classList.toggle("on",x===c)); S.fitPending=true; refreshAll(); });
   const regions=[...new Set(PARKS.map(p=>p.region))].sort(); const rc=$("#regions");
   regions.forEach(r=>{ const c=document.createElement("span"); c.className="chip"; c.textContent=r; c.onclick=()=>{ S.regions.has(r)?S.regions.delete(r):S.regions.add(r); c.classList.toggle("on"); S.fitPending=true; refreshAll(); }; rc.appendChild(c); });
   const tagCount={}; PARKS.forEach(p=>p.tags.forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
   const tagOrder=["family friendly","stroller friendly","water views","beach","springs","hot springs","waterfall","cave","camping","cabins","RV","lodge","pet friendly","paddling","swimming","snorkel/dive","fishing","boat ramp","marina","hiking","biking","mountain biking","equestrian","climbing","tubing","winter sports","OHV","hunting","tours","boat tours","historic","museum","lighthouse","visitor center","playground","disc golf","golf","scenic drive","dark skies","wildlife viewing","fall foliage","wildflowers","trail","preserve","manatees","keys","boat access only"];
-  const tc=$("#tags"); tagOrder.filter(t=>tagCount[t]).forEach(t=>{ const c=document.createElement("span"); c.className="chip"; c.textContent=`${t} · ${tagCount[t]}`; c.onclick=()=>{ S.tags.has(t)?S.tags.delete(t):S.tags.add(t); c.classList.toggle("on"); S.fitPending=true; refreshAll(); }; tc.appendChild(c); });
-  document.querySelectorAll("#tiers .chip").forEach(c=>c.onclick=()=>{ const t=c.dataset.t; S.tiers.has(t)?S.tiers.delete(t):S.tiers.add(t); c.classList.toggle("on"); S.fitPending=true; refreshAll(); });
+  const tc=$("#tags"); tagOrder.filter(t=>tagCount[t]).forEach(t=>{ const c=document.createElement("span"); c.className="chip"; c.textContent=`${t} · ${tagCount[t]}`; c.onclick=()=>{ S.tags.has(t)?S.tags.delete(t):S.tags.add(t); c.classList.toggle("on"); trk("filter",{kind:"tag",value:t,on:S.tags.has(t)?1:0}); S.fitPending=true; refreshAll(); }; tc.appendChild(c); });
+  document.querySelectorAll("#tiers .chip").forEach(c=>c.onclick=()=>{ const t=c.dataset.t; S.tiers.has(t)?S.tiers.delete(t):S.tiers.add(t); c.classList.toggle("on"); trk("filter",{kind:"tier",value:t,on:S.tiers.has(t)?1:0}); S.fitPending=true; refreshAll(); });
   $("#q").oninput=e=>{ S.q=e.target.value; S.fitPending=true; refreshAll(); }; $("#hideVisited").onchange=e=>{ S.hideVisited=e.target.checked; S.fitPending=true; refreshAll(); }; $("#onlyVisited").onchange=e=>{ S.onlyVisited=e.target.checked; S.fitPending=true; refreshAll(); }; $("#hideClosed").onchange=e=>{ S.hideClosed=e.target.checked; refreshAll(); }; $("#sort").onchange=e=>{ S.sort=e.target.value; refreshAll(); };
   $("#clearF").onclick=()=>{ S.q="";S.tiers.clear();S.regions.clear();S.tags.clear();S.hideVisited=false;S.onlyVisited=false; $("#q").value=""; document.querySelectorAll(".chip.on").forEach(c=>c.classList.remove("on")); $("#hideVisited").checked=false; $("#onlyVisited").checked=false; S.fitPending=true; refreshAll(); };
   document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>setView(b.dataset.v)); document.querySelectorAll("#mnav button").forEach(b=>b.onclick=()=>showMobile(b.dataset.p));
@@ -350,7 +352,8 @@ const MOODS={hike:{t:["hiking","wildlife viewing","trail","scenic drive","waterf
 (function(){ let parts=[]; const m=QP.get("month"); if(m!==null&&+m>=0&&+m<12){ S.month=+m; const ms=$("#month"); ms.value=String(S.month); $("#mthresh").style.display="inline-flex"; S.sort="month"; $("#sort").value="month"; parts.push(MONTH_FULL[S.month]); }
   const tr=QP.get("tier"); if(tr){ const map={day:["Day trip"],long:["Day trip","Long day / overnight"],weekend:["Day trip","Long day / overnight","Weekend"]}; (map[tr]||[]).forEach(t=>S.tiers.add(t)); document.querySelectorAll("#tiers .chip").forEach(c=>{ if(S.tiers.has(c.dataset.t)) c.classList.add("on"); }); if(map[tr]) parts.push({day:"≤1.5 h drive",long:"≤3 h drive",weekend:"≤5 h drive"}[tr]); }
   const md=QP.get("mood"); if(md&&MOODS[md]){ S.mood=MOODS[md].t; parts.unshift(MOODS[md].l); }
-  if(parts.length){ $("#moodtxt").textContent="Showing: "+parts.join(" · "); $("#moodbar").style.display="block"; S.fitPending=true; refreshAll(); }
+  if(parts.length||QP.get("home")){ trk("search",{mood:md||"",tier:tr||"",q:QP.get("home")||""}); }
+  if(parts.length){ $("#moodtxt").textContent="Showing: "+parts.join(" · "); $("#moodbar").style.display="block"; S.fitPending=true; refreshAll(); if(!filtered().length) trk("noresults",{mood:md||"",tier:tr||""}); }
   $("#moodclear").onclick=e=>{ e.preventDefault(); S.mood=null; $("#moodbar").style.display="none"; refreshAll(); };
 })();
 const qh=QP.get("home"); if(qh){ geocode(qh).then(setHome).catch(()=>toast("Couldn't find "+qh)); try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){} }

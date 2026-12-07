@@ -51,6 +51,32 @@ async function contact(request, env) {
   return json({ ok: true });
 }
 
+const EVENTS = new Set(["search","month","filter","view","directions","partner_click","visit_mark","weights","noresults","pageview"]);
+async function track(request, env) {
+  if (!env.EVENTS) return json({ ok: false, error: "no sink" }, 503);
+  let body;
+  try { body = await request.json(); } catch (e) { return json({ ok: false }, 400); }
+  const evs = Array.isArray(body) ? body.slice(0, 20) : [body];
+  const cf = request.cf || {};
+  const region = `${cf.country || ""}/${cf.regionCode || cf.region || ""}`;
+  let n = 0;
+  for (const e of evs) {
+    if (!e || !EVENTS.has(e.t)) continue;
+    const b = (k) => clean(e[k], 80);
+    const d = (k) => (typeof e[k] === "number" && isFinite(e[k]) ? e[k] : -1);
+    // coarse origin only: home base rounded to 0.1 degree
+    const hl = typeof e.home_lat === "number" ? Math.round(e.home_lat * 10) / 10 : -1;
+    const ho = typeof e.home_lon === "number" ? Math.round(e.home_lon * 10) / 10 : -1;
+    env.EVENTS.writeDataPoint({
+      indexes: [b("state") || "none"],
+      blobs: [e.t, b("state"), b("park"), b("mood"), b("tier"), b("kind"), b("value"), b("partner"), b("source"), b("page"), b("consent"), region, b("q"), String(e.v || 1)],
+      doubles: [d("month"), hl, ho, d("on"), d("drive_min"), d("drive_miles"), d("comfort"), d("bugs"), d("activity"), d("crowds"), d("pos")],
+    });
+    n++;
+  }
+  return json({ ok: true, n });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -60,6 +86,7 @@ export default {
       if (request.method !== "POST") return json({ ok: false, error: "POST only" }, 405);
       if (url.pathname === "/api/partner-apply") return partnerApply(request, env);
       if (url.pathname === "/api/contact") return contact(request, env);
+      if (url.pathname === "/api/e") return track(request, env);
       return json({ ok: false, error: "Not found" }, 404);
     }
     if (url.hostname === "www.whichparkwhen.com") return Response.redirect("https://whichparkwhen.com" + url.pathname + url.search, 301);

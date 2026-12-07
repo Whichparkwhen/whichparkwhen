@@ -131,20 +131,20 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{url}">{og_image}
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script>{ads_head}<script src="/assets/consent.js" defer></script>{extra}</head><body>
+<style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script>{ads_head}<script src="/assets/consent.js" defer></script><script src="/assets/wpw.js" defer></script>{extra}</head><body{bodyattr}>
 <header class="site"><div class="wrap"><a class="brand" href="/">Which Park <span>When</span></a><nav><a href="/{mapslug}/map/">Map</a><a href="/{slug}/">{navlabel}</a><a href="/{slug}/lists/">Lists</a><a href="/">All states</a><a href="/about/">About</a></nav></div></header>
 """
 FOOT = """<footer class="site"><div class="wrap"><a href="/{mapslug}/map/">Map &amp; planner</a><a href="/{slug}/">{footlabel}</a><a href="/{slug}/lists/">Lists &amp; guides</a><a href="/">All states</a><a href="/about/">About &amp; data sources</a><a href="/partners/">For businesses</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><div style="margin-top:8px">Park details come from official state park sources and Wikipedia and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: """ + TODAY + """. Questions or corrections: hello@whichparkwhen.com</div></div></footer></body></html>"""
 
 urls = []
-def page(path, title, desc, body, extra="", st=None, og_image="", index=True):
+def page(path, title, desc, body, extra="", st=None, og_image="", index=True, park_id=""):
     url = DOMAIN + path
     os.makedirs(os.path.join(SITE, path.strip("/")), exist_ok=True)
     slug = st["slug"] if st else "florida"; name = st["name"] if st else "Florida"
     navlabel = "National parks" if slug == "national-parks" else f"{name} parks"; footlabel = "All national park sites" if slug == "national-parks" else f"All {name} state parks"
     ogi = f'<meta property="og:image" content="{esc(og_image)}">' if og_image else ""
     with open(os.path.join(SITE, path.strip("/"), "index.html"), "w") as f:
-        f.write(HEAD.format(title=esc(title), desc=esc(desc), url=url, css=CSS, extra=extra, adsense=ADSENSE_CLIENT, ads_head=ADS_HEAD, slug=slug, state=name, mapslug=slug, og_image=ogi, navlabel=navlabel)
+        f.write(HEAD.format(title=esc(title), desc=esc(desc), url=url, css=CSS, extra=extra, adsense=ADSENSE_CLIENT, ads_head=ADS_HEAD, slug=slug, state=name, mapslug=slug, og_image=ogi, navlabel=navlabel, bodyattr=(f' data-park="{esc(park_id)}"' if park_id else ""))
                 + body + FOOT.format(slug=slug, state=name, mapslug=slug, footlabel=footlabel))
     if index: urls.append(url)
     return url
@@ -281,7 +281,7 @@ def build_state(st):
 <div class="card"><h2>Nearby {esc(N)}</h2><div class="grid">{''.join(park_card(st, q, d) for d, q in near)}</div></div>
 </div>"""
         thin = st["abbr"] != "FL" and not p.get("intro") and len(p["tags"]) < 4 and not c
-        page(f"/{slug}/{p['slug']}/", title, desc, body, extra=f'<script type="application/ld+json">{json.dumps(ld)}</script>' + ('<meta name="robots" content="noindex,follow">' if thin else ''), st=st, og_image=p.get("image",""), index=not thin)
+        page(f"/{slug}/{p['slug']}/", title, desc, body, extra=f'<script type="application/ld+json">{json.dumps(ld)}</script>' + ('<meta name="robots" content="noindex,follow">' if thin else ''), st=st, og_image=p.get("image",""), index=not thin, park_id=p["id"])
 
     # ---- state index ----
     regions = {}
