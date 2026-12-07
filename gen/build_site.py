@@ -279,7 +279,7 @@ def build_state(st):
 
 <div class="card"><h2>Nearby {esc(N)}</h2><div class="grid">{''.join(park_card(st, q, d) for d, q in near)}</div></div>
 </div>"""
-        thin = st["abbr"] != "FL" and not p.get("intro") and len(p["tags"]) < 4
+        thin = st["abbr"] != "FL" and not p.get("intro") and len(p["tags"]) < 4 and not c
         page(f"/{slug}/{p['slug']}/", title, desc, body, extra=f'<script type="application/ld+json">{json.dumps(ld)}</script>' + ('<meta name="robots" content="noindex,follow">' if thin else ''), st=st, og_image=p.get("image",""), index=not thin)
 
     # ---- state index ----
