@@ -16,7 +16,7 @@ exec(open("/tmp/month_why_fl.txt").read()) if os.path.exists("/tmp/month_why_fl.
 if "MONTH_WHY" in globals() and not os.path.exists(os.path.join(ROOT, "gen", "month_why_fl.json")):
     json.dump([MONTH_WHY[i] for i in range(12)], open(os.path.join(ROOT, "gen", "month_why_fl.json"), "w"), indent=0)
 FL_MONTH_WHY = json.load(open(os.path.join(ROOT, "gen", "month_why_fl.json")))
-RAMP = ["#ece6d8","#cfc8b3","#a3ab9d","#5f7f75","#263c36"]
+RAMP = ["#E8E3D9","#E1C9AD","#C5AD73","#708B80","#263C36"]
 TODAY = datetime.date.today().isoformat()
 CONFIG = json.load(open(os.path.join(ROOT, "gen", "config.json")))
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", CONFIG.get("adsense_client", ""))
@@ -33,6 +33,7 @@ def slugify(s, legacy=False):
     return re.sub(r"-state-(park|trail|reserve|recreation-area.*|archaeological-site|preserve|historic-site|historical-park|historic-park|natural-area|beach|forest|memorial|monument|recreation-site|scenic-area|fishing-area|wildlife-area)$", "", s) or s
 def esc(s): return html.escape(str(s or ""))
 def ramp(v): return RAMP[max(0, min(4, round(v) - 1))]
+def band(v): return max(1, min(5, round(v)))
 def hav(a, b, c, d):
     R = 3958.8; t = math.radians
     h = math.sin(t(c-a)/2)**2 + math.cos(t(a))*math.cos(t(c))*math.sin(t(d-b)/2)**2
@@ -100,39 +101,50 @@ def load_state(path):
 
 # ---------------- shared page chrome ----------------
 CSS = """
-:root{--sand:#f6f1e7;--ink:#1e2a2b;--muted:#5f6b6c;--line:#d9d0bf;--teal:#0f766e;--teal2:#115e59;--card:#fffdf9}
-*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55}
-a{color:var(--teal2)}h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .4em}
-.wrap{max-width:900px;margin:0 auto;padding:0 18px}
-header.site{background:var(--card);border-bottom:1px solid var(--line)}header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;flex-wrap:wrap;gap:10px}
-header.site .brand{font-family:Fraunces,serif;font-size:22px;font-weight:700;text-decoration:none;color:var(--ink)}header.site .brand span{color:var(--teal);font-style:italic;font-weight:500}
-header.site nav a{margin-left:14px;font-weight:600;text-decoration:none;font-size:14px}
-.hero{padding:34px 0 10px}.hero h1{font-size:clamp(28px,5vw,44px)}.hero .tag{font-family:Fraunces,serif;font-style:italic;color:var(--muted);font-size:19px}
-.hero img.heroimg{width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin:14px 0 4px}
-.cta{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:10px;margin:10px 8px 10px 0}.cta.alt{background:#fff;color:var(--teal2);border:1px solid var(--line)}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 18px;font-size:15px}.facts b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
-.heat{display:grid;grid-template-columns:86px repeat(12,1fr);gap:3px;font-size:12px;align-items:center;margin:10px 0}.heat .lbl{color:var(--muted)}.heat .c{height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:11px}.heat .m{text-align:center;color:var(--muted);font-weight:600}
-.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:13px;background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
-.note{font-size:13px;color:var(--muted)}.alert{background:#fff4e5;border:1px solid #f3d9a4;border-radius:8px;padding:10px 12px;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--body-size);line-height:1.6}
+a{color:var(--link);text-underline-offset:3px}a:hover{color:var(--link-hover)}
+h1,h2,h3{font-family:var(--font-display);color:var(--text);margin:0 0 .4em}h1{font-size:var(--h1-size);font-weight:500;line-height:1.06;letter-spacing:-.035em}h2{font-size:var(--h2-size);font-weight:500;line-height:1.15;letter-spacing:-.025em}h3{font-size:var(--h3-size);font-weight:600;line-height:1.25;letter-spacing:-.015em}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}.reading{max-width:var(--container-reading)}
+header.site{background:var(--nav-bg);border-bottom:1px solid var(--rule)}header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px var(--gutter);flex-wrap:wrap;gap:10px}
+header.site nav a{margin-left:18px;font-weight:600;text-decoration:none;font-size:14px;color:var(--spruce)}header.site nav a:hover{color:var(--link-hover)}
+.hero{padding:40px 0 16px}.hero h1{font-size:clamp(34px,4.5vw,56px)}.hero .tag{font-family:var(--font-display);font-style:italic;font-weight:400;color:var(--text-secondary);font-size:21px;line-height:1.35;max-width:760px}
+.hero .crumbs{font-size:var(--caption-size);color:var(--text-muted);margin-bottom:6px}
+.park-hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:40px;padding:32px 0;border-bottom:1px solid var(--rule)}.park-hero.noimg{grid-template-columns:1fr}
+.park-hero__image{aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-image);background:var(--surface-muted)}.park-hero__image img{display:block;width:100%;height:100%;object-fit:cover}
+.park-hero__title{font-family:var(--font-display);font-size:clamp(36px,4vw,56px);font-weight:500;line-height:1.06;letter-spacing:-.035em;margin:12px 0 16px}.park-hero__title::after{content:"";display:block;width:64px;height:1px;background:var(--clay);margin-top:20px}
+.park-hero__score{font-family:var(--font-display);font-size:40px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.park-hero__summary{color:var(--text-secondary);font-size:var(--body-size);line-height:1.6}
+.park-hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.credit{font-size:11px;color:var(--text-muted);margin-top:4px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-card);padding:20px 22px;margin:18px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 18px;font-size:15px}.facts b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-secondary);font-weight:600}
+.heat{display:grid;grid-template-columns:86px repeat(12,1fr);gap:3px;font-size:12px;align-items:center;margin:10px 0}.heat .lbl{color:var(--text-muted)}.heat .c{height:26px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;font-variant-numeric:tabular-nums;background:var(--score-bg);color:var(--score-fg)}.heat .m{text-align:center;color:var(--text-muted);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:13px;background:var(--surface-muted);border:1px solid var(--rule);border-radius:3px;padding:2px 8px}
+.note{font-size:var(--caption-size);color:var(--text-muted)}.alert{background:var(--sponsored-bg);border:1px solid var(--sponsored-border);border-radius:var(--radius-card);padding:10px 12px;font-size:14px;color:var(--sponsored-fg)}
 ul.plain{padding-left:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.pk{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);display:block}.pk:hover{border-color:var(--teal)}.pk b{display:block}.pk small{color:var(--muted)}.pk .hook{display:block;font-style:italic;color:var(--muted);font-size:13px;margin:2px 0 3px}
-.strip{display:flex;gap:2px;margin-top:6px;align-items:flex-end;height:12px}.strip i{flex:1;border-radius:2px 2px 0 0;min-height:2px}
-.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.states a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}.states a:hover{border-color:var(--teal)}.states b{display:block;font-family:Fraunces,serif;font-size:18px}.states small{color:var(--muted)}
-footer.site{margin-top:40px;padding:18px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}footer.site a{color:var(--muted);margin-right:14px}
-.partner .pt{border-top:1px solid var(--line);padding:10px 0}.partner .pt:first-of-type{border-top:0}.partner .pt.feat{background:#f3faf7;margin:0 -20px;padding:12px 20px;border-radius:8px}.partner .pt p{margin:4px 0}
-.pform label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}.pform input,.pform select,.pform textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}.pform .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.pform .g2{grid-template-columns:1fr}}
-.engine .g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}@media(max-width:700px){.engine .g3{grid-template-columns:1fr}}.engine label{display:block;font-size:13px;font-weight:600}.engine input,.engine select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:4px}.engine .row{display:flex;gap:8px;align-items:center}.engine .row button[type=button]{font-size:18px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:4px;cursor:pointer}.moods{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer}.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-.ad{background:#fff;border:1px dashed var(--line);border-radius:8px;padding:10px;text-align:center;font-size:12px;color:var(--muted);margin:14px 0;display:none}
-@media (max-width:640px){.heat{grid-template-columns:70px repeat(12,1fr);font-size:10px}.heat .c{height:20px;font-size:9px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.pk{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-card);text-decoration:none;color:var(--text);display:block;overflow:hidden;transition:border-color var(--transition);position:relative}.pk:hover{border-color:var(--rule-strong);color:var(--text)}
+.pk .media{aspect-ratio:16/10;background:var(--surface-muted);overflow:hidden}.pk .media img{display:block;width:100%;height:100%;object-fit:cover}
+.pk .body{padding:14px 16px 16px}.pk .eyebrow{display:block;margin-bottom:4px}.pk b.name{display:block;font-family:var(--font-display);font-size:19px;font-weight:600;line-height:1.2;margin-bottom:4px}
+.pk .hook{display:block;font-style:italic;font-family:var(--font-display);font-weight:400;color:var(--text-secondary);font-size:15px;margin:2px 0 6px}
+.pk small{display:block;color:var(--text-muted);font-size:13px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.pk .score-chip{position:absolute;top:12px;right:12px;font-size:14px;padding:5px 9px;border:1px solid rgba(255,255,255,.7)}.pk.noimg .score-chip{position:static;margin-bottom:6px}
+.strip{display:flex;gap:2px;margin-top:8px;align-items:flex-end;height:12px}.strip i{flex:1;border-radius:1px 1px 0 0;min-height:2px}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.states a{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-card);padding:14px 16px;text-decoration:none;color:var(--text);transition:border-color var(--transition)}.states a:hover{border-color:var(--rule-strong);color:var(--text)}.states b{display:block;font-family:var(--font-display);font-size:19px;font-weight:600}.states small{color:var(--text-muted)}
+footer.site{margin-top:48px;padding:22px 0 36px;border-top:1px solid var(--rule);font-size:13px;color:var(--text-muted)}footer.site a{color:var(--text-muted);margin-right:16px}
+.ad{background:var(--surface);border:1px dashed var(--rule);border-radius:var(--radius-card);padding:10px;text-align:center;font-size:12px;color:var(--text-muted);margin:14px 0;display:none}
+.partner .pt{border-top:1px solid var(--rule);padding:10px 0}.partner .pt:first-of-type{border-top:0}.partner .pt.feat{background:var(--sponsored-bg);margin:0 -22px;padding:12px 22px}.partner .pt p{margin:4px 0}
+.pform label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}.pform input,.pform select,.pform textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--rule);border-radius:var(--radius-control);background:#fff}.pform .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.pform .g2{grid-template-columns:1fr}}
+.engine .g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}@media(max-width:700px){.engine .g3{grid-template-columns:1fr}}.engine label{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary)}.engine input,.engine select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--radius-control);background:#fff;margin-top:4px;color:var(--text)}.engine .row{display:flex;gap:8px;align-items:center}.engine .row button[type=button]{font-size:18px;padding:8px 10px;border:1px solid var(--rule);border-radius:var(--radius-control);background:#fff;margin-top:4px;cursor:pointer}
+.moods{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{font-size:14px;border:1px solid var(--rule-strong);border-radius:var(--radius-pill);padding:6px 12px;background:var(--surface);cursor:pointer;color:var(--text)}.chip.on{background:var(--spruce);color:var(--parchment);border-color:var(--spruce)}
+@media (max-width:767px){.park-hero{grid-template-columns:1fr;gap:20px;padding:16px 0 24px}.park-hero__image{aspect-ratio:16/10}.park-hero__title{font-size:36px}.park-hero__score{font-size:32px}.heat{grid-template-columns:70px repeat(12,1fr);font-size:10px}.heat .c{height:20px;font-size:9px}.hero{padding:24px 0 10px}}
 """
 HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="google-site-verification" content="AvQ6W6nyFdJJZsQFfB3b9cvjxQdUViKacZWGEDTQn34"><meta name="msvalidate.01" content="EBF782128B12EFFE58189582CC5DFF15"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{url}">{og_image}
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script>{ads_head}<script src="/assets/consent.js" defer></script><script src="/assets/wpw.js" defer></script>{extra}</head><body{bodyattr}>
-<header class="site"><div class="wrap"><a class="brand" href="/">Which Park <span>When</span></a><nav><a href="/{mapslug}/map/">Map</a><a href="/{slug}/">{navlabel}</a><a href="/{slug}/lists/">Lists</a><a href="/">All states</a><a href="/about/">About</a></nav></div></header>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/brand.css"><style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script>{ads_head}<script src="/assets/consent.js" defer></script><script src="/assets/wpw.js" defer></script>{extra}</head><body{bodyattr}>
+<header class="site"><div class="wrap"><a class="brand-lockup brand-lockup--compact" href="/"><span class="brand-wordmark">Which Park <em>When.</em></span><span class="brand-descriptor">The American Park Almanac</span></a><nav><a href="/{mapslug}/map/">Map</a><a href="/{slug}/">{navlabel}</a><a href="/{slug}/lists/">Lists</a><a href="/">All states</a><a href="/about/">About</a></nav></div></header>
 """
 FOOT = """<footer class="site"><div class="wrap"><a href="/{mapslug}/map/">Map &amp; planner</a><a href="/{slug}/">{footlabel}</a><a href="/{slug}/lists/">Lists &amp; guides</a><a href="/">All states</a><a href="/about/">About &amp; data sources</a><a href="/partners/">For businesses</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><div style="margin-top:8px">Park details come from official state park sources and Wikipedia and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: """ + TODAY + """. Questions or corrections: hello@whichparkwhen.com</div></div></footer></body></html>"""
 
@@ -192,17 +204,21 @@ def heat_html(p):
         h += f'<div class="lbl">{l}</div>'
         for v in p["months"][k]:
             txt = f"{v:.1f}" if k == "overall" else str(v)
-            h += f'<div class="c" style="background:{ramp(v)};color:{"#fff" if v>=3.5 else "#222"}">{txt}</div>'
+            h += f'<div class="c" data-score-band="{band(v)}">{txt}</div>'
     return h + "</div>"
 
 def park_card(st, q, dist=None, month=None):
     extra = f" · {dist:.0f} mi" if dist is not None else ""
     c = st["content"].get(q["id"])
     hook = f'<span class="hook">{esc(c["headline"])}</span>' if c else ""
-    ms = f' · <b style="display:inline;color:var(--teal2)">{q["months"]["overall"][month]:.1f}/5</b>' if month is not None else ""
+    sc = q["months"]["overall"][month] if month is not None else sum(q["months"]["overall"])/12
+    chip = f'<span class="score-chip" data-score-band="{band(sc)}" title="{MONTH_FULL[month] + " score" if month is not None else "Average month score"}">{(MONTHS[month] + " ") if month is not None else ""}{sc:.1f}</span>'
     fee = "Free" if q["fee_num"] == 0 else (f"${q['fee_num']:g}" if q["fee_num"] is not None else "")
-    return (f'<a class="pk" href="/{st["slug"]}/{q["slug"]}/"><b>{esc(q["name"])}</b>{hook}<small>{esc(q["region"])}{extra}{ms} · best {", ".join(q["best_months"])}{" · "+fee if fee else ""}</small>'
-            f'<div class="strip" aria-label="Month scores">{"".join(f"<i style=\"background:{ramp(v)};height:{round(12*max(0.2,(v-1)/4))}px\" title=\"{MONTHS[i]} {v:.1f}\"></i>" for i, v in enumerate(q["months"]["overall"]))}</div></a>')
+    img = q.get("image") or ""
+    media = f'<div class="media"><img src="{esc(img)}" alt="" loading="lazy"></div>' if img else ""
+    return (f'<a class="pk{"" if img else " noimg"}" href="/{st["slug"]}/{q["slug"]}/">{media}{chip}<div class="body"><span class="eyebrow">{esc(q["region"])}{(" · " + esc(q["county"]) + " County") if q.get("county") else ""}</span><b class="name">{esc(q["name"])}</b>{hook}'
+            f'<div class="strip" aria-label="Month scores">{"".join(f"<i style=\"background:{ramp(v)};height:{round(12*max(0.2,(v-1)/4))}px\" title=\"{MONTHS[i]} {v:.1f}\"></i>" for i, v in enumerate(q["months"]["overall"]))}</div>'
+            f'<small>Best {", ".join(q["best_months"])}{extra}{" · "+fee if fee else ""}</small></div></a>')
 
 def partner_box(st, p):
     pts = sorted(PARTNERS_BY_PARK.get(p["id"], []), key=lambda x: (x.get("tier") != "featured", x["name"]))[:3]
@@ -213,7 +229,7 @@ def partner_box(st, p):
     rows = "".join(f'<div class="pt{" feat" if x.get("tier")=="featured" else ""}"><b>{esc(x["name"])}</b> <span class="note">{esc(x.get("kind",""))}</span><p>{esc(x.get("blurb",""))}</p>'
                    f'<p class="note">{f"<a href=\"{esc(x["url"])}\" rel=\"sponsored noopener\" target=\"_blank\" data-partner=\"{esc(x["id"])}\">Website ↗</a>" if x.get("url") else ""}'
                    f'{" · " + esc(x["phone"]) if x.get("phone") else ""}</p></div>' for x in pts)
-    return f'<div class="card partner"><h2>Local partners <span class="note" style="font-weight:400;font-size:13px">sponsored</span></h2>{rows}<p class="note"><a href="{apply}">List your business here →</a></p></div>'
+    return f'<div class="card partner"><h2>Local partners <span class="sponsored-label">Sponsored</span></h2>{rows}<p class="note"><a href="{apply}">List your business here →</a></p></div>'
 
 def acres_txt(p): return f"{int(round(p['acres'])):,} acres" if p.get("acres") else ""
 
@@ -248,10 +264,11 @@ def build_state(st):
         hero_img = f'<img class="heroimg" src="{esc(p["image"])}" alt="{esc(p["name"])}" loading="lazy">' if p.get("image") else ""
         body = f"""
 <div class="wrap">
-<section class="hero"><div class="note"><a href="/{slug}/">{"National park sites" if st["abbr"]=="NP" else S + " " + N}</a> › {esc(p['region'])}</div>
-<h1>{esc(p['name'])}</h1><div class="tag">{esc(c['headline'] if c else p.get('tagline',''))}</div>
-<p><b>Best months: {', '.join(p['best_months'])}</b>{' · ' + esc(p['county']) + ' County' if p.get('county') else ''}{' · ' + acres_txt(p) if acres_txt(p) else ''} · {esc(p['fees'].split('.')[0]) if p['fees'] else 'Fee not listed'}</p>
-<a class="cta" href="/{slug}/map/#{p['slug']}">See it on the map &amp; get your drive time →</a>{f'<a class="cta alt" href="{esc(p["url"])}" rel="noopener">Official page ↗</a>' if p.get('url') else ''}{hero_img}</section>
+<section class="park-hero{'' if p.get('image') else ' noimg'}">{f'<div><div class="park-hero__image"><img src="{esc(p["image"])}" alt="{esc(p["name"])}"></div>{f"<div class=credit>Photo: {esc(p.get('image_credit') or ('Wikimedia Commons' if p.get('intro_src')=='wikipedia' else ''))}</div>" if (p.get('image_credit') or p.get('intro_src')=='wikipedia') else ""}</div>' if p.get('image') else ''}
+<div><div class="eyebrow"><a href="/{slug}/" style="color:inherit;text-decoration:none">{"National park sites" if st["abbr"]=="NP" else S + " " + N}</a> · {esc(p['region'])}{(' · ' + esc(p['county']) + ' County') if p.get('county') else ''}</div>
+<h1 class="park-hero__title">{esc(p['name'])}</h1><div class="park-hero__summary" style="font-family:var(--font-display);font-style:italic;font-size:20px">{esc(c['headline'] if c else p.get('tagline',''))}</div>
+<div style="display:flex;gap:18px;align-items:baseline;margin-top:16px"><div><div class="park-hero__score" data-score-band="{band(max(p['months']['overall']))}">{max(p['months']['overall']):.1f}</div><div class="eyebrow">Best month · {MONTH_FULL[p['months']['overall'].index(max(p['months']['overall']))]}</div></div><div class="park-hero__summary">Best months {', '.join(p['best_months'])}{' · ' + acres_txt(p) if acres_txt(p) else ''}<br>{esc(p['fees'].split('.')[0]) if p['fees'] else 'Fee not listed'}</div></div>
+<div class="actions"><a class="cta" href="/{slug}/map/#{p['slug']}">See it on the map &amp; get your drive time →</a>{f'<a class="cta alt" href="{esc(p["url"])}" rel="noopener">Official page ↗</a>' if p.get('url') else ''}</div></div></section>
 
 {f'<div class="alert"><b>Know before you go:</b> {esc(p["alert"])}…</div>' if p.get('alert') else ''}
 
@@ -314,7 +331,7 @@ def build_state(st):
         if col["kind"] == "feature":
             combos = [c2 for c2 in COLS if c2["kind"] == "combo" and c2.get("feature") == col["feature"]]
             if combos: extra += f'<div class="card"><h2>{esc(col["h1"])}, by city</h2><p>{" · ".join(f"<a href=/{slug}/lists/{c2["slug"]}/>{esc(c2["city"])}</a>" for c2 in combos)}</p></div>'
-        body = f"""<div class="wrap"><section class="hero"><div class="note"><a href="/{slug}/lists/">Lists &amp; guides</a> › {S}</div><h1>{esc(col['h1'])}</h1><div class="tag">{len(col['parks'])} parks</div><p>{esc(col['intro'])}</p></section>
+        body = f"""<div class="wrap"><section class="hero"><div class="eyebrow"><a href="/{slug}/lists/" style="color:inherit;text-decoration:none">Lists &amp; guides</a> · {S} · {len(col['parks'])} parks</div><h1>{esc(col['h1'])}</h1><p>{esc(col['intro'])}</p></section>
 <div class="card"><div class="grid">{cards}</div></div>{extra}
 <p class="note">Scores blend comfort, bugs, crowds and activity fit for each month (1 = skip, 5 = ideal); see <a href="/about/">how they work</a>. Fees and closures change — confirm on the official page before you go.</p></div>"""
         page(f"/{slug}/lists/{col['slug']}/", col["title"], col["desc"], body, st=st)
@@ -381,7 +398,7 @@ m_now = datetime.date.today().month - 1
 summaries.sort(key=lambda s: (s["abbr"] != "NP", s["name"]))
 cards = "".join(f'<a href="/{s["slug"]}/map/"><b>{esc(s["name"])}</b><small>{str(s["n"]) + " state parks" if s["abbr"] != "NP" else "all 63 national parks + " + str(s["units"]-s["n"]) + " other NPS sites"} · best in {MONTH_FULL[m_now]}: {esc(best_now(s)[0]["name"]) if s["parks"] else "—"}</small></a>' for s in summaries)
 slug_map = {s["name"]: s["slug"] for s in summaries if s["abbr"] != "NP"}
-home_body = f"""<div class="wrap"><section class="hero"><h1>Your next great day outside.</h1>
+home_body = f"""<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">Every place has its season.</div><h1>Your next great day outside.</h1>
 <div class="tag">Find the right park for the right time of year — {total_parks:,} state parks and every national park, scored month by month, with real drive times from your door.</div></section>
 <div class="card engine"><form id="eng">
 <div class="g3">

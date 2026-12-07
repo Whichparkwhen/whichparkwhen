@@ -1,0 +1,36 @@
+/* Which Park When — The American Park Almanac. Design tokens (docs/BRAND_SPEC.md). */
+:root{
+  --spruce:#263C36;--parchment:#F2EFE5;--clay:#B85C39;--slate:#788D98;--grass:#C5AD73;
+  --bg:#F2EFE5;--surface:#FAF8F1;--surface-muted:#E8E5DA;--surface-dark:#263C36;--nav-bg:#F2EFE5;
+  --text:#263C36;--text-secondary:#4F5B52;--text-muted:#626B61;--text-inverse:#FAF8F1;--link:#31594C;--link-hover:#963F26;
+  --primary:#263C36;--primary-hover:#36554A;--primary-active:#192C26;--primary-text:#FAF8F1;--accent-text:#963F26;--focus:#963F26;
+  --rule:#C9C6B9;--rule-strong:#8D9387;--rule-accent:#B85C39;
+  --font-display:"Fraunces",Georgia,serif;--font-body:"Source Sans 3",Arial,sans-serif;
+  --h1-size:56px;--h2-size:36px;--h3-size:24px;--body-size:17px;--caption-size:13px;--label-size:13px;--eyebrow-size:11px;--eyebrow-tracking:.14em;
+  --container:1320px;--container-reading:760px;--gutter:32px;
+  --radius-image:2px;--radius-card:4px;--radius-control:4px;--radius-pill:999px;
+  --shadow-floating:0 4px 16px rgba(38,60,54,.12);
+  --score-1-bg:#E8E3D9;--score-1-fg:#514D44;--score-2-bg:#E1C9AD;--score-2-fg:#513B29;--score-3-bg:#C5AD73;--score-3-fg:#382F1D;--score-4-bg:#708B80;--score-4-fg:#152A23;--score-5-bg:#263C36;--score-5-fg:#FAF8F1;
+  --drive-1-bg:#E1E9E1;--drive-1-fg:#263C36;--drive-2-bg:#DCE5EA;--drive-2-fg:#344C59;--drive-3-bg:#EDE3C8;--drive-3-fg:#59451D;--drive-4-bg:#EAD9D0;--drive-4-fg:#783D29;
+  --sponsored-bg:#EDE3C8;--sponsored-fg:#59451D;--sponsored-border:#C5AD73;
+  --transition:150ms ease;--touch:44px;
+  /* legacy aliases used by older rules */
+  --sand:var(--bg);--sand-2:var(--surface-muted);--ink:var(--text);--muted:var(--text-muted);--line:var(--rule);--teal:var(--primary);--teal-2:var(--link);--teal2:var(--link);--palm:var(--primary-hover);--card:var(--surface);--gold:var(--grass);--coral:var(--clay);--radius:4px;
+}
+@media (max-width:767px){:root{--h1-size:36px;--h2-size:28px;--h3-size:21px;--body-size:16px;--caption-size:12px;--gutter:16px}}
+.brand-lockup{display:inline-flex;flex-direction:column;align-items:center;color:var(--spruce);text-decoration:none;width:max-content;max-width:100%}
+.brand-wordmark{font-family:var(--font-display);font-size:clamp(26px,4vw,42px);font-weight:600;line-height:1.15;letter-spacing:-.045em;white-space:nowrap;color:var(--spruce)}
+.brand-wordmark em{font-style:italic;font-weight:500}
+.brand-descriptor{width:100%;margin-top:8px;padding-top:7px;border-top:1px solid var(--clay);font-family:var(--font-body);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--spruce)}
+.brand-lockup:hover{color:var(--spruce)}
+.brand-lockup--compact .brand-descriptor{display:none}.brand-lockup--compact .brand-wordmark{font-size:26px}
+.eyebrow{font-family:var(--font-body);font-size:var(--eyebrow-size);font-weight:600;letter-spacing:var(--eyebrow-tracking);text-transform:uppercase;color:var(--text-secondary)}
+.primary-button,.cta{display:inline-flex;align-items:center;justify-content:center;min-height:var(--touch);padding:10px 20px;border:1px solid transparent;border-radius:var(--radius-control);background:var(--primary);color:var(--primary-text);font:600 15px var(--font-body);text-decoration:none;cursor:pointer;transition:background var(--transition)}
+.primary-button:hover,.cta:hover{background:var(--primary-hover);color:var(--primary-text)}
+.cta.alt{background:var(--surface);color:var(--text);border-color:var(--rule-strong)}.cta.alt:hover{background:var(--surface-muted);color:var(--text)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.editorial-rule{border:0;border-top:1px solid var(--rule);margin-block:24px}
+[data-score-band="1"]{--score-bg:var(--score-1-bg);--score-fg:var(--score-1-fg)}[data-score-band="2"]{--score-bg:var(--score-2-bg);--score-fg:var(--score-2-fg)}[data-score-band="3"]{--score-bg:var(--score-3-bg);--score-fg:var(--score-3-fg)}[data-score-band="4"]{--score-bg:var(--score-4-bg);--score-fg:var(--score-4-fg)}[data-score-band="5"]{--score-bg:var(--score-5-bg);--score-fg:var(--score-5-fg)}
+.score-chip{display:inline-block;padding:2px 8px;border-radius:3px;background:var(--score-bg,var(--spruce));color:var(--score-fg,var(--text-inverse));font-weight:700;font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
+.drive-1{background:var(--drive-1-bg);color:var(--drive-1-fg)}.drive-2{background:var(--drive-2-bg);color:var(--drive-2-fg)}.drive-3{background:var(--drive-3-bg);color:var(--drive-3-fg)}.drive-4{background:var(--drive-4-bg);color:var(--drive-4-fg)}
+.sponsored-label{display:inline-block;padding:1px 7px;border:1px solid var(--sponsored-border);background:var(--sponsored-bg);color:var(--sponsored-fg);border-radius:3px;font:600 10px/1.6 var(--font-body);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}

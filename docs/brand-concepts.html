@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Park When — brand concepts for approval</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/600.css">
+<style>
+:root{--spruce:#263C36;--parch:#F2EFE5;--clay:#B85C39;--slate:#788D98;--grass:#C5AD73;--ink:#1d2a27;--rule:#d8d2c0;--paper:#faf8f2}
+*{box-sizing:border-box}body{margin:0;background:#e9e5da;color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:16px;line-height:1.5}
+.note{max-width:980px;margin:28px auto 10px;padding:0 20px;color:#444}.note h1{font-family:Fraunces,serif;font-weight:700;font-size:28px;margin:0 0 6px}
+.concept{max-width:980px;margin:22px auto;background:var(--parch);border:1px solid var(--rule);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.label{background:var(--spruce);color:var(--parch);padding:8px 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.label i{font-style:normal;opacity:.7;letter-spacing:0;text-transform:none}
+h1,h2,h3,.serif{font-family:Fraunces,serif;font-weight:700;margin:0}
+.pal{display:flex;gap:6px;margin-top:14px}.pal i{width:34px;height:22px;border-radius:3px;border:1px solid rgba(0,0,0,.15)}
+/* ---- shared mock parts ---- */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid var(--rule)}
+.wm{font-family:Fraunces,serif;font-size:22px;font-weight:700;color:var(--spruce);letter-spacing:-.01em}.wm em{font-weight:400;font-style:italic}
+.wm small{display:block;font-family:"Source Sans 3";font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--slate);font-weight:600;margin-top:1px}
+.nav nav a{margin-left:18px;text-decoration:none;color:var(--spruce);font-weight:600;font-size:14px}
+.hero{padding:34px 28px 26px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:44px;line-height:1.05;color:var(--spruce)}.hero .tag{font-family:Fraunces,serif;font-style:italic;font-weight:400;font-size:20px;color:#4a5552;margin:10px 0 16px}
+.form{background:var(--paper);border:1px solid var(--rule);padding:16px;display:grid;gap:10px}
+.form label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.form .in{border:1px solid var(--rule);background:#fff;padding:9px 11px;font-size:15px;color:#333}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-block;background:var(--clay);color:#fff;font-weight:600;padding:10px 16px;text-decoration:none;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--spruce);color:var(--spruce);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600}.chip.on{background:var(--spruce);color:var(--parch)}
+.edit{padding:0 28px 28px}.edit h2{font-size:22px;color:var(--spruce);margin:18px 0 4px}.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.card{background:var(--paper);border:1px solid var(--rule);padding:14px}.card h3{font-size:17px;color:var(--spruce);line-height:1.2}.card .hook{font-family:Fraunces,serif;font-style:italic;font-weight:400;color:#4a5552;font-size:14px;margin:3px 0 6px}
+.meta{font-size:13px;color:#555}.strip{display:flex;gap:2px;align-items:flex-end;height:16px;margin:8px 0 2px}.strip i{flex:1;background:var(--spruce);border-radius:1px 1px 0 0}
+.mo{display:flex;font-size:9px;letter-spacing:.05em;color:var(--slate)}.mo span{flex:1;text-align:center}
+.score{display:inline-block;background:var(--spruce);color:var(--parch);font-weight:700;font-size:12px;padding:2px 7px;border-radius:3px}.score.clay{background:var(--clay)}
+.rule{border:0;border-top:1px solid var(--rule);margin:18px 0}
+.coord{font-family:"Source Sans 3";font-size:11px;letter-spacing:.08em;color:var(--slate)}
+/* ---- A: Field guide ---- */
+.A .hero{background:linear-gradient(180deg,#f6f3ea,var(--parch))}
+.A .hero h1::before{content:"";display:block;width:54px;height:3px;background:var(--clay);margin-bottom:14px}
+.A .card{border-top:3px solid var(--grass)}
+.A .plate{background:#fff;border:1px solid var(--rule);padding:12px;text-align:center}
+.A .plate svg{width:100%;height:150px}
+.A .plate .cap{font-family:Fraunces,serif;font-style:italic;font-size:12px;color:#555;margin-top:4px}
+/* ---- B: Atlas ---- */
+.B{background:#eef0ec}
+.B .hero{position:relative;overflow:hidden;background:#e7ebe6}
+.B .topo{position:absolute;inset:0;opacity:.55;pointer-events:none}
+.B .hero > *{position:relative}
+.B .card{border-left:4px solid var(--slate)}
+.B .score{background:var(--slate)}
+.B .btn{background:var(--spruce)}
+.B .nav{background:var(--spruce);border-bottom:0}.B .wm{color:var(--parch)}.B .wm small{color:var(--grass)}.B .nav nav a{color:var(--parch)}
+/* ---- C: Editorial ---- */
+.C .nav{border-bottom:3px double var(--spruce)}
+.C .hero{grid-template-columns:1fr;text-align:center;padding-bottom:10px}
+.C .hero h1{font-size:54px}.C .hero .tag{font-size:22px}
+.C .form{grid-template-columns:2fr 1fr 1fr auto;align-items:end;max-width:900px;margin:0 auto}
+.C .form label{display:block;margin-bottom:4px}.C .form .row{display:contents}
+.C .cards{grid-template-columns:2fr 1fr 1fr}.C .card.big{grid-row:span 2;background:var(--spruce);color:var(--parch)}.C .card.big h3{color:var(--parch);font-size:26px}.C .card.big .hook{color:var(--grass)}.C .card.big .meta{color:#c8d0cc}.C .card.big .strip i{background:var(--grass)}
+.C .edit h2{font-size:26px}.C .kicker{color:var(--clay)}
+</style></head><body>
+
+<div class="note"><h1>Brand concepts for approval</h1>
+<p>Three directions, same content, same palette (Spruce, Parchment, Clay, Slate, Grass) and the approved type pair (Fraunces + Source Sans 3). Scores use the lightness ramp with numbers, never color alone. Pick one, or name the pieces you like from each. Nothing here is live.</p>
+<div class="pal"><i style="background:#263C36"></i><i style="background:#F2EFE5"></i><i style="background:#B85C39"></i><i style="background:#788D98"></i><i style="background:#C5AD73"></i></div></div>
+
+<!-- ===================== A ===================== -->
+<section class="concept A"><div class="label"><span>Concept A — Field Guide</span><i>natural-history plates, warm paper, clay accent rule</i></div>
+<div class="nav"><div class="wm">Which Park <em>When</em><small>The American Park Almanac</small></div><nav><a>Map</a><a>States</a><a>Lists</a><a>About</a></nav></div>
+<div class="hero"><div><h1>Every place has its season.</h1><div class="tag">Find the right park for the right month — 3,222 state parks and every national park, scored for comfort, bugs, crowds and what each does best.</div>
+<div class="form"><div><label>Where are you starting from?</label><div class="in">Jensen Beach, FL</div></div><div class="row"><div><label>When</label><div class="in">December</div></div><div><label>Maximum drive</label><div class="in">3 hours</div></div></div>
+<div class="chips"><span class="chip on">Anything</span><span class="chip">Hiking &amp; wildlife</span><span class="chip">Swimming &amp; paddling</span><span class="chip">History</span><span class="chip">Camping</span><span class="chip">Family</span></div><div><a class="btn">Show me parks →</a></div></div></div>
+<div class="plate"><svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#263C36" stroke-width="1.2" stroke-linecap="round"><path d="M40 130c20-40 40-70 70-90 10 20 25 30 50 25-10 25-30 45-60 55" /><path d="M110 40c-5 20-5 40 5 60M150 65c-15 12-30 30-35 55M60 110c25-5 50-5 75 0" /><path d="M200 120c5-30 25-55 55-65-5 20-20 35-35 45-10 8-15 15-20 20" /><ellipse cx="150" cy="138" rx="110" ry="4" stroke="#C5AD73"/><text x="150" y="20" text-anchor="middle" font-family="Fraunces" font-size="11" fill="#788D98" stroke="none" font-style="italic">Plate IV · Sabal palmetto</text></svg><div class="cap">Engraving-style plates from public-domain natural histories, one per region</div><div class="coord" style="margin-top:6px">27°14′ N · 80°13′ W</div></div></div>
+<div class="edit"><hr class="rule"><div class="kicker">The seasonal edit · December</div><h2>What's extraordinary near Jensen Beach this month</h2>
+<div class="cards">
+<div class="card"><span class="score">Dec 4.7</span><h3>Blue Spring State Park</h3><div class="hook">The manatees are back. Go on a cold morning.</div><div class="meta">Central Florida · 3 h 19 m · $6</div><div class="strip"><i style="height:100%"></i><i style="height:100%"></i><i style="height:85%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:20%"></i><i style="height:15%"></i><i style="height:15%"></i><i style="height:25%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:100%"></i></div><div class="mo"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div><p class="meta">Comfortable weather, few bugs, what it does best is in season.</p></div>
+<div class="card"><span class="score">Dec 4.6</span><h3>Savannas Preserve</h3><div class="hook">Fifteen minutes away and empty on a weekday.</div><div class="meta">Treasure Coast · 15 min · $3</div><div class="strip"><i style="height:100%"></i><i style="height:100%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:30%"></i><i style="height:15%"></i><i style="height:10%"></i><i style="height:10%"></i><i style="height:20%"></i><i style="height:50%"></i><i style="height:90%"></i><i style="height:100%"></i></div><div class="mo"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div><p class="meta">Comfortable weather, few bugs, light crowds, and an easy drive.</p></div>
+<div class="card"><span class="score clay">Dec 4.5</span><h3>Jonathan Dickinson</h3><div class="hook">Paddle the Loxahatchee before the wind picks up.</div><div class="meta">Treasure Coast · 38 min · $6</div><div class="strip"><i style="height:100%"></i><i style="height:95%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:30%"></i><i style="height:15%"></i><i style="height:10%"></i><i style="height:10%"></i><i style="height:25%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:95%"></i></div><div class="mo"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div><p class="meta">Comfortable weather, few bugs; peak crowds on weekends.</p></div>
+</div></div></section>
+
+<!-- ===================== B ===================== -->
+<section class="concept B"><div class="label"><span>Concept B — Atlas</span><i>cartographic linework, topographic contours, slate &amp; spruce</i></div>
+<div class="nav"><div class="wm">Which Park <em>When</em><small>The American Park Almanac</small></div><nav><a>Map</a><a>States</a><a>Lists</a><a>About</a></nav></div>
+<div class="hero"><svg class="topo" viewBox="0 0 980 360" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#788D98" stroke-width=".9">
+<path d="M-20 300c120-60 200-20 300-70s150-120 300-110 200 90 420 40"/><path d="M-20 330c120-60 200-30 300-80s160-130 310-120 200 100 420 50"/><path d="M-20 360c120-60 200-40 300-90s170-140 320-130 200 110 420 60"/><path d="M-20 270c120-60 200-10 300-60s140-110 290-100 200 80 420 30"/><path d="M-20 240c120-60 200 0 300-50s130-100 280-90 200 70 420 20"/><path d="M-20 210c120-60 200 10 300-40s120-90 270-80 200 60 420 10"/><path d="M600 60c60-30 120-30 180 0s80 70 20 100-140 10-200-20-60-50 0-80z"/><path d="M620 75c50-25 100-25 150 0s65 55 15 80-115 8-165-17-50-40 0-63z"/><path d="M640 90c40-18 80-18 120 0s50 40 10 58-90 6-130-12-40-28 0-46z"/><path d="M0 120h980" stroke-dasharray="2 6"/><path d="M490 0v360" stroke-dasharray="2 6"/></svg>
+<div><div class="coord">40° 34′ 37″ N · 74° 11′ 11″ W</div><h1>Where shall we go?</h1><div class="tag">Every state park and national park, scored for every month, with drive times from your door.</div>
+<div class="form"><div><label>Starting from</label><div class="in">Jensen Beach, FL</div></div><div class="row"><div><label>When</label><div class="in">December</div></div><div><label>Max drive</label><div class="in">3 hours</div></div></div><div class="chips"><span class="chip on">Anything</span><span class="chip">Hiking &amp; wildlife</span><span class="chip">Water</span><span class="chip">History</span><span class="chip">Camping</span><span class="chip">Family</span></div><div><a class="btn">Show me parks →</a></div></div></div>
+<div style="background:#fff;border:1px solid var(--rule);padding:10px"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="220" fill="#f4f6f3"/><path d="M60 20l40 10 30 40 20 60-10 50-40 20-50-30-20-60 10-60z" fill="#e3e8e2" stroke="#788D98"/><path d="M80 60c20 20 50 30 90 20M70 120c30 10 60 5 100-10" stroke="#C5AD73" fill="none"/><circle cx="110" cy="80" r="9" fill="#263C36"/><text x="110" y="83" text-anchor="middle" font-size="8" fill="#F2EFE5" font-family="Source Sans 3" font-weight="700">4.7</text><circle cx="150" cy="130" r="9" fill="#5f7f75"/><text x="150" y="133" text-anchor="middle" font-size="8" fill="#F2EFE5" font-family="Source Sans 3" font-weight="700">3.9</text><circle cx="90" cy="150" r="9" fill="#a3ab9d"/><text x="90" y="153" text-anchor="middle" font-size="8" fill="#222" font-family="Source Sans 3" font-weight="700">2.8</text><circle cx="200" cy="90" r="30" fill="none" stroke="#788D98" stroke-dasharray="3 3"/><text x="200" y="60" font-size="7" fill="#788D98" font-family="Source Sans 3">50 mi</text><text x="230" y="200" font-size="9" fill="#788D98" font-family="Fraunces" font-style="italic">scale 1 : 2,000,000</text></svg></div></div>
+<div class="edit"><div class="kicker">Sheet 12 · December</div><h2>Near Jensen Beach this month</h2>
+<div class="cards">
+<div class="card"><span class="score">4.7</span> <span class="coord">28°56′ N</span><h3>Blue Spring State Park</h3><div class="hook">The manatees are back. Go on a cold morning.</div><div class="meta">Central Florida · 3 h 19 m · $6</div><div class="strip"><i style="height:100%"></i><i style="height:100%"></i><i style="height:85%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:20%"></i><i style="height:15%"></i><i style="height:15%"></i><i style="height:25%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:100%"></i></div><div class="mo"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div></div>
+<div class="card"><span class="score">4.6</span> <span class="coord">27°17′ N</span><h3>Savannas Preserve</h3><div class="hook">Fifteen minutes away and empty on a weekday.</div><div class="meta">Treasure Coast · 15 min · $3</div><div class="strip"><i style="height:100%"></i><i style="height:100%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:30%"></i><i style="height:15%"></i><i style="height:10%"></i><i style="height:10%"></i><i style="height:20%"></i><i style="height:50%"></i><i style="height:90%"></i><i style="height:100%"></i></div><div class="mo"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div></div>
+<div class="card"><span class="score">4.5</span> <span class="coord">26°59′ N</span><h3>Jonathan Dickinson</h3><div class="hook">Paddle the Loxahatchee before the wind picks up.</div><div class="meta">Treasure Coast · 38 min · $6</div><div class="strip"><i style="height:100%"></i><i style="height:95%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:30%"></i><i style="height:15%"></i><i style="height:10%"></i><i style="height:10%"></i><i style="height:25%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:95%"></i></div><div class="mo"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div></div>
+</div></div></section>
+
+<!-- ===================== C ===================== -->
+<section class="concept C"><div class="label"><span>Concept C — Editorial</span><i>magazine hierarchy, big serif, one feature card, clay kickers</i></div>
+<div class="nav"><div class="wm">Which Park <em>When</em><small>The American Park Almanac · Vol. I</small></div><nav><a>Map</a><a>States</a><a>Lists</a><a>About</a></nav></div>
+<div class="hero"><div><div class="kicker">The seasonal edit · December 2026</div><h1>Every place has its season.</h1><div class="tag">Discover what's extraordinary near you this month.</div></div>
+<div class="form"><div><label>Starting from</label><div class="in">Jensen Beach, FL</div></div><div><label>When</label><div class="in">December</div></div><div><label>Max drive</label><div class="in">3 hours</div></div><div><a class="btn">Find parks →</a></div></div></div>
+<div class="edit"><hr class="rule">
+<div class="cards">
+<div class="card big"><div class="kicker" style="color:var(--grass)">Winter wildlife</div><h3>The return of the manatees</h3><div class="hook">Blue Spring · 3 h 19 m · December 4.7</div><div class="meta">When the St. Johns turns cold the manatees crowd into the 72° spring run. Cold snaps bring the most animals; arrive before nine.</div><div class="strip"><i style="height:100%"></i><i style="height:100%"></i><i style="height:85%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:20%"></i><i style="height:15%"></i><i style="height:15%"></i><i style="height:25%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:100%"></i></div><div class="mo" style="color:#c8d0cc"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div></div>
+<div class="card"><div class="kicker">Beneath the stars</div><h3>Kissimmee Prairie</h3><div class="hook">New moon Dec 19. Clearest skies of the year.</div><div class="meta">1 h 40 m · $4</div></div>
+<div class="card"><div class="kicker">Take to the water</div><h3>Jonathan Dickinson</h3><div class="hook">Paddle the Loxahatchee before the wind.</div><div class="meta">38 min · $6</div></div>
+<div class="card"><div class="kicker">Find a quiet place</div><h3>Savannas Preserve</h3><div class="hook">Fifteen minutes away and empty midweek.</div><div class="meta">15 min · $3</div></div>
+<div class="card"><div class="kicker">Step into history</div><h3>Fort Pierce Inlet</h3><div class="hook">The frogmen trained here. Go at low tide.</div><div class="meta">22 min · $6</div></div>
+</div></div></section>
+
+<div class="note" style="padding-bottom:40px"><h2 style="font-size:20px;color:#263C36">My recommendation</h2>
+<p><b>B's bones with C's editorial layer.</b> The Atlas direction (B) is the one that looks like no other outdoor site and matches what the product is — a map that knows about time. The seasonal-edit cards from C ("The return of the manatees", "Beneath the stars") are the discovery layer the directive asks for and they're generated from data we already have. A's engraving plates are lovely but expensive to source well for 50 states; I'd keep them for the state pages and print later.</p>
+<p>What changes site-wide if approved: nav bar goes Spruce; headings Fraunces; body Source Sans 3; buttons Clay; cards get the left slate rule and coordinates; the homepage gains the seasonal-edit row under the decision form. URLs, data and scores don't change.</p></div>
+</body></html>
