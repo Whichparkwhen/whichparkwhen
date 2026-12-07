@@ -122,6 +122,7 @@ ul.plain{padding-left:20px}
 footer.site{margin-top:40px;padding:18px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}footer.site a{color:var(--muted);margin-right:14px}
 .partner .pt{border-top:1px solid var(--line);padding:10px 0}.partner .pt:first-of-type{border-top:0}.partner .pt.feat{background:#f3faf7;margin:0 -20px;padding:12px 20px;border-radius:8px}.partner .pt p{margin:4px 0}
 .pform label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}.pform input,.pform select,.pform textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}.pform .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.pform .g2{grid-template-columns:1fr}}
+.engine .g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}@media(max-width:700px){.engine .g3{grid-template-columns:1fr}}.engine label{display:block;font-size:13px;font-weight:600}.engine input,.engine select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:4px}.engine .row{display:flex;gap:8px;align-items:center}.engine .row button[type=button]{font-size:18px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:4px;cursor:pointer}.moods{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer}.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .ad{background:#fff;border:1px dashed var(--line);border-radius:8px;padding:10px;text-align:center;font-size:12px;color:var(--muted);margin:14px 0;display:none}
 @media (max-width:640px){.heat{grid-template-columns:70px repeat(12,1fr);font-size:10px}.heat .c{height:20px;font-size:9px}}
 """
@@ -379,14 +380,34 @@ def best_now(s):
 m_now = datetime.date.today().month - 1
 summaries.sort(key=lambda s: (s["abbr"] != "NP", s["name"]))
 cards = "".join(f'<a href="/{s["slug"]}/map/"><b>{esc(s["name"])}</b><small>{str(s["n"]) + " state parks" if s["abbr"] != "NP" else "all 63 national parks + " + str(s["units"]-s["n"]) + " other NPS sites"} · best in {MONTH_FULL[m_now]}: {esc(best_now(s)[0]["name"]) if s["parks"] else "—"}</small></a>' for s in summaries)
-home_body = f"""<div class="wrap"><section class="hero"><h1>Every state park and national park in America — and the right month to go</h1>
-<div class="tag">{total_parks:,} parks in {len(summaries)-1} states plus the National Park Service, each scored for comfort, bugs, crowds and what it's best at, with real drive times from your door.</div>
-<p>Pick your state to open the map. Set your home base once and every park shows its drive time; check parks off as you visit them.</p><p id="resume"></p></section>
+slug_map = {s["name"]: s["slug"] for s in summaries if s["abbr"] != "NP"}
+home_body = f"""<div class="wrap"><section class="hero"><h1>Your next great day outside.</h1>
+<div class="tag">Find the right park for the right time of year — {total_parks:,} state parks and every national park, scored month by month, with real drive times from your door.</div></section>
+<div class="card engine"><form id="eng">
+<div class="g3">
+<label>Where are you starting from?<div class="row"><input id="eng-home" placeholder="City or ZIP" autocomplete="postal-code"><button type="button" id="eng-loc" title="Use my location">📍</button></div></label>
+<label>When?<select id="eng-month"><option value="">Any month</option>{"".join(f'<option value="{i}"{" selected" if i == m_now else ""}>{MONTH_FULL[i]}</option>' for i in range(12))}</select></label>
+<label>Maximum drive<select id="eng-tier"><option value="day">90 minutes</option><option value="long" selected>3 hours</option><option value="weekend">5 hours</option><option value="">Any distance</option></select></label>
+</div>
+<div class="moods" id="eng-mood"><span class="chip on" data-m="">Anything</span><span class="chip" data-m="hike">Hiking &amp; wildlife</span><span class="chip" data-m="water">Swimming &amp; paddling</span><span class="chip" data-m="history">History &amp; culture</span><span class="chip" data-m="camp">Camping &amp; cabins</span><span class="chip" data-m="family">Family outing</span></div>
+<div class="row" style="margin-top:12px"><button class="cta" type="submit" style="margin:0">Show me parks →</button><span id="eng-msg" class="note"></span></div>
+</form></div>
+<p id="resume" class="note"></p>
+<h2 style="margin-top:28px">Or browse by state</h2>
 <div class="states">{cards}</div>
 <div class="card"><h2>How it works</h2><p>Official park pages tell you what a park has. They don't tell you when it's worth the drive. Which Park When scores every park for every month — comfort, biting insects, crowds, and whether the thing the park is famous for is actually happening — using its climate zone and its features. Then it measures the drive from wherever you live. <a href="/about/">More on the data and the scoring.</a></p></div>
-</div>"""
+</div>
+<script>
+(function(){{var SL={json.dumps(slug_map)};var mood="";var mc=document.getElementById('eng-mood');mc.addEventListener('click',function(e){{var c=e.target.closest('.chip');if(!c)return;mc.querySelectorAll('.chip').forEach(function(x){{x.classList.remove('on');}});c.classList.add('on');mood=c.dataset.m;}});
+var msg=document.getElementById('eng-msg');function go(stateName,homeText){{var slug=SL[stateName];if(!slug){{msg.textContent="We cover the 50 states — try a US city or ZIP.";return;}}var q=new URLSearchParams();if(homeText)q.set('home',homeText);var m=document.getElementById('eng-month').value;if(m!=='')q.set('month',m);var t=document.getElementById('eng-tier').value;if(t)q.set('tier',t);if(mood)q.set('mood',mood);location.href='/'+slug+'/map/?'+q.toString();}}
+function geocode(q){{return fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&addressdetails=1&q='+encodeURIComponent(q)).then(function(r){{return r.json();}});}}
+document.getElementById('eng').addEventListener('submit',function(e){{e.preventDefault();var h=document.getElementById('eng-home').value.trim();if(!h){{msg.textContent="Tell us where you're starting from.";document.getElementById('eng-home').focus();return;}}msg.textContent='Finding you…';geocode(h).then(function(r){{if(!r.length){{msg.textContent="Couldn't find that place — try a city and state.";return;}}var st=(r[0].address&&r[0].address.state)||'';go(st,h);}}).catch(function(){{msg.textContent='Could not look that up right now.';}});}});
+document.getElementById('eng-loc').onclick=function(){{if(!navigator.geolocation){{msg.textContent='Location not available.';return;}}msg.textContent='Locating…';navigator.geolocation.getCurrentPosition(function(p){{fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+p.coords.latitude+'&lon='+p.coords.longitude).then(function(r){{return r.json();}}).then(function(j){{var a=j.address||{{}};var town=a.city||a.town||a.village||a.county||'';var st=a.state||'';document.getElementById('eng-home').value=town?(town+', '+st):st;go(st,town?(town+', '+st):st);}}).catch(function(){{msg.textContent='Could not look up your location.';}});}},function(){{msg.textContent='Location permission denied — type a city instead.';}});}};
+try{{var s=JSON.parse(localStorage.getItem('wpw.state')||'null');var hm=JSON.parse(localStorage.getItem('wpw.home')||'null');if(hm&&hm.name)document.getElementById('eng-home').value=hm.name;if(s){{document.getElementById('resume').innerHTML='<a href="/'+s.slug+'/map/">Back to your '+s.name+' map →</a>';}}}}catch(e){{}}
+}})();
+</script>"""
 # the root is the national landing; old links to /#slug and /?home= are forwarded to the Florida map
-redirect_js = """<script>(function(){var h=location.hash,q=location.search;if((h&&h.length>1)||/[?&]home=/.test(q)){location.replace('/florida/map/'+q+h);}document.addEventListener('DOMContentLoaded',function(){try{var s=JSON.parse(localStorage.getItem('wpw.state')||'null');if(s){var el=document.getElementById('resume');el.innerHTML='<a class="cta" href="/'+s.slug+'/map/">Back to your '+s.name+' map →</a>';}}catch(e){}});})();</script>"""
+redirect_js = """<script>(function(){var h=location.hash,q=location.search;if((h&&h.length>1)||/[?&]home=/.test(q)){location.replace('/florida/map/'+q+h);}})();</script>"""
 nst = len([s for s in summaries if s["abbr"] != "NP"])
 page("/", f"Which Park When — every state park and national park in the US, and the best month to visit each", f"Interactive maps of {total_parks:,} state parks across all {nst} states plus every National Park Service site, with the best month to visit each one, real drive times from your home, and filters for camping, water, trails and more.", home_body, extra=redirect_js, st={"slug":"florida","name":"Florida"}, og_image=DOMAIN + "/assets/og-home.jpg")
 
