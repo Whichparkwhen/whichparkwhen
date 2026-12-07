@@ -40,6 +40,9 @@ GENERIC_FEATURES = [
  ("free","that are free",lambda p:p["fee_num"]==0,"No entrance fee listed. Many are small or lightly developed, which is exactly why they are quiet."),
  ("family-friendly","for families",lambda p:"family friendly" in p["tags"],"Playgrounds, swimming, visitor centers and easy walks: the {state} {noun} that work with small kids."),
  ("stroller-friendly","with stroller-friendly trails",lambda p:"stroller friendly" in p["tags"],"Paved paths, boardwalks or ADA-accessible trails, per the park's own description."),
+ ("toddlers","for toddlers and small kids",lambda p:"family friendly" in p["tags"] and "stroller friendly" in p["tags"] and ("playground" in p["tags"] or "swimming" in p["tags"] or "beach" in p["tags"]),"Short paved or boardwalk walks, somewhere to swim or a playground, and restrooms: the {state} {noun} that work with a two-year-old. Go early, before the heat and the crowds."),
+ ("wheelchair-accessible","with wheelchair-accessible trails",lambda p:"stroller friendly" in p["tags"],"Parks whose own pages describe paved paths, boardwalks or ADA-accessible trails. Call ahead about restrooms and parking; accessibility details change."),
+ ("seniors","for easy walks and quiet days",lambda p:"stroller friendly" in p["tags"] and ("visitor center" in p["tags"] or "historic" in p["tags"] or "scenic drive" in p["tags"]),"Level paths, overlooks you can drive to, visitor centers and benches. The {state} {noun} that reward a slow morning rather than a long hike."),
  ("island-boat-access","you reach by boat",lambda p:"boat access only" in p["tags"],"No road in. You need a boat, a kayak or a ferry, which is why these are the emptiest parks in the state."),
 ]
 FL_EXTRA = [
@@ -108,6 +111,17 @@ def build_collections(parks, MONTH_FULL, MONTH_WHY, st):
                          h1=f"{N.capitalize()} near {cname}", desc=f"The {len(ps)} {S} {N} within 75 miles of {cname}, with distance, best months to go, fees and features.",
                          intro=f"Every {N1} within about 75 miles of {cname} as the crow flies, nearest first. Distances here are straight-line; open any park on the map to get the real drive time from your own address.",
                          parks=[p for d, p in ps], dists={p["id"]: d for d, p in ps}, mode="dist"))
+    # within N hours of a city (road estimate: straight-line x 1.25 at 48 mph)
+    for cslug, cname, lat, lon in st["cities"]:
+        for hrs, miles in ((1, 48), (2, 96), (3, 144)):
+            ps = sorted([(hav(lat, lon, p["lat"], p["lon"]), p) for p in live if hav(lat, lon, p["lat"], p["lon"]) * 1.25 <= miles], key=lambda x: x[0])
+            if len(ps) < 4: continue
+            prev = [c for c in cols if c["kind"] == "hours" and c.get("city") == cname]
+            if prev and len(prev[-1]["parks"]) == len(ps): continue   # same set as the shorter radius
+            cols.append(dict(kind="hours", slug=f"within-{hrs}-hour{'s' if hrs>1 else ''}-of-{cslug}", city=cname, hours=hrs, title=f"{NT} within {hrs} hour{'s' if hrs>1 else ''} of {cname}: {len(ps)} to choose from, ranked by season",
+                             h1=f"{N.capitalize()} within {hrs} hour{'s' if hrs>1 else ''} of {cname}", desc=f"The {len(ps)} {S} {N} you can reach from {cname} in about {hrs} hour{'s' if hrs>1 else ''} or less, nearest first, with the best months to visit each.",
+                             intro=f"Everything reachable from {cname} in roughly {hrs} hour{'s' if hrs>1 else ''} of driving — an estimate from straight-line distance; the map gives you real routed times from your own address.",
+                             parks=[p for d, p in ps], dists={p["id"]: d for d, p in ps}, mode="dist"))
     # feature x city
     ftest = {c["feature"]: (c["noun"], c["test"], c["intro"]) for c in cols if c["kind"] == "feature"}
     for cslug, cname, lat, lon in st["cities"]:

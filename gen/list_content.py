@@ -82,7 +82,7 @@ def park_reason(col, p, st, month=None):
     if kind in ("feature", "combo"):
         f = FEATURE_FACT.get(col["feature"])
         if f: bits.append(f(p).capitalize())
-    if kind in ("city", "combo") and col.get("dists"):
+    if kind in ("city", "combo", "hours") and col.get("dists"):
         d = col["dists"][p["id"]]
         bits.append(f"{d:.0f} miles out" if d >= 10 else "right in town")
     if kind == "region":
@@ -134,6 +134,15 @@ def list_intro(col, st, parks_all):
         import datetime; mnow = datetime.date.today().month - 1
         lead = max(ps, key=lambda p: p["months"]["overall"][mnow])
         out.append(f"This month the strongest pick near {col['city']} is {lead['name']} ({MONTHS[mnow]} {lead['months']['overall'][mnow]:.1f}).")
+    elif kind == "hours":
+        d = col["dists"]
+        out.append(f"{n} parks; the nearest is {ps[0]['name']} ({d[ps[0]['id']]:.0f} miles) and the farthest {ps[-1]['name']} ({d[ps[-1]['id']]:.0f} miles).")
+        import datetime; mnow = datetime.date.today().month - 1
+        lead = max(ps, key=lambda p: p["months"]["overall"][mnow])
+        facts = [f"{camp} have camping" if camp else "", f"{free} are free" if free else "", f"{cab} have cabins" if cab else ""]
+        facts = [x for x in facts if x]
+        if facts: out.append(_join(facts).capitalize() + ".")
+        out.append(f"This month the best of them is {lead['name']} ({MONTHS[mnow]} {lead['months']['overall'][mnow]:.1f}).")
     elif kind == "combo":
         d = col["dists"]
         out.append(f"{n} within 75 miles of {col['city']}; the closest is {ps[0]['name']} at {d[ps[0]['id']]:.0f} miles.")

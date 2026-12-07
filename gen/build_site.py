@@ -6,6 +6,7 @@ import json, re, math, os, html, datetime, sys, shutil, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collections_pages import build_collections, FL_CITIES, FL_REGION_BLURB, slugify as cslug
 from list_content import park_reason, list_intro
+from compare_pages import pairs_for, compare_page, phenomenon_pages
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline"))
 from seasons import ZONES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -351,8 +352,8 @@ def build_state(st):
         if col["kind"] == "month":
             extra = f'<div class="card"><h2>Parks to skip in {MONTH_FULL[col["month"]]}</h2><p class="note">The lowest-scoring parks this month. Still fine on a good day — just not the month they shine.</p><div class="grid">{"".join(park_card(st, q, month=col["month"]) for q in col["worst"])}</div></div>'
             extra += f'<div class="card"><h2>Other months</h2><p>{" · ".join(f"<a href=/{slug}/lists/best-in-{MONTH_FULL[i].lower()}/>{MONTH_FULL[i]}</a>" for i in range(12) if i != col["month"])}</p></div>'
-        if col["kind"] in ("city","combo"):
-            extra += f'<div class="card"><p><a class="cta" href="/{slug}/map/?home={html.escape(col["city"])},+{st["abbr"]}">Open the map with {esc(col["city"])} as home for real drive times →</a></p></div>'
+        if col["kind"] in ("city","combo","hours"):
+            extra += f'<div class="card"><p><a class="cta" href="/{slug}/map/?home={html.escape(col["city"])},+{st["abbr"]}{"&tier=" + {1:"day",2:"long",3:"weekend"}[col["hours"]] if col["kind"]=="hours" else ""}">Open the map with {esc(col["city"])} as home for real drive times →</a></p></div>'
             if col["kind"] == "city":
                 combos = [c2 for c2 in COLS if c2["kind"] == "combo" and c2.get("city") == col["city"]]
                 if combos: extra += f'<div class="card"><h2>Near {esc(col["city"])}, by what you want to do</h2><p>{" · ".join(f"<a href=/{slug}/lists/{c2["slug"]}/>{esc(c2["h1"])}</a>" for c2 in combos)}</p></div>'
@@ -366,6 +367,7 @@ def build_state(st):
         il = ldjson({"@context":"https://schema.org","@type":"ItemList","name":col["h1"],"numberOfItems":len(col["parks"]),"itemListElement":[{"@type":"ListItem","position":i+1,"name":q["name"],"url":DOMAIN+f"/{slug}/{q['slug']}/"} for i,q in enumerate(col["parks"][:50])]})
         bc = crumbs([("Which Park When","/"),(S if st["abbr"] != "NP" else "National parks", f"/{slug}/"),("Lists", f"/{slug}/lists/"),(col["h1"], f"/{slug}/lists/{col['slug']}/")])
         page(f"/{slug}/lists/{col['slug']}/", col["title"], col["desc"], body, st=st, index=not small, extra=il + bc + ('<meta name="robots" content="noindex,follow">' if small else ""))
+    cmp_links = [(f"/{slug}/compare/{a['slug']}-vs-{b['slug']}/", f"{a['name']} vs {b['name']}") for a, b, sg, d in pairs_for(parks, CONTENT)]
     def hub_group(kind, title, note=""):
         items = [c for c in COLS if c["kind"] == kind]
         if not items: return ""
@@ -375,12 +377,26 @@ def build_state(st):
 {hub_group("month","Best parks by month","Ranked by that month's score; also shows the parks to avoid.")}
 {hub_group("feature","By what you want to do")}
 {hub_group("city","Near a city","Within 75 miles; nearest first.")}
+{hub_group("hours","By drive time from a city","Roughly one, two or three hours out.")}
 {hub_group("region","By region")}
+{f'<div class="card"><h2>Head-to-head</h2><p><a href="/{slug}/compare/">{len(cmp_links)} park comparisons →</a></p></div>' if cmp_links else ''}
 {f'<div class="card"><h2>Near a city, by activity</h2><p>{" · ".join(f"<a href=/{slug}/lists/{c["slug"]}/>{esc(c["h1"])}</a>" for c in combos)}</p></div>' if combos else ''}
 </div>"""
     cities_txt = ", ".join(c[1] for c in st["cities"][:5])
     page(f"/{slug}/lists/", f"{S} {NT1} Lists: best by month, by activity, and near every city", f"Ranked lists of {S} {N}: best in each month, parks with cabins, camping, swimming, trails, dog-friendly parks, and the parks nearest {cities_txt}.", hub, st=st)
 
+    # ---- comparisons ----
+    pairs = pairs_for(parks, CONTENT)
+    cmp_links = []
+    for a, b, sig, dist in pairs:
+        path, title, desc, cbody = compare_page(st, a, b, sig, dist, CONTENT, band, ramp, park_card)
+        bc = crumbs([("Which Park When","/"),(S, f"/{slug}/"),("Compare", f"/{slug}/lists/"),(f"{a['name']} vs {b['name']}", path)])
+        page(path, title, desc, cbody, st=st, extra=bc, og_image=a.get("image",""))
+        cmp_links.append((path, f"{a['name']} vs {b['name']}"))
+    if cmp_links:
+        hubc = f"""<div class="wrap"><section class="hero"><div class="eyebrow"><a href="/{slug}/lists/" style="color:inherit;text-decoration:none">Lists &amp; guides</a> · {S}</div><h1>{S} park comparisons</h1><p class="reading" style="color:var(--text-secondary)">Nearby pairs that offer the same thing — springs, beaches, waterfalls, camping — compared month by month so you can pick one.</p></section>
+<div class="card"><p>{" · ".join(f"<a href={p}>{esc(t)}</a>" for p, t in cmp_links)}</p></div></div>"""
+        page(f"/{slug}/compare/", f"{S} state park comparisons: {len(cmp_links)} head-to-head guides", f"Head-to-head comparisons of nearby {S} parks with the same draw: month scores, fees, size and which to choose when.", hubc, st=st)
     # ---- app ----
     app_fields = ["id","slug","name","county","region","lat","lon","address","url","acres","access","tagline","hours","fees","fee_num","alert","intro","experiences","amenities","tags","months","best_months","season_notes","counts","image"]
     app_parks = []
@@ -420,6 +436,14 @@ if os.path.exists(SITE): shutil.rmtree(SITE)
 os.makedirs(os.path.join(SITE, "data"), exist_ok=True)
 summaries = [build_state(st) for st in states]
 total_parks = sum(s["n"] for s in summaries)
+
+# ---------------- phenomena ----------------
+phen = phenomenon_pages(summaries, band, park_card)
+for path, title, desc, pbody in phen:
+    page(path, title, desc, pbody, st={"slug":"florida","name":"Florida"}, extra=crumbs([("Which Park When","/"),("Phenomena","/phenomena/"),(title.split(" (")[0], path)]))
+phen_hub = f"""<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">Natural phenomena</div><h1>Where and when to see it</h1><p class="reading" style="color:var(--text-secondary)">Manatees, fall color, wildflowers, waterfalls, dark skies, hot springs: the parks across the country where each is worth the trip, ranked by their peak month.</p></section>
+<div class="card"><p>{" · ".join(f"<a href={p}>{esc(t.split(' (')[0])}</a>" for p, t, d, b in phen)}</p></div></div>"""
+page("/phenomena/", "Natural phenomena in America's parks: where and when to see them", "Manatees, fall color, wildflowers, waterfalls, dark skies and hot springs, ranked by park and peak month.", phen_hub, st={"slug":"florida","name":"Florida"})
 
 # ---------------- national home ----------------
 def best_now(s):
