@@ -415,7 +415,7 @@ def build_state(st):
 <div class="card"><p>{" · ".join(f"<a href={p}>{esc(t)}</a>" for p, t in cmp_links)}</p></div></div>"""
         page(f"/{slug}/compare/", f"{S} state park comparisons: {len(cmp_links)} head-to-head guides", f"Head-to-head comparisons of nearby {S} parks with the same draw: month scores, fees, size and which to choose when.", hubc, st=st)
     # ---- app ----
-    app_fields = ["id","slug","name","county","region","lat","lon","address","url","acres","access","accessibility","tagline","hours","fees","fee_num","alert","intro","experiences","amenities","tags","months","best_months","season_notes","counts","image"]
+    app_fields = ["id","slug","name","county","region","lat","lon","address","url","acres","access","accessibility","tagline","hours","fees","fee_num","alert","intro","experiences","amenities","tags","months","best_months","season_notes","counts","image","designation"]
     app_parks = []
     for p in parks:
         rec = {k: p.get(k) for k in app_fields}
