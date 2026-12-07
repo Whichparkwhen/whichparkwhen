@@ -9,6 +9,7 @@ from seasons import zone_for, score, ZONES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
 master = json.load(open(f"{ROOT}/data/national/master.json"))
+ACCESS = json.load(open(f"{ROOT}/data/national/access.json")) if os.path.exists(f"{ROOT}/data/national/access.json") else {}
 OVR = {k: v for k, v in json.load(open(f"{ROOT}/data/overrides.json")).items() if not k.startswith("_")}
 for p in master:
     o = OVR.get(p["qid"])
@@ -92,6 +93,8 @@ for ab in sorted(want):
         tags = extract(p["name"], text + ("\n" + full if len(text) < 600 else ""), wiki, p.get("types"))
         o = OVR.get(p["qid"], {})
         tags = [t for t in tags if t not in o.get("tags_remove", [])] + [t for t in o.get("tags_add", []) if t not in tags]
+        acc = ACCESS.get(p["qid"])
+        if acc and (acc.get("features") or acc.get("note")) and "accessible" not in tags: tags.append("accessible")
         zone = zone_for(ab, p["lat"], p["lon"])
         months, notes = score(zone, tags, p["lat"])
         ov = months["overall"]; order = sorted(range(12), key=lambda i: -ov[i])
@@ -133,6 +136,7 @@ for ab in sorted(want):
             "drive_min": round(dist*1.25/48*60) if dist is not None else None,
             "tier": ("Day trip" if dist is not None and dist*1.25 <= 90 else "Long day" if dist is not None and dist*1.25 <= 160 else "Overnight"),
             "counts": True, "wikipedia": p.get("article") or "", "inception": p.get("inception"),
+            "accessibility": ACCESS.get(p["qid"]),
         }
         parks.append(rec)
     parks.sort(key=lambda r: r["name"])

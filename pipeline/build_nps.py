@@ -71,6 +71,7 @@ for r in raw:
         "months": months, "best_months": best, "season_notes": notes + ([r["weatherInfo"][:300].rsplit(". ",1)[0] + "."] if r.get("weatherInfo") and len(r["weatherInfo"]) > 60 else []),
         "straight_miles": None, "drive_miles": None, "drive_min": None, "tier": "Unknown", "counts": ("National Park" in r.get("designation","") and "Parkway" not in r.get("designation","")),
         "wikipedia": "", "inception": None,
+        "accessibility": {"features": [], "note": "", "url": f"https://www.nps.gov/{r['parkCode']}/planyourvisit/accessibility.htm"},
     })
 parks.sort(key=lambda p: p["name"])
 out = {"abbr": "NP", "name": "National Park Service", "slug": "national-parks", "default_home": "Denver", "default_home_ll": [39.7392, -104.9903],

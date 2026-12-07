@@ -59,8 +59,12 @@ def load_fl():
     fli = {}
     ipath = os.path.join(ROOT, "data", "fl_images.json")
     if os.path.exists(ipath): fli = json.load(open(ipath))
+    acc = json.load(open(os.path.join(ROOT, "data", "national", "access.json"))) if os.path.exists(os.path.join(ROOT, "data", "national", "access.json")) else {}
     for p in parks:
         p["counts"] = p.pop("counts_toward_175", True)
+        p["amenities"] = [a for a in p["amenities"] if a != "Accessible Amenities"]
+        p["accessibility"] = acc.get(p["id"])
+        if p["accessibility"] and "accessible" not in p["tags"]: p["tags"].append("accessible")
         if fli.get(p["id"], {}).get("image"): p["image"] = fli[p["id"]]["image"]; p["image_credit"] = "Wikimedia Commons"
         p["ref_drive"] = {"from": "Jensen Beach, FL", "miles": p["drive_miles"], "min": p["drive_min"]}
         p.setdefault("zone_label", "Florida")
@@ -155,7 +159,7 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <link rel="stylesheet" href="/assets/brand.css"><style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script>{ads_head}<script src="/assets/consent.js" defer></script><script src="/assets/wpw.js" defer></script>{extra}</head><body{bodyattr}>
 {masthead}
 """
-FOOT = """<footer class="site"><div class="wrap"><a href="/{mapslug}/map/">Map &amp; planner</a><a href="/{slug}/">{footlabel}</a><a href="/{slug}/lists/">Lists &amp; guides</a><a href="/">All states</a><a href="/about/">About &amp; data sources</a><a href="/partners/">For businesses</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><div style="margin-top:8px">Park details come from official state park sources and Wikipedia and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: """ + TODAY + """. Questions or corrections: hello@whichparkwhen.com</div></div></footer></body></html>"""
+FOOT = """<footer class="site"><div class="wrap"><a href="/{mapslug}/map/">Map &amp; planner</a><a href="/{slug}/">{footlabel}</a><a href="/{slug}/lists/">Lists &amp; guides</a><a href="/">All states</a><a href="/about/">About &amp; data sources</a><a href="/accessible/">Accessibility</a><a href="/phenomena/">Phenomena</a><a href="/partners/">For businesses</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><div style="margin-top:8px">Park details come from official state park sources and Wikipedia and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: """ + TODAY + """. Questions or corrections: hello@whichparkwhen.com</div></div></footer></body></html>"""
 
 urls = []
 def page(path, title, desc, body, extra="", st=None, og_image="", index=True, park_id=""):
@@ -239,6 +243,18 @@ def park_card(st, q, dist=None, month=None, reason=None):
             f'<div class="strip" aria-label="Month scores">{"".join(f"<i style=\"background:{ramp(v)};height:{round(12*max(0.2,(v-1)/4))}px\" title=\"{MONTHS[i]} {v:.1f}\"></i>" for i, v in enumerate(q["months"]["overall"]))}</div>'
             f'{f"<p class=reason>{esc(reason)}</p>" if reason else ""}<small>Best {", ".join(q["best_months"])}{extra}{" · "+fee if fee else ""}</small></div></a>')
 
+def access_box(st, p):
+    a = p.get("accessibility") or {}
+    feats = a.get("features") or []; note = a.get("note") or ""; url = a.get("url") or ""
+    if not feats and not note and not url:
+        return ('<div class="card"><h2>Accessibility</h2><p class="note">This park\'s official page doesn\'t describe wheelchair or ADA access. Call the park before you go; most state park systems will tell you which trails, restrooms and campsites are accessible.'
+                + (f' <a href="{esc(p["url"])}" rel="noopener">Official page ↗</a>' if p.get("url") else "") + '</p></div>')
+    items = "".join(f"<li>{esc(x[0].upper() + x[1:])}</li>" for x in feats)
+    return (f'<div class="card"><h2>Accessibility</h2>' + (f'<ul class="plain">{items}</ul>' if items else "")
+            + (f'<p>In the park\'s own words: <em>{esc(note)}</em></p>' if note else "")
+            + (f'<p><a class="cta alt" href="{esc(url)}" rel="noopener">Official accessibility page ↗</a></p>' if url else "")
+            + '<p class="note">Taken from the park\'s official page and refreshed with the data. Facilities change — confirm with the park, and tell us at hello@whichparkwhen.com if this is wrong or out of date.</p></div>')
+
 def partner_box(st, p):
     pts = sorted(PARTNERS_BY_PARK.get(p["id"], []), key=lambda x: (x.get("tier") != "featured", x["name"]))[:3]
     apply = f'/partners/?park={html.escape(p["name"])}&state={st["abbr"]}'
@@ -314,6 +330,7 @@ def build_state(st):
 {f'<p class="note" style="margin-top:10px">Camping available — reserve through the official {esc(st["agency"])} reservation system; peak-season sites can book months ahead.</p>' if 'camping' in p['tags'] else ''}
 </div>
 
+{access_box(st, p)}
 <div class="card"><h2>Nearby {esc(N)}</h2><div class="grid">{''.join(park_card(st, q, d) for d, q in near)}</div></div>
 </div>"""
         thin = st["abbr"] != "FL" and not p.get("intro") and len(p["tags"]) < 4 and not c
@@ -398,7 +415,7 @@ def build_state(st):
 <div class="card"><p>{" · ".join(f"<a href={p}>{esc(t)}</a>" for p, t in cmp_links)}</p></div></div>"""
         page(f"/{slug}/compare/", f"{S} state park comparisons: {len(cmp_links)} head-to-head guides", f"Head-to-head comparisons of nearby {S} parks with the same draw: month scores, fees, size and which to choose when.", hubc, st=st)
     # ---- app ----
-    app_fields = ["id","slug","name","county","region","lat","lon","address","url","acres","access","tagline","hours","fees","fee_num","alert","intro","experiences","amenities","tags","months","best_months","season_notes","counts","image"]
+    app_fields = ["id","slug","name","county","region","lat","lon","address","url","acres","access","accessibility","tagline","hours","fees","fee_num","alert","intro","experiences","amenities","tags","months","best_months","season_notes","counts","image"]
     app_parks = []
     for p in parks:
         rec = {k: p.get(k) for k in app_fields}
@@ -445,6 +462,18 @@ phen_hub = f"""<div class="wrap"><section class="hero"><div class="eyebrow" styl
 <div class="card"><p>{" · ".join(f"<a href={p}>{esc(t.split(' (')[0])}</a>" for p, t, d, b in phen)}</p></div></div>"""
 page("/phenomena/", "Natural phenomena in America's parks: where and when to see them", "Manatees, fall color, wildflowers, waterfalls, dark skies and hot springs, ranked by park and peak month.", phen_hub, st={"slug":"florida","name":"Florida"})
 
+# ---------------- accessibility hub ----------------
+acc_rows = []
+for s_ in summaries:
+    k = sum(1 for p in s_["parks"] if "accessible" in p["tags"])
+    if k >= 3: acc_rows.append((s_, k))
+acc_rows.sort(key=lambda x: -x[1])
+acc_body = f"""<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">Accessibility</div><h1>Parks with wheelchair and ADA access, by state</h1>
+<p class="reading" style="font-size:17px;line-height:1.6;color:var(--text-secondary)">{sum(k for s_, k in acc_rows):,} parks whose official pages describe wheelchair or ADA access — accessible trails, restrooms, campsites, fishing piers, beach and all-terrain wheelchairs, cabins. Every park page on this site has an Accessibility section that quotes what the agency says and links to its official accessibility information; where the agency says nothing, the page says that too. This is extracted from official text, not an audit: call the park before you go.</p></section>
+<div class="states">{"".join(f'<a href="/{s_["slug"]}/lists/wheelchair-accessible/"><b>{esc(s_["name"])}</b><small>{k} parks with documented access</small></a>' for s_, k in acc_rows)}</div>
+<div class="card"><h2>What the categories mean</h2><ul class="plain"><li><b>Wheelchair-accessible trails</b> — the agency describes a paved, boardwalk or ADA trail by name.</li><li><b>Accessible campsites / cabins</b> — designated ADA sites or units.</li><li><b>Beach or all-terrain wheelchairs</b> — loaner beach wheelchairs, track chairs or beach mats.</li><li><b>Accessible fishing pier or dock</b>, <b>restrooms</b>, <b>picnic areas</b>, <b>visitor center</b>, <b>pool lift / zero-entry swimming</b> — as described on the official page.</li></ul><p class="note">If you know a park's access is better or worse than what we show, email hello@whichparkwhen.com and it will be corrected in the next refresh.</p></div></div>"""
+page("/accessible/", "Wheelchair-accessible state and national parks, by state", "Parks whose official pages describe wheelchair and ADA access: accessible trails, campsites, restrooms, piers and beach wheelchairs, state by state, with the agency's own words on each park page.", acc_body, st={"slug":"florida","name":"Florida"}, extra=crumbs([("Which Park When","/"),("Accessibility","/accessible/")]))
+
 # ---------------- national home ----------------
 def best_now(s):
     m = datetime.date.today().month - 1
@@ -484,7 +513,7 @@ home_body = f"""<div class="wrap"><section class="home-hero"><div><div class="pa
 <label>When?<select id="eng-month"><option value="">Any month</option>{"".join(f'<option value="{i}"{" selected" if i == m_now else ""}>{MONTH_FULL[i]}</option>' for i in range(12))}</select></label>
 <label>Maximum drive<select id="eng-tier"><option value="day">90 minutes</option><option value="long" selected>3 hours</option><option value="weekend">5 hours</option><option value="">Any distance</option></select></label>
 </div>
-<div class="moods" id="eng-mood"><span class="chip on" data-m="">Anything</span><span class="chip" data-m="hike">Hiking &amp; wildlife</span><span class="chip" data-m="water">Swimming &amp; paddling</span><span class="chip" data-m="history">History &amp; culture</span><span class="chip" data-m="camp">Camping &amp; cabins</span><span class="chip" data-m="family">Family outing</span></div>
+<div class="moods" id="eng-mood"><span class="chip on" data-m="">Anything</span><span class="chip" data-m="hike">Hiking &amp; wildlife</span><span class="chip" data-m="water">Swimming &amp; paddling</span><span class="chip" data-m="history">History &amp; culture</span><span class="chip" data-m="camp">Camping &amp; cabins</span><span class="chip" data-m="family">Family outing</span><span class="chip" data-m="access">Wheelchair access</span></div>
 <div class="row" style="margin-top:12px"><button class="cta" type="submit" style="margin:0">Show me parks →</button><span id="eng-msg" class="note"></span></div>
 </form></div>
 <p id="resume" class="note"></p>
