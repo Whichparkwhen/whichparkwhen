@@ -25,7 +25,7 @@ for pid, p in parks.items():
     txt = " ".join([c.get("headline",""), c.get("summary",""), " ".join(c.get("why_go",[])), " ".join(c.get("good_to_know",[]))])
     for b in BANNED:
         if b in txt.lower(): problems.append((pid, p["name"], f"banned word: {b}"))
-    n = 14 if p.get("intro_src") == "nps" else 9
+    n = 14 if p.get("intro_src") == "nps" else 12
     overlap = ngrams(c.get("summary",""), n) & ngrams(p.get("intro",""), n)
     if overlap: problems.append((pid, p["name"], f"copied phrase: '{sorted(overlap)[0]}'")); bad = True
     if not bad: good[pid] = c

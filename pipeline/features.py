@@ -65,6 +65,12 @@ def extract(name, text, wiki="", types=None):
     nlo = name.lower()
     tags = []
     for tag, rx in FEATURE_RX.items():
+        if tag == "boat access only":
+            # agency pages list *nearby* parks with blurbs; only trust a match in the park's own lead text, in Wikipedia, or for island-named parks
+            lead = f"{name}\n{wiki}\n{text[:2500]}".lower()
+            if re.search(rx, lead) and (re.search(r"\b(island|islands|key|cay|marine|reef)\b", nlo) or re.search(rx, wiki.lower()) or re.search(rx, text[:1200].lower())):
+                tags.append(tag)
+            continue
         if re.search(rx, lo): tags.append(tag)
     for tag, rx in NAME_RX.items():
         if tag not in tags and re.search(rx, nlo): tags.append(tag)

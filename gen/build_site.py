@@ -125,19 +125,20 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script>{ads_head}<script src="/assets/consent.js" defer></script>{extra}</head><body>
-<header class="site"><div class="wrap"><a class="brand" href="/">Which Park <span>When</span></a><nav><a href="/{mapslug}/map/">Map</a><a href="/{slug}/">{state} parks</a><a href="/{slug}/lists/">Lists</a><a href="/">All states</a><a href="/about/">About</a></nav></div></header>
+<header class="site"><div class="wrap"><a class="brand" href="/">Which Park <span>When</span></a><nav><a href="/{mapslug}/map/">Map</a><a href="/{slug}/">{navlabel}</a><a href="/{slug}/lists/">Lists</a><a href="/">All states</a><a href="/about/">About</a></nav></div></header>
 """
-FOOT = """<footer class="site"><div class="wrap"><a href="/{mapslug}/map/">Map &amp; planner</a><a href="/{slug}/">All {state} state parks</a><a href="/{slug}/lists/">Lists &amp; guides</a><a href="/">All states</a><a href="/about/">About &amp; data sources</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><div style="margin-top:8px">Park details come from official state park sources and Wikipedia and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: """ + TODAY + """. Questions or corrections: hello@whichparkwhen.com</div></div></footer></body></html>"""
+FOOT = """<footer class="site"><div class="wrap"><a href="/{mapslug}/map/">Map &amp; planner</a><a href="/{slug}/">{footlabel}</a><a href="/{slug}/lists/">Lists &amp; guides</a><a href="/">All states</a><a href="/about/">About &amp; data sources</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><div style="margin-top:8px">Park details come from official state park sources and Wikipedia and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: """ + TODAY + """. Questions or corrections: hello@whichparkwhen.com</div></div></footer></body></html>"""
 
 urls = []
 def page(path, title, desc, body, extra="", st=None, og_image="", index=True):
     url = DOMAIN + path
     os.makedirs(os.path.join(SITE, path.strip("/")), exist_ok=True)
     slug = st["slug"] if st else "florida"; name = st["name"] if st else "Florida"
+    navlabel = "National parks" if slug == "national-parks" else f"{name} parks"; footlabel = "All national park sites" if slug == "national-parks" else f"All {name} state parks"
     ogi = f'<meta property="og:image" content="{esc(og_image)}">' if og_image else ""
     with open(os.path.join(SITE, path.strip("/"), "index.html"), "w") as f:
-        f.write(HEAD.format(title=esc(title), desc=esc(desc), url=url, css=CSS, extra=extra, adsense=ADSENSE_CLIENT, ads_head=ADS_HEAD, slug=slug, state=name, mapslug=slug, og_image=ogi)
-                + body + FOOT.format(slug=slug, state=name, mapslug=slug))
+        f.write(HEAD.format(title=esc(title), desc=esc(desc), url=url, css=CSS, extra=extra, adsense=ADSENSE_CLIENT, ads_head=ADS_HEAD, slug=slug, state=name, mapslug=slug, og_image=ogi, navlabel=navlabel)
+                + body + FOOT.format(slug=slug, state=name, mapslug=slug, footlabel=footlabel))
     if index: urls.append(url)
     return url
 
@@ -229,7 +230,7 @@ def build_state(st):
         hero_img = f'<img class="heroimg" src="{esc(p["image"])}" alt="{esc(p["name"])}" loading="lazy">' if p.get("image") else ""
         body = f"""
 <div class="wrap">
-<section class="hero"><div class="note"><a href="/{slug}/">{S} {N}</a> › {esc(p['region'])}</div>
+<section class="hero"><div class="note"><a href="/{slug}/">{"National park sites" if st["abbr"]=="NP" else S + " " + N}</a> › {esc(p['region'])}</div>
 <h1>{esc(p['name'])}</h1><div class="tag">{esc(c['headline'] if c else p.get('tagline',''))}</div>
 <p><b>Best months: {', '.join(p['best_months'])}</b>{' · ' + esc(p['county']) + ' County' if p.get('county') else ''}{' · ' + acres_txt(p) if acres_txt(p) else ''} · {esc(p['fees'].split('.')[0]) if p['fees'] else 'Fee not listed'}</p>
 <a class="cta" href="/{slug}/map/#{p['slug']}">See it on the map &amp; get your drive time →</a>{f'<a class="cta alt" href="{esc(p["url"])}" rel="noopener">Official page ↗</a>' if p.get('url') else ''}{hero_img}</section>
