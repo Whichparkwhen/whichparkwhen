@@ -54,8 +54,12 @@ def load_fl():
     content = {}
     cpath = os.path.join(ROOT, "content", "fl.json")
     if os.path.exists(cpath): content = {c["id"]: c for c in json.load(open(cpath))}
+    fli = {}
+    ipath = os.path.join(ROOT, "data", "fl_images.json")
+    if os.path.exists(ipath): fli = json.load(open(ipath))
     for p in parks:
         p["counts"] = p.pop("counts_toward_175", True)
+        if fli.get(p["id"], {}).get("image"): p["image"] = fli[p["id"]]["image"]; p["image_credit"] = "Wikimedia Commons"
         p["ref_drive"] = {"from": "Jensen Beach, FL", "miles": p["drive_miles"], "min": p["drive_min"]}
         p.setdefault("zone_label", "Florida")
     return {"slug": "florida", "abbr": "FL", "name": "Florida", "agency": "Florida State Parks (Florida DEP)",
@@ -307,9 +311,13 @@ def build_state(st):
     for p in live: regions.setdefault(p["region"], []).append(p)
     order = st["region_order"] or sorted(regions, key=lambda r: -len(regions[r]))
     n = len(live)
-    body = f"""<div class="wrap"><section class="hero"><h1>{f"All {n} {S} {NT}" if st["abbr"] != "NP" else f"All {len(parks)} National Park Service sites"} — and when to visit each</h1>
-<div class="tagline">Every park, scored month by month for comfort, bugs, crowds and what it's best at.</div>
-<a class="cta" href="/{slug}/map/">Open the interactive map →</a><a class="cta alt" href="/{slug}/lists/">Lists: by month, activity &amp; city →</a></section>
+    m_now_ = datetime.date.today().month - 1
+    photo = sorted([p for p in live if p.get("image")], key=lambda p: -p["months"]["overall"][m_now_])
+    hp = photo[0] if photo else None
+    body = f"""<div class="wrap"><section class="park-hero{'' if hp else ' noimg'}">{f'<div><div class="park-hero__image"><img src="{esc(hp["image"])}" alt="{esc(hp["name"])}"></div><div class="credit">{esc(hp["name"])} · best this month ({MONTH_FULL[m_now_]} {hp["months"]["overall"][m_now_]:.1f}){" · Photo: " + esc(hp.get("image_credit","")) if hp.get("image_credit") else ""}</div></div>' if hp else ''}
+<div><div class="eyebrow" style="color:var(--clay)">The American Park Almanac · {S}</div><h1 class="park-hero__title">{f"All {n} {S} {NT}" if st["abbr"] != "NP" else f"All {len(parks)} National Park Service sites"}</h1>
+<div class="park-hero__summary" style="font-family:var(--font-display);font-style:italic;font-size:19px">Every park, scored month by month for comfort, bugs, crowds and what it's best at — and when to visit each.</div>
+<div class="actions"><a class="cta" href="/{slug}/map/">Open the interactive map →</a><a class="cta alt" href="/{slug}/lists/">Lists: by month, activity &amp; city →</a></div></div></section>
 <div class="card"><h2>{S}, month by month</h2><ul class="plain">{''.join(f'<li><b>{MONTH_FULL[i]}:</b> {esc(MW[i])}</li>' for i in range(12))}</ul></div>
 {''.join(f'<h2 style="margin-top:28px">{esc(r)} <span class="note">({len(regions[r])} parks)</span></h2><div class="grid">{"".join(park_card(st, q) for q in sorted(regions[r], key=lambda q: q["name"]))}</div>' for r in order if r in regions)}
 </div>"""
@@ -374,7 +382,7 @@ def build_state(st):
     open(os.path.join(SITE, slug, "map", "index.html"), "w").write(app)
     urls.append(DOMAIN + f"/{slug}/map/")
     json.dump(app_parks, open(os.path.join(SITE, "data", f"{st['abbr'].lower()}.json"), "w"), separators=(",",":"))
-    return {"slug": slug, "abbr": st["abbr"], "name": S, "n": n, "units": len(parks), "parks": live, "month_why": MW, "cols": len(COLS)}
+    return {"slug": slug, "abbr": st["abbr"], "name": S, "n": n, "units": len(parks), "parks": live, "month_why": MW, "cols": len(COLS), "st": st}
 
 # ---------------- main ----------------
 want = set(a.upper() for a in sys.argv[1:])
@@ -400,8 +408,26 @@ m_now = datetime.date.today().month - 1
 summaries.sort(key=lambda s: (s["abbr"] != "NP", s["name"]))
 cards = "".join(f'<a href="/{s["slug"]}/map/"><b>{esc(s["name"])}</b><small>{str(s["n"]) + " state parks" if s["abbr"] != "NP" else "all 63 national parks + " + str(s["units"]-s["n"]) + " other NPS sites"} · best in {MONTH_FULL[m_now]}: {esc(best_now(s)[0]["name"]) if s["parks"] else "—"}</small></a>' for s in summaries)
 slug_map = {s["name"]: s["slug"] for s in summaries if s["abbr"] != "NP"}
-home_body = f"""<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">Every place has its season.</div><h1>Your next great day outside.</h1>
-<div class="tagline">Find the right park for the right time of year — {total_parks:,} state parks and every national park, scored month by month, with real drive times from your door.</div></section>
+# hero photo: the best-scoring national park this month that has a photo; seasonal edit: top photo parks this month across the NPS set
+nps = next(s for s in summaries if s["abbr"] == "NP")
+def edit_cards(summary, month, k=6):
+    ps = [p for p in summary["parks"] if p.get("image")]
+    ps.sort(key=lambda p: -p["months"]["overall"][month])
+    return ps[:k]
+hero_pick = edit_cards(nps, m_now, 1)[0]
+hero_c = nps["st"]["content"].get(hero_pick["id"])
+edit = edit_cards(nps, m_now, 6)
+def edit_card(summary, p, month):
+    c = summary["st"]["content"].get(p["id"]); sc = p["months"]["overall"][month]
+    return (f'<a class="pk" href="/{summary["slug"]}/{p["slug"]}/"><div class="media"><img src="{esc(p["image"])}" alt="" loading="lazy"></div><span class="score-chip" data-score-band="{band(sc)}">{MONTHS[month]} {sc:.1f}</span>'
+            f'<div class="body"><span class="eyebrow">{esc(p["region"])}</span><b class="name">{esc(p["name"])}</b>{f"<span class=hook>{esc(c["headline"])}</span>" if c else ""}<small>{esc(whyline(p, month))}</small></div></a>')
+def whyline(p, m):
+    c, b, cr, a = p["months"]["comfort"][m], p["months"]["bugs"][m], p["months"]["crowds"][m], p["months"]["activity"][m]
+    good = [t for v, t in ((c, "comfortable weather"), (b, "few bugs"), (cr, "light crowds"), (a, "its best season")) if v >= 4]
+    return (", ".join(good).capitalize() + ".") if good else f"Best months {', '.join(p['best_months'])}."
+home_body = f"""<div class="wrap"><section class="park-hero" style="padding-top:28px"><div><div class="park-hero__image" style="aspect-ratio:16/11"><img src="{esc(hero_pick["image"])}" alt="{esc(hero_pick["name"])}"></div><div class="credit">{esc(hero_pick["name"])} · {MONTH_FULL[m_now]} {hero_pick["months"]["overall"][m_now]:.1f}{" · " + esc(hero_c["headline"]) if hero_c else ""}{" · Photo: " + esc(hero_pick.get("image_credit","")) if hero_pick.get("image_credit") else ""}</div></div>
+<div><div class="eyebrow" style="color:var(--clay)">Every place has its season.</div><h1 class="park-hero__title" style="margin-top:6px">Your next great day outside.</h1>
+<div class="park-hero__summary" style="font-family:var(--font-display);font-style:italic;font-size:19px">Find the right park for the right time of year — {total_parks:,} state parks and every national park, scored month by month, with real drive times from your door.</div></div></section>
 <div class="card engine"><form id="eng">
 <div class="g3">
 <label>Where are you starting from?<div class="row"><input id="eng-home" placeholder="City or ZIP" autocomplete="postal-code"><button type="button" id="eng-loc" title="Use my location">📍</button></div></label>
@@ -412,7 +438,9 @@ home_body = f"""<div class="wrap"><section class="hero"><div class="eyebrow" sty
 <div class="row" style="margin-top:12px"><button class="cta" type="submit" style="margin:0">Show me parks →</button><span id="eng-msg" class="note"></span></div>
 </form></div>
 <p id="resume" class="note"></p>
-<h2 style="margin-top:28px">Or browse by state</h2>
+<section id="edit" style="margin-top:36px"><div class="eyebrow" style="color:var(--clay)">The seasonal edit · {MONTH_FULL[m_now]}</div><h2 id="edit-h">What's extraordinary this month</h2>
+<div class="grid" id="edit-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">{"".join(edit_card(nps, p, m_now) for p in edit)}</div></section>
+<h2 style="margin-top:40px">Or browse by state</h2>
 <div class="states">{cards}</div>
 <div class="card"><h2>How it works</h2><p>Official park pages tell you what a park has. They don't tell you when it's worth the drive. Which Park When scores every park for every month — comfort, biting insects, crowds, and whether the thing the park is famous for is actually happening — using its climate zone and its features. Then it measures the drive from wherever you live. <a href="/about/">More on the data and the scoring.</a></p></div>
 </div>
@@ -422,7 +450,9 @@ var msg=document.getElementById('eng-msg');function go(stateName,homeText){{var 
 function geocode(q){{return fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&addressdetails=1&q='+encodeURIComponent(q)).then(function(r){{return r.json();}});}}
 document.getElementById('eng').addEventListener('submit',function(e){{e.preventDefault();var h=document.getElementById('eng-home').value.trim();if(!h){{msg.textContent="Tell us where you're starting from.";document.getElementById('eng-home').focus();return;}}msg.textContent='Finding you…';geocode(h).then(function(r){{if(!r.length){{msg.textContent="Couldn't find that place — try a city and state.";return;}}var st=(r[0].address&&r[0].address.state)||'';go(st,h);}}).catch(function(){{msg.textContent='Could not look that up right now.';}});}});
 document.getElementById('eng-loc').onclick=function(){{if(!navigator.geolocation){{msg.textContent='Location not available.';return;}}msg.textContent='Locating…';navigator.geolocation.getCurrentPosition(function(p){{fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+p.coords.latitude+'&lon='+p.coords.longitude).then(function(r){{return r.json();}}).then(function(j){{var a=j.address||{{}};var town=a.city||a.town||a.village||a.county||'';var st=a.state||'';document.getElementById('eng-home').value=town?(town+', '+st):st;go(st,town?(town+', '+st):st);}}).catch(function(){{msg.textContent='Could not look up your location.';}});}},function(){{msg.textContent='Location permission denied — type a city instead.';}});}};
-try{{var s=JSON.parse(localStorage.getItem('wpw.state')||'null');var hm=JSON.parse(localStorage.getItem('wpw.home')||'null');if(hm&&hm.name)document.getElementById('eng-home').value=hm.name;if(s){{document.getElementById('resume').innerHTML='<a href="/'+s.slug+'/map/">Back to your '+s.name+' map →</a>';}}}}catch(e){{}}
+try{{var s=JSON.parse(localStorage.getItem('wpw.state')||'null');var hm=JSON.parse(localStorage.getItem('wpw.home')||'null');if(hm&&hm.name)document.getElementById('eng-home').value=hm.name;if(s){{document.getElementById('resume').innerHTML='<a href="/'+s.slug+'/map/">Back to your '+s.name+' map →</a>';
+  var AB={json.dumps({s["slug"]: s["abbr"].lower() for s in summaries})};var ab=AB[s.slug];if(ab&&ab!=='np'){{fetch('/data/'+ab+'.json').then(function(r){{return r.json();}}).then(function(parks){{var m=new Date().getMonth();var ps=parks.filter(function(p){{return p.image&&p.counts;}}).sort(function(a,b){{return b.months.overall[m]-a.months.overall[m];}}).slice(0,6);if(ps.length<3)return;var MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];function band(v){{return Math.max(1,Math.min(5,Math.round(v)));}}function esc(t){{return String(t||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
+  document.getElementById('edit-h').textContent="What's extraordinary in "+s.name+" this month";document.getElementById('edit-grid').innerHTML=ps.map(function(p){{var sc=p.months.overall[m];var g=[];if(p.months.comfort[m]>=4)g.push('comfortable weather');if(p.months.bugs[m]>=4)g.push('few bugs');if(p.months.crowds[m]>=4)g.push('light crowds');if(p.months.activity[m]>=4)g.push('its best season');var why=g.length?g.join(', ').replace(/^./,function(c){{return c.toUpperCase();}})+'.':'Best months '+p.best_months.join(', ')+'.';return '<a class="pk" href="/'+s.slug+'/'+p.slug+'/"><div class="media"><img src="'+esc(p.image)+'" alt="" loading="lazy"></div><span class="score-chip" data-score-band="'+band(sc)+'">'+MO[m]+' '+sc.toFixed(1)+'</span><div class="body"><span class="eyebrow">'+esc(p.region)+'</span><b class="name">'+esc(p.name)+'</b>'+(p.tagline?'<span class="hook">'+esc(p.tagline)+'</span>':'')+'<small>'+esc(why)+'</small></div></a>';}}).join('');}}).catch(function(){{}});}}}}}}catch(e){{}}
 }})();
 </script>"""
 # the root is the national landing; old links to /#slug and /?home= are forwarded to the Florida map
