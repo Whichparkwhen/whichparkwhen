@@ -590,6 +590,26 @@ preview_body = """<div class="wrap"><section class="hero"><div class="eyebrow" s
 t('pv-name').textContent=g('name','Your Business');t('pv-kind').textContent=g('kind','');t('pv-blurb').textContent=g('blurb','Your one-line pitch goes here.');
 var u=g('url','');var a=t('pv-url');if(u){a.href=u;}else{a.style.display='none';}var ph=g('phone','');t('pv-phone').textContent=ph?(u?' · ':'')+ph:'';
 var pn=g('parkname',pk.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}));t('pv-park').firstChild.textContent='Near '+pn+' ';t('pv-link').href='/'+st+'/'+pk+'/';t('pv-h1').textContent=g('name','Your listing')+' on the '+pn+' page';var pay=t('pv-pay');if(pay){var ref=(st+'__'+pk+'__'+g('name','')).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,200);pay.href=pay.href+'?client_reference_id='+encodeURIComponent(ref);}})();</script>"""
+
+welcome_body = """<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">Welcome, partner</div><h1>You're in. Tell us what to put on the page.</h1>
+<p class="reading" style="color:var(--text-secondary)">Payment received — thank you. Fill this in once and your listing goes live within one business day. We'll email you the link.</p></section>
+<div class="card" id="apply"><form id="pf" class="pform">
+<div class="g2"><label>Business name<input name="business" required maxlength="120"></label><label>Your name<input name="contact" required maxlength="120"></label></div>
+<div class="g2"><label>Email (same as checkout)<input name="email" type="email" required></label><label>Phone to show on the listing<input name="phone" maxlength="40"></label></div>
+<label>Website<input name="site" maxlength="200" placeholder="https://"></label>
+<label>Category<select name="category"><option>Outfitter / rentals</option><option>Guide or tour</option><option>Campground / RV park</option><option>Cabins / lodging</option><option>Restaurant / brewery</option><option>Gear or bait shop</option><option>Other</option></select></label>
+<label>Park(s) you serve<input name="parks" id="pf-parks" required maxlength="300" placeholder="e.g. Jonathan Dickinson State Park"></label>
+<label>Your one-line pitch (150 characters)<input name="pitch" maxlength="150" placeholder="e.g. Kayak and paddleboard rentals two minutes from the park entrance. Open 7 days."></label>
+<input type="hidden" name="tier" value="PAID — founding partner"><input type="hidden" name="state" id="pf-state"><input type="hidden" name="source" id="pf-source"><input name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">
+<label>Anything else<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+<button class="cta" type="submit">Send listing details</button> <span id="pf-msg" class="note"></span>
+</form></div>
+<div class="card"><h2>What happens next</h2><p>We build the listing, send you a preview link, and publish within one business day. Your first click report arrives on the 1st of next month. Cancel any time from the receipt Stripe emailed you. Questions: <a href="mailto:hello@whichparkwhen.com">hello@whichparkwhen.com</a>.</p></div></div>
+<script>(function(){var q=new URLSearchParams(location.search);var ref=q.get('ref')||q.get('client_reference_id')||'';document.getElementById('pf-source').value='stripe:'+(q.get('session_id')||'')+' ref:'+ref;if(ref){var parts=ref.split('__');if(parts[0])document.getElementById('pf-state').value=parts[0];if(parts[1])document.getElementById('pf-parks').value=parts[1].replace(/-/g,' ');}
+var f=document.getElementById('pf'),m=document.getElementById('pf-msg');f.addEventListener('submit',function(e){e.preventDefault();m.textContent='Sending…';var d={};new FormData(f).forEach(function(v,k){d[k]=v;});
+fetch('/api/partner-apply',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json();}).then(function(j){if(j.ok){f.innerHTML='<p><b>Got it — thank you.</b> Watch your inbox for the preview link.</p>';}else{m.textContent=j.error||'Something went wrong.';}}).catch(function(){m.textContent='Could not send. Email hello@whichparkwhen.com instead.';});});})();</script>"""
+page("/partners/welcome/", "Welcome, partner — Which Park When", "Post-payment listing details for Which Park When partners.", welcome_body, st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
+
 page("/partners/preview/", "Partner listing preview — Which Park When", "Preview of a local partner listing on a Which Park When park page.", preview_body.replace("__PAY__", STRIPE_FOUNDING), st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
 
 # ---------------- about / privacy / terms ----------------
