@@ -576,6 +576,19 @@ fetch('/api/partner-apply',{{method:'POST',headers:{{'content-type':'application
 </script>"""
 page("/partners/", "Partner with Which Park When — reach people planning a trip to the park next to your business", f"Local partner listings on {total_parks:,} state and national park pages. Outfitters, campgrounds, cabins, guides and restaurants: get in front of visitors at the moment they plan. From $39/month; founding partners half price for life.", partners_body, st={"slug":"florida","name":"Florida"})
 
+# partner listing preview: /partners/preview/?state=florida&park=jonathan-dickinson&name=...&kind=...&blurb=...&phone=...&url=...
+preview_body = """<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">Partner preview</div><h1 id="pv-h1">Your listing, as it will appear</h1>
+<p class="reading" style="color:var(--text-secondary)">This is how the "Near the park" box looks on the park page with your business in it. Nothing here is live until you confirm.</p></section>
+<div class="card partner" id="pv"><h2 id="pv-park">Near the park <span class="sponsored-label">Sponsored</span></h2>
+<div class="pt feat"><b id="pv-name">Your Business</b> <span class="note" id="pv-kind">What you do</span><p id="pv-blurb">Your one-line pitch goes here.</p><p class="note"><a id="pv-url" href="#" rel="sponsored noopener">Website ↗</a><span id="pv-phone"></span></p></div>
+<p class="note">Listed on <a id="pv-link" href="#">the park page</a>, its list pages and in the map planner.</p></div>
+<div class="card"><h2>Founding partner plan</h2><p><b>$19.50/month</b> (half of the $39 Local plan, for as long as you stay), no contract, cancel any month. A click report arrives on the first of each month.</p><p class="note">Questions: hello@whichparkwhen.com</p></div></div>
+<script>(function(){var q=new URLSearchParams(location.search);function g(k,d){return q.get(k)||d;}var st=g('state','florida'),pk=g('park','');var t=document.getElementById.bind(document);
+t('pv-name').textContent=g('name','Your Business');t('pv-kind').textContent=g('kind','');t('pv-blurb').textContent=g('blurb','Your one-line pitch goes here.');
+var u=g('url','');var a=t('pv-url');if(u){a.href=u;}else{a.style.display='none';}var ph=g('phone','');t('pv-phone').textContent=ph?(u?' · ':'')+ph:'';
+var pn=g('parkname',pk.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}));t('pv-park').firstChild.textContent='Near '+pn+' ';t('pv-link').href='/'+st+'/'+pk+'/';t('pv-h1').textContent=g('name','Your listing')+' on the '+pn+' page';})();</script>"""
+page("/partners/preview/", "Partner listing preview — Which Park When", "Preview of a local partner listing on a Which Park When park page.", preview_body, st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
+
 # ---------------- about / privacy / terms ----------------
 zone_rows = "".join(f"<li><b>{esc(z['label'])}:</b> {esc(z['why'])}</li>" for z in ZONES.values())
 about = f"""<div class="wrap"><section class="hero"><h1>About Which Park When</h1><div class="tagline">A planning tool built by someone trying to visit every state park in Florida — now covering all 50 states and the National Park Service.</div></section>
