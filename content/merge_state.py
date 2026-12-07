@@ -4,7 +4,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ab = sys.argv[1].lower()
 parks = {p["id"]: p for p in json.load(open(f"{ROOT}/data/states/{ab}.json"))["parks"]}
 out = []
-for f in sorted(glob.glob(f"{ROOT}/content/out/{ab}_*.json")):
+for f in sorted(glob.glob(f"{ROOT}/content/out/*.json")):
+    if os.path.basename(f).startswith("batch_"): continue
     try: out += json.load(open(f))
     except Exception as e: print("BAD FILE", f, e)
 by = {c["id"]: c for c in out if isinstance(c, dict) and "id" in c}

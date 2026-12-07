@@ -9,6 +9,12 @@ from seasons import zone_for, score, ZONES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
 master = json.load(open(f"{ROOT}/data/national/master.json"))
+OVR = {k: v for k, v in json.load(open(f"{ROOT}/data/overrides.json")).items() if not k.startswith("_")}
+for p in master:
+    o = OVR.get(p["qid"])
+    if o:
+        for k in ("state_abbr", "state", "name", "website"):
+            if k in o: p[k] = o[k]
 cities = json.load(open(f"{ROOT}/data/national/cities.json"))
 STATES = {p["state_abbr"]: p["state"] for p in master if p["state_abbr"]}
 want = set(a.upper() for a in sys.argv[1:]) or (set(STATES) - {"FL"})
@@ -84,6 +90,8 @@ for ab in sorted(want):
         text = clean_text(p); wiki = e.get("wiki_extract") or ""
         full = e.get("wiki_full") or ""
         tags = extract(p["name"], text + ("\n" + full if len(text) < 600 else ""), wiki, p.get("types"))
+        o = OVR.get(p["qid"], {})
+        tags = [t for t in tags if t not in o.get("tags_remove", [])] + [t for t in o.get("tags_add", []) if t not in tags]
         zone = zone_for(ab, p["lat"], p["lon"])
         months, notes = score(zone, tags, p["lat"])
         ov = months["overall"]; order = sorted(range(12), key=lambda i: -ov[i])

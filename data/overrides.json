@@ -1,0 +1,4 @@
+{
+  "_comment": "Per-park corrections applied in pipeline/build_states.py. Keys are Wikidata QIDs. Fields: state_abbr, state, tags_add, tags_remove, name, website.",
+  "Q14714907": {"state_abbr": "CT", "state": "Connecticut", "_why": "George Dudley Seymour State Park is in Haddam, CT; Wikidata had it under Kansas"}
+}
