@@ -67,3 +67,13 @@ Keep a sheet: business, park, date contacted, channel (in person / phone / email
 - Local partner at full price ($39/month): https://buy.stripe.com/28E8wR1TJ65j4689AD48001 (use after the founding 100)
 
 The checkout collects email and business name, so a payment tells us who to list. Build the listing from their application form or the preview link you already sent them.
+
+## How a payment flows (set up Dec 7)
+
+1. Partner pays via a Stripe link (founding $19.50/mo or local $39/mo). Checkout collects email + business name.
+2. Stripe redirects them to https://whichparkwhen.com/partners/welcome/ — a form for park, pitch, phone, website. It emails you with subject "PAID partner — listing details: <business>".
+3. Stripe emails you a successful-payment receipt (turned on in Communication preferences → Transactions and Balances).
+4. You add the business to data/partners.json (or ask Claude), push; live within the hour. Send them the park page link.
+5. Cancel/refund: Stripe dashboard → Customers.
+
+If a preview link was sent first, its "Confirm and start" button carries `client_reference_id=<state>__<park>__<name>` into Stripe, so the receipt tells you which page they bought.
