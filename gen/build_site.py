@@ -107,7 +107,7 @@ h1,h2,h3{font-family:var(--font-display);color:var(--text);margin:0 0 .4em}h1{fo
 .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}.reading{max-width:var(--container-reading)}
 header.site{background:var(--nav-bg);border-bottom:1px solid var(--rule)}header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px var(--gutter);flex-wrap:wrap;gap:10px}
 header.site nav a{margin-left:18px;font-weight:600;text-decoration:none;font-size:14px;color:var(--spruce)}header.site nav a:hover{color:var(--link-hover)}
-.hero{padding:40px 0 16px}.hero h1{font-size:clamp(34px,4.5vw,56px)}.hero .tag{font-family:var(--font-display);font-style:italic;font-weight:400;color:var(--text-secondary);font-size:21px;line-height:1.35;max-width:760px}
+.hero{padding:40px 0 16px}.hero h1{font-size:clamp(34px,4.5vw,56px)}.hero .tagline{font-family:var(--font-display);font-style:italic;font-weight:400;color:var(--text-secondary);font-size:21px;line-height:1.35;max-width:760px}
 .hero .crumbs{font-size:var(--caption-size);color:var(--text-muted);margin-bottom:6px}
 .park-hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:40px;padding:32px 0;border-bottom:1px solid var(--rule)}.park-hero.noimg{grid-template-columns:1fr}
 .park-hero__image{aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-image);background:var(--surface-muted)}.park-hero__image img{display:block;width:100%;height:100%;object-fit:cover}
@@ -144,7 +144,7 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/brand.css"><style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script>{ads_head}<script src="/assets/consent.js" defer></script><script src="/assets/wpw.js" defer></script>{extra}</head><body{bodyattr}>
-<header class="site"><div class="wrap"><a class="brand-lockup brand-lockup--compact" href="/"><span class="brand-wordmark">Which Park <em>When.</em></span><span class="brand-descriptor">The American Park Almanac</span></a><nav><a href="/{mapslug}/map/">Map</a><a href="/{slug}/">{navlabel}</a><a href="/{slug}/lists/">Lists</a><a href="/">All states</a><a href="/about/">About</a></nav></div></header>
+<header class="site"><div class="wrap"><a class="brand-lockup brand-lockup--compact" href="/"><span class="brand-wordmark">Which Park <em>When.</em></span><span class="brand-descriptor">The American Park Almanac</span></a><nav><a href="/{mapslug}/map/">Map</a><a href="{navhref}">{navlabel}</a><a href="/{slug}/lists/">Lists</a><a href="/">All states</a><a href="/about/">About</a></nav></div></header>
 """
 FOOT = """<footer class="site"><div class="wrap"><a href="/{mapslug}/map/">Map &amp; planner</a><a href="/{slug}/">{footlabel}</a><a href="/{slug}/lists/">Lists &amp; guides</a><a href="/">All states</a><a href="/about/">About &amp; data sources</a><a href="/partners/">For businesses</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><div style="margin-top:8px">Park details come from official state park sources and Wikipedia and are rechecked periodically; fees, hours and closures change — confirm on the official page before you go. Last data refresh: """ + TODAY + """. Questions or corrections: hello@whichparkwhen.com</div></div></footer></body></html>"""
 
@@ -153,10 +153,12 @@ def page(path, title, desc, body, extra="", st=None, og_image="", index=True, pa
     url = DOMAIN + path
     os.makedirs(os.path.join(SITE, path.strip("/")), exist_ok=True)
     slug = st["slug"] if st else "florida"; name = st["name"] if st else "Florida"
-    navlabel = "National parks" if slug == "national-parks" else f"{name} parks"; footlabel = "All national park sites" if slug == "national-parks" else f"All {name} state parks"
+    navlabel = "National parks" if slug == "national-parks" else f"{name} parks"; navhref = f"/{slug}/"
+    if path in ("/", "/about/", "/privacy/", "/terms/", "/partners/"): navlabel, navhref = "For businesses", "/partners/"
+    footlabel = "All national park sites" if slug == "national-parks" else f"All {name} state parks"
     ogi = f'<meta property="og:image" content="{esc(og_image)}">' if og_image else ""
     with open(os.path.join(SITE, path.strip("/"), "index.html"), "w") as f:
-        f.write(HEAD.format(title=esc(title), desc=esc(desc), url=url, css=CSS, extra=extra, adsense=ADSENSE_CLIENT, ads_head=ADS_HEAD, slug=slug, state=name, mapslug=slug, og_image=ogi, navlabel=navlabel, bodyattr=(f' data-park="{esc(park_id)}"' if park_id else ""))
+        f.write(HEAD.format(title=esc(title), desc=esc(desc), url=url, css=CSS, extra=extra, adsense=ADSENSE_CLIENT, ads_head=ADS_HEAD, slug=slug, state=name, mapslug=slug, og_image=ogi, navlabel=navlabel, navhref=navhref, bodyattr=(f' data-park="{esc(park_id)}"' if park_id else ""))
                 + body + FOOT.format(slug=slug, state=name, mapslug=slug, footlabel=footlabel))
     if index: urls.append(url)
     return url
@@ -306,7 +308,7 @@ def build_state(st):
     order = st["region_order"] or sorted(regions, key=lambda r: -len(regions[r]))
     n = len(live)
     body = f"""<div class="wrap"><section class="hero"><h1>{f"All {n} {S} {NT}" if st["abbr"] != "NP" else f"All {len(parks)} National Park Service sites"} — and when to visit each</h1>
-<div class="tag">Every park, scored month by month for comfort, bugs, crowds and what it's best at.</div>
+<div class="tagline">Every park, scored month by month for comfort, bugs, crowds and what it's best at.</div>
 <a class="cta" href="/{slug}/map/">Open the interactive map →</a><a class="cta alt" href="/{slug}/lists/">Lists: by month, activity &amp; city →</a></section>
 <div class="card"><h2>{S}, month by month</h2><ul class="plain">{''.join(f'<li><b>{MONTH_FULL[i]}:</b> {esc(MW[i])}</li>' for i in range(12))}</ul></div>
 {''.join(f'<h2 style="margin-top:28px">{esc(r)} <span class="note">({len(regions[r])} parks)</span></h2><div class="grid">{"".join(park_card(st, q) for q in sorted(regions[r], key=lambda q: q["name"]))}</div>' for r in order if r in regions)}
@@ -340,7 +342,7 @@ def build_state(st):
         if not items: return ""
         return f'<div class="card"><h2>{title}</h2>{f"<p class=note>{note}</p>" if note else ""}<p>{" · ".join(f"<a href=/{slug}/lists/{c["slug"]}/>{esc(c["h1"])}</a>" for c in items)}</p></div>'
     combos = [c for c in COLS if c["kind"]=="combo"]
-    hub = f"""<div class="wrap"><section class="hero"><h1>{S} {N1} lists &amp; guides</h1><div class="tag">Every list is built from the same data as the map, so it stays current.</div></section>
+    hub = f"""<div class="wrap"><section class="hero"><h1>{S} {N1} lists &amp; guides</h1><div class="tagline">Every list is built from the same data as the map, so it stays current.</div></section>
 {hub_group("month","Best parks by month","Ranked by that month's score; also shows the parks to avoid.")}
 {hub_group("feature","By what you want to do")}
 {hub_group("city","Near a city","Within 75 miles; nearest first.")}
@@ -399,7 +401,7 @@ summaries.sort(key=lambda s: (s["abbr"] != "NP", s["name"]))
 cards = "".join(f'<a href="/{s["slug"]}/map/"><b>{esc(s["name"])}</b><small>{str(s["n"]) + " state parks" if s["abbr"] != "NP" else "all 63 national parks + " + str(s["units"]-s["n"]) + " other NPS sites"} · best in {MONTH_FULL[m_now]}: {esc(best_now(s)[0]["name"]) if s["parks"] else "—"}</small></a>' for s in summaries)
 slug_map = {s["name"]: s["slug"] for s in summaries if s["abbr"] != "NP"}
 home_body = f"""<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">Every place has its season.</div><h1>Your next great day outside.</h1>
-<div class="tag">Find the right park for the right time of year — {total_parks:,} state parks and every national park, scored month by month, with real drive times from your door.</div></section>
+<div class="tagline">Find the right park for the right time of year — {total_parks:,} state parks and every national park, scored month by month, with real drive times from your door.</div></section>
 <div class="card engine"><form id="eng">
 <div class="g3">
 <label>Where are you starting from?<div class="row"><input id="eng-home" placeholder="City or ZIP" autocomplete="postal-code"><button type="button" id="eng-loc" title="Use my location">📍</button></div></label>
@@ -431,7 +433,7 @@ page("/", f"Which Park When — every state park and national park in the US, an
 
 # ---------------- partners ----------------
 partners_body = f"""<div class="wrap"><section class="hero"><h1>Be the local partner on the page people read before they visit the park</h1>
-<div class="tag">Every one of our {total_parks:,} park pages answers one question: when is this park worth the drive? The business listed on that page is the one they call next.</div></section>
+<div class="tagline">Every one of our {total_parks:,} park pages answers one question: when is this park worth the drive? The business listed on that page is the one they call next.</div></section>
 <div class="card"><h2>Who this is for</h2><p>Outfitters, kayak and bike rentals, guides, campgrounds and RV parks, cabins and lodges, bait shops, restaurants, breweries, gear stores — any business within a short drive of a state or national park whose customers are the people planning a visit.</p>
 <p>Our visitors arrive with intent: they have picked a park and a month and are deciding what to do there. A partner listing puts your name, a one-line pitch, your phone and your website on that park's page, on the list pages that feature it, and in the map planner.</p></div>
 <div class="card"><h2>Plans</h2>
@@ -464,7 +466,7 @@ page("/partners/", "Partner with Which Park When — reach people planning a tri
 
 # ---------------- about / privacy / terms ----------------
 zone_rows = "".join(f"<li><b>{esc(z['label'])}:</b> {esc(z['why'])}</li>" for z in ZONES.values())
-about = f"""<div class="wrap"><section class="hero"><h1>About Which Park When</h1><div class="tag">A planning tool built by someone trying to visit every state park in Florida — now covering all 50 states and the National Park Service.</div></section>
+about = f"""<div class="wrap"><section class="hero"><h1>About Which Park When</h1><div class="tagline">A planning tool built by someone trying to visit every state park in Florida — now covering all 50 states and the National Park Service.</div></section>
 <div class="card"><h2>What this is</h2><p>Official park websites tell you what a park has. They don't tell you <em>when</em> it's worth the drive. Which Park When scores every park for every month — comfort, bugs, crowds, and whether the thing the park is famous for is actually happening — and measures the drive from wherever you live. It started as a personal checklist for Florida's 175 state parks and now covers {total_parks:,} parks nationwide.</p></div>
 <div class="card"><h2>Where the data comes from</h2><ul class="plain">
 <li><b>Florida:</b> park list, boundaries, entrances, acreage and counties from the Florida Department of Environmental Protection's public GIS data; hours, fees, amenities, alerts and descriptions from each park's official page at floridastateparks.org.</li>
@@ -475,14 +477,14 @@ about = f"""<div class="wrap"><section class="hero"><h1>About Which Park When</h
 <div class="card"><h2>The climate zones</h2><ul class="plain">{zone_rows}</ul></div>
 <div class="card"><h2>Corrections</h2><p>Found something wrong or out of date? Email hello@whichparkwhen.com and it'll be fixed in the next data refresh.</p></div></div>"""
 page("/about/", "About Which Park When — data sources and how the month scores work", "How Which Park When scores every state park by month, where the park data comes from, and how drive times are computed.", about, st={"slug":"florida","name":"Florida"})
-privacy = """<div class="wrap"><section class="hero"><h1>Privacy policy</h1><div class="tag">Last updated """+TODAY+"""</div></section><div class="card">
+privacy = """<div class="wrap"><section class="hero"><h1>Privacy policy</h1><div class="tagline">Last updated """+TODAY+"""</div></section><div class="card">
 <h2>What we collect</h2><p>Which Park When does not require an account. Parks you mark as visited, your ratings, notes and your chosen home base are stored only in your own browser (localStorage) and are never sent to our servers.</p>
 <h2>Third-party services</h2><p>When you set a home base, the place name you type is sent to OpenStreetMap's Nominatim geocoder and the resulting coordinates to the OSRM routing service, to compute drive times. Map tiles load from OpenFreeMap; fonts from Google Fonts; some park photos load from Wikimedia Commons. These services receive your IP address as part of a normal web request.</p>
 <h2>Cookies, analytics and advertising</h2><p>We may use Google AdSense to show advertising. Google and its partners use cookies to serve ads based on your prior visits to this and other websites; you can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. If you choose "Essential only" in our cookie banner, ads are requested in non-personalized mode. We may use privacy-respecting analytics that do not use cookies. Third-party vendors' use of cookies is governed by their own privacy policies, including <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google's</a>.</p>
 <h2>Your choices</h2><p>You can clear everything we store by clearing your browser's site data for whichparkwhen.com. You can change your cookie choice by clearing that data, which brings the banner back.</p>
 <h2>Children</h2><p>This site is not directed at children under 13 and we do not knowingly collect information from them.</p>
 <h2>Contact</h2><p>hello@whichparkwhen.com</p></div></div>"""
-terms = """<div class="wrap"><section class="hero"><h1>Terms of use</h1><div class="tag">Last updated """+TODAY+"""</div></section><div class="card">
+terms = """<div class="wrap"><section class="hero"><h1>Terms of use</h1><div class="tagline">Last updated """+TODAY+"""</div></section><div class="card">
 <p>Which Park When is a planning aid. Park hours, fees, closures, conditions and drive times change and can be wrong here; confirm with the park before you travel. Month scores are opinions generated from climate and park data, not forecasts or guarantees. Use the site at your own risk; we are not liable for trips planned with it.</p>
 <p>Park names, official descriptions and data belong to their respective agencies. Short descriptions adapted from Wikipedia are available under CC BY-SA and linked to their source. Our original text, scores and design are © Which Park When; you may link to and quote briefly with attribution, but not republish pages wholesale.</p>
 <p>Some links may be affiliate links, meaning we may earn a commission if you book or buy through them at no extra cost to you. Sponsored listings, where present, are labeled.</p>
