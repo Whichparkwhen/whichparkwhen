@@ -247,7 +247,7 @@ function bbox(f){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; const walk=c=>{ if(typeof c
 function styleMarkers(list){
   const vis=new Set(list.map(p=>p.id));
   PARKS.forEach(p=>{ const mk=markers[p.id]; if(!mk) return; const col=S.month<0?TIER_COLOR[p.tier]:rampColor(monthScore(p,S.month)); const v=isVisited(p);
-    if(S.month>=0){ const sc=monthScore(p,S.month); mk.textContent=sc.toFixed(1); mk.classList.add("num"); mk.classList.toggle("lt",sc<3.5); } else { mk.textContent=""; mk.classList.remove("num","lt"); }
+    if(S.month>=0){ const sc=monthScore(p,S.month); mk.el.textContent=sc.toFixed(1); mk.el.classList.add("num"); mk.el.classList.toggle("lt",sc<3.5); } else { mk.el.textContent=""; mk.el.classList.remove("num","lt"); }
     mk.el.style.background=col; mk.el.style.borderColor=v?col:"#fff"; mk.el.classList.toggle("visited",v); mk.el.style.display=vis.has(p.id)?"":"none"; mk.el.classList.toggle("sel",S.sel===p.id); });
   if(S.fitPending&&map){ S.fitPending=false; if(list.length&&list.length<PARKS.length){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; list.forEach(p=>{ if(p.lon<x0)x0=p.lon; if(p.lon>x1)x1=p.lon; if(p.lat<y0)y0=p.lat; if(p.lat>y1)y1=p.lat; }); if(home){ /* keep home in view only if it's reasonably close */ } map.fitBounds([[x0-.15,y0-.15],[x1+.15,y1+.15]],{padding:40,maxZoom:10,duration:700}); } else if(list.length===PARKS.length){ map.fitBounds(OUTLINE?bbox(OUTLINE):[[-73.508114, 41.496831], [-69.937149, 42.887974]],{padding:20,duration:700}); } }
   renderLegend();
