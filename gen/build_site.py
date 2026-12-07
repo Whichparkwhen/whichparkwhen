@@ -369,7 +369,8 @@ home_body = f"""<div class="wrap"><section class="hero"><h1>Every state park and
 </div>"""
 # the root is the national landing; old links to /#slug and /?home= are forwarded to the Florida map
 redirect_js = """<script>(function(){var h=location.hash,q=location.search;if((h&&h.length>1)||/[?&]home=/.test(q)){location.replace('/florida/map/'+q+h);}document.addEventListener('DOMContentLoaded',function(){try{var s=JSON.parse(localStorage.getItem('wpw.state')||'null');if(s){var el=document.getElementById('resume');el.innerHTML='<a class="cta" href="/'+s.slug+'/map/">Back to your '+s.name+' map →</a>';}}catch(e){}});})();</script>"""
-page("/", f"Which Park When — {total_parks:,} state parks in {len(summaries)} states, and when to visit each", f"Interactive maps of every state park in {len(summaries)} states with the best month to visit each one, real drive times from your home, filters for camping, water, trails and more.", home_body, extra=redirect_js, st={"slug":"florida","name":"Florida"})
+nst = len([s for s in summaries if s["abbr"] != "NP"])
+page("/", f"Which Park When — every state park and national park in the US, and the best month to visit each", f"Interactive maps of {total_parks:,} state parks across all {nst} states plus every National Park Service site, with the best month to visit each one, real drive times from your home, and filters for camping, water, trails and more.", home_body, extra=redirect_js, st={"slug":"florida","name":"Florida"}, og_image=DOMAIN + "/assets/og-home.jpg")
 
 # ---------------- about / privacy / terms ----------------
 zone_rows = "".join(f"<li><b>{esc(z['label'])}:</b> {esc(z['why'])}</li>" for z in ZONES.values())

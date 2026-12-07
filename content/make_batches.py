@@ -15,7 +15,12 @@ def facts(p):
     t = ns["clean_text"](master_by[p["id"]]) if p["id"] in master_by else ""
     # keep sentences that carry facts; drop menu-ish fragments
     sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", t) if 40 < len(s.strip()) < 400 and s.count(" ") > 5]
-    return " ".join(sents)[:2800]
+    out = " ".join(sents)[:2800]
+    if len(out) < 300:
+        e = json.load(open(f"{ROOT}/data/national/enrich/{p['id']}.json")) if os.path.exists(f"{ROOT}/data/national/enrich/{p['id']}.json") else {}
+        full = (e.get("wiki_full") or "")
+        if full: out = (out + " " + full)[:2800].strip()
+    return out
 recs = []
 for p in d["parks"]:
     o = p["months"]["overall"]; worst = [MONTHS[i] for i in sorted(sorted(range(12), key=lambda i: o[i])[:2])]

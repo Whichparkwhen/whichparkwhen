@@ -82,7 +82,8 @@ for ab in sorted(want):
         seen.add(key)
         e = enrich.get(p["qid"]) or {}
         text = clean_text(p); wiki = e.get("wiki_extract") or ""
-        tags = extract(p["name"], text, wiki, p.get("types"))
+        full = e.get("wiki_full") or ""
+        tags = extract(p["name"], text + ("\n" + full if len(text) < 600 else ""), wiki, p.get("types"))
         zone = zone_for(ab, p["lat"], p["lon"])
         months, notes = score(zone, tags, p["lat"])
         ov = months["overall"]; order = sorted(range(12), key=lambda i: -ov[i])
