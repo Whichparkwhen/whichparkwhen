@@ -20,6 +20,14 @@ ACT_TAG = {"Hiking":"hiking","Front-Country Hiking":"hiking","Backcountry Hiking
            "Climbing":"climbing","Rock Climbing":"climbing","Hunting":"hunting","Hunting and Gathering":"hunting","Auto and ATV":"scenic drive","Scenic Driving":"scenic drive","Self-Guided Tours - Auto":"scenic drive","Off-Road Driving":"OHV",
            "Astronomy":"dark skies","Stargazing":"dark skies","Wildlife Watching":"wildlife viewing","Birdwatching":"wildlife viewing","Museum Exhibits":"museum","Living History":"historic","Picnicking":"picnicking",
            "Playground":"playground","Caving":"cave","Hot Springs":"hot springs","Beachcombing":"beach","Surfing":"beach","Lodging":"lodge","Dog Sledding":"winter sports"}
+# A "national park" is the flagship designation. Two units are oddly named: American Samoa
+# (no designation in the NPS feed) and Redwood ("National and State Parks").
+def is_national_park(r):
+    d, n = r.get("designation", ""), r.get("fullName", r.get("name", ""))
+    if "Parkway" in d or "Parkway" in n: return False
+    if "National Park" in d: return True
+    return n in ("National Park of American Samoa", "Redwood National and State Parks")
+
 def slugify(s): return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s.lower())).strip("-")
 def hav(a, b, c, d):
     p = math.pi/180; x = 0.5 - math.cos((c-a)*p)/2 + math.cos(a*p)*math.cos(c*p)*(1-math.cos((d-b)*p))/2
@@ -69,7 +77,7 @@ for r in raw:
         "experiences": [DISPLAY.get(t, t.capitalize()) for t in EXP_TAGS if t in tags], "amenities": [DISPLAY.get(t, t.capitalize()) for t in AM_TAGS if t in tags],
         "tags": tags, "zone": zone, "zone_label": ZONES[zone]["label"], "designation": r.get("designation",""), "nearest_city": nearest,
         "months": months, "best_months": best, "season_notes": notes + ([r["weatherInfo"][:300].rsplit(". ",1)[0] + "."] if r.get("weatherInfo") and len(r["weatherInfo"]) > 60 else []),
-        "straight_miles": None, "drive_miles": None, "drive_min": None, "tier": "Unknown", "counts": ("National Park" in r.get("designation","") and "Parkway" not in r.get("designation","")),
+        "straight_miles": None, "drive_miles": None, "drive_min": None, "tier": "Unknown", "counts": is_national_park(r),
         "wikipedia": "", "inception": None,
         "accessibility": {"features": [], "note": "", "url": f"https://www.nps.gov/{r['parkCode']}/planyourvisit/accessibility.htm"},
     })

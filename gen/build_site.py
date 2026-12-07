@@ -480,7 +480,7 @@ def best_now(s):
     return sorted(s["parks"], key=lambda p: -p["months"]["overall"][m])[:3]
 m_now = datetime.date.today().month - 1
 summaries.sort(key=lambda s: (s["abbr"] != "NP", s["name"]))
-cards = "".join(f'<a href="/{s["slug"]}/map/"><b>{esc(s["name"])}</b><small>{str(s["n"]) + " state parks" if s["abbr"] != "NP" else "all 63 national parks + " + str(s["units"]-s["n"]) + " other NPS sites"} · best in {MONTH_FULL[m_now]}: {esc(best_now(s)[0]["name"]) if s["parks"] else "—"}</small></a>' for s in summaries)
+cards = "".join(f'<a href="/{s["slug"]}/map/"><b>{esc(s["name"])}</b><small>{str(s["n"]) + " state parks" if s["abbr"] != "NP" else "every national park + " + str(s["units"]-s["n"]) + " other NPS sites"} · best in {MONTH_FULL[m_now]}: {esc(best_now(s)[0]["name"]) if s["parks"] else "—"}</small></a>' for s in summaries)
 slug_map = {s["name"]: s["slug"] for s in summaries if s["abbr"] != "NP"}
 # hero photo: the best-scoring national park this month that has a photo; seasonal edit: top photo parks this month across the NPS set
 nps = next(s for s in summaries if s["abbr"] == "NP")
