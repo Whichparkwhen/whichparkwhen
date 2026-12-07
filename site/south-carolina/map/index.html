@@ -106,7 +106,8 @@ footer a{color:var(--muted)}
     <div class="row"><label><input type="checkbox" id="onlyVisited"> Only visited</label></div>
     <div class="row"><label><input type="checkbox" id="hideClosed" checked> Hide closed / restricted-access</label></div>
     <h3>What matters to you</h3>
-    <div class="weights" id="weights">
+    <div class="chips" id="presets"></div>
+    <div class="weights" id="weights" style="margin-top:6px">
       <label><span>Comfort</span><input type="range" min="0" max="100" data-k="comfort"><b></b></label>
       <label><span>Few bugs</span><input type="range" min="0" max="100" data-k="bugs"><b></b></label>
       <label><span>Activity fit</span><input type="range" min="0" max="100" data-k="activity"><b></b></label>
@@ -160,11 +161,24 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.style.display="blo
 const monthScore=(p,m)=>m<0?null:p.months.overall[m];
 function trk(t,d){ try{ const base={state:STATE.abbr}; if(home&&typeof home.lat==="number"){ base.home_lat=+home.lat; base.home_lon=+home.lon; } if(S.month>=0) base.month=S.month; if(window.wpwTrack) window.wpwTrack(t,Object.assign(base,d||{})); }catch(e){} }
 const W_DEFAULT={comfort:35,bugs:25,activity:25,crowds:15};
+function whyText(p,m){ if(m<0) return ""; const c=p.months.comfort[m],b=p.months.bugs[m],cr=p.months.crowds[m],a=p.months.activity[m]; const good=[],bad=[];
+  (c>=4?good:c<=2?bad:[]).push(c>=4?"comfortable weather":"rough weather");
+  (b>=4?good:b<=2?bad:[]).push(b>=4?"few bugs":"heavy bugs");
+  (cr>=4?good:cr<=2?bad:[]).push(cr>=4?"light crowds":"peak crowds");
+  (a>=4?good:a<=2?bad:[]).push(a>=4?"what it does best is in season":"its main draw is off-season");
+  const dr=p.drive_min!=null?(p.drive_min<=90?"an easy drive":p.drive_min<=180?"a half-day drive":"a long drive")+" from "+(home?home.name.split(",")[0]:"home"):"";
+  const ov=monthScore(p,m).toFixed(1); let t=`${ov}/5 for ${MONTH_FULL[m]}`;
+  if(good.length) t+=`: ${good.join(", ")}`; if(bad.length) t+=(good.length?"; but ":": ")+bad.join(", "); if(dr) t+=(good.length||bad.length?", and ":": ")+dr; return t+".";
+}
+const PRESETS={balanced:{w:W_DEFAULT,l:"Balanced"},family:{w:{comfort:40,bugs:30,activity:15,crowds:15},l:"Family adventure"},solitude:{w:{comfort:25,bugs:20,activity:10,crowds:45},l:"Solitude"},wildlife:{w:{comfort:20,bugs:20,activity:50,crowds:10},l:"Wildlife & seasons"},exercise:{w:{comfort:50,bugs:25,activity:10,crowds:15},l:"Outdoor exercise"},photo:{w:{comfort:15,bugs:15,activity:50,crowds:20},l:"Photography"},bugsafe:{w:{comfort:30,bugs:50,activity:10,crowds:10},l:"Bug-averse"}};
 let W=Object.assign({},W_DEFAULT,ls("wpw.weights")||{});
 function applyWeights(){ const tot=W.comfort+W.bugs+W.activity+W.crowds||1; PARKS.forEach(p=>{ const m=p.months; for(let i=0;i<12;i++){ m.overall[i]=Math.round(100*(W.comfort*m.comfort[i]+W.bugs*m.bugs[i]+W.activity*m.activity[i]+W.crowds*m.crowds[i])/tot)/100; } const o=m.overall; const idx=[...Array(12).keys()].sort((a,b)=>o[b]-o[a]).slice(0,3).sort((a,b)=>a-b); p.best_months=idx.map(i=>MONTHS[i]); }); }
 function initWeights(){ const box=$("#weights"); if(!box) return; const tot=()=>W.comfort+W.bugs+W.activity+W.crowds||1; const paint=()=>box.querySelectorAll("input").forEach(r=>{ r.value=W[r.dataset.k]; r.nextElementSibling.textContent=Math.round(100*W[r.dataset.k]/tot())+"%"; });
   box.querySelectorAll("input").forEach(r=>{ r.oninput=()=>{ W[r.dataset.k]=+r.value; paint(); }; r.onchange=()=>{ try{localStorage.setItem("wpw.weights",JSON.stringify(W));}catch(e){} trk("weights",W); applyWeights(); refreshAll(); }; });
-  $("#wReset").onclick=e=>{ e.preventDefault(); W=Object.assign({},W_DEFAULT); try{localStorage.removeItem("wpw.weights");}catch(e){} paint(); applyWeights(); refreshAll(); }; paint();
+  $("#wReset").onclick=e=>{ e.preventDefault(); W=Object.assign({},W_DEFAULT); try{localStorage.removeItem("wpw.weights");}catch(e){} paint(); applyWeights(); refreshAll(); markPreset(); }; paint();
+  const pc=$("#presets"); Object.entries(PRESETS).forEach(([k,pr])=>{ const c=document.createElement("span"); c.className="chip"; c.dataset.p=k; c.textContent=pr.l; c.onclick=()=>{ W=Object.assign({},pr.w); try{ if(k==="balanced") localStorage.removeItem("wpw.weights"); else localStorage.setItem("wpw.weights",JSON.stringify(W)); }catch(e){} paint(); applyWeights(); trk("weights",Object.assign({preset:k},W)); refreshAll(); markPreset(); }; pc.appendChild(c); });
+  function markPreset(){ pc.querySelectorAll(".chip").forEach(c=>{ const pr=PRESETS[c.dataset.p].w; c.classList.toggle("on", pr.comfort===W.comfort&&pr.bugs===W.bugs&&pr.activity===W.activity&&pr.crowds===W.crowds); }); }
+  markPreset(); box.querySelectorAll("input").forEach(r=>{ const o=r.onchange; r.onchange=()=>{ o(); markPreset(); }; });
   if(JSON.stringify(W)!==JSON.stringify(W_DEFAULT)) applyWeights(); }
 const dirLink=p=>"https://www.google.com/maps/dir/?api=1"+(home?"&origin="+home.lat+","+home.lon:"")+"&destination="+p.lat+","+p.lon;
 function tierOf(min){ if(min==null) return "Unknown"; if(min<=90) return "Day trip"; if(min<=180) return "Long day / overnight"; if(min<=300) return "Weekend"; return "Road trip"; }
@@ -266,8 +280,8 @@ function cardHtml(p){
   const v=isVisited(p); const ms=S.month>=0?`<span class="badge" style="background:${rampColor(monthScore(p,S.month))};color:${monthScore(p,S.month)>=3.5?'#fff':'#222'}">${MONTHS[S.month]} ${monthScore(p,S.month).toFixed(1)}</span> `:"";
   const warn=p.tags.filter(t=>t==="CLOSED"||t==="call ahead / restricted"||t==="boat access only");
   return `<div class="card ${v?'visited':''} ${S.sel===p.id?'sel':''}" data-id="${p.id}"><div class="t"><div class="name">${v?'<span class="vis">✓</span>':''}${esc(p.name)}</div><div>${ms}<span class="badge ${TIER_CLASS[p.tier]}">${hrs(p.drive_min)}${p.estimated?"~":""}</span></div></div>
-  <div class="meta">${esc(p.region)} · ${esc(p.county)} · ${p.drive_miles??'?'} mi · ${p.fee_num==null?esc((p.fees||"").slice(0,30)):(p.fee_num===0?'Free':'$'+p.fee_num)}</div>
-  <div class="tags">${warn.map(t=>`<span class="tag warn">${t}</span>`).join("")}${p.tags.filter(t=>!warn.includes(t)).slice(0,7).map(t=>`<span class="tag">${t}</span>`).join("")}</div>${strip(p)}<div class="meta" style="margin-top:3px">Best: ${p.best_months.join(", ")}</div></div>`;
+  <div class="meta">${esc(p.region)}${p.county?" · "+esc(p.county):""} · ${p.drive_miles??'?'} mi · ${p.fee_num==null?esc((p.fees||"").slice(0,30)):(p.fee_num===0?'Free':'$'+p.fee_num)}</div>
+  <div class="tags">${warn.map(t=>`<span class="tag warn">${t}</span>`).join("")}${p.tags.filter(t=>!warn.includes(t)).slice(0,7).map(t=>`<span class="tag">${t}</span>`).join("")}</div>${strip(p)}<div class="meta" style="margin-top:3px">${S.month>=0?esc(whyText(p,S.month).replace(/^[\d.]+\/5 for \w+: ?/,"")):"Best: "+p.best_months.join(", ")}</div></div>`;
 }
 function renderList(list){
   const el=$("#list");
@@ -290,7 +304,7 @@ function renderDetail(p){
     <div class="btns">${p.url?`<a class="btn primary" href="${p.url}" target="_blank" rel="noopener">Official park page ↗</a>`:""}<a class="btn" data-dir="${p.id}" href="${dirLink(p)}" target="_blank" rel="noopener">Directions ↗</a><a class="btn" href="/${STATE.slug}/${p.slug}/">Full guide</a></div>
     <div class="kv"><b>Hours</b><span>${esc(p.hours)||"—"}</span><b>Fees</b><span>${esc(p.fees)||"—"}</span><b>Address</b><span>${esc(p.address)}</span><b>Size</b><span>${Math.round(p.acres).toLocaleString()} acres</span><b>Access</b><span>${esc(p.access)}</span></div>
     <div class="sec">${p.why_go?p.intro.split("\n\n").map(x=>`<p style="margin:0 0 8px;line-height:1.5">${esc(x)}</p>`).join(""):`<p style="margin:0;line-height:1.5">${esc(p.intro)}…</p>`}${p.why_go&&p.why_go.length?`<h4 style="margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Why go</h4><ul class="notes-list">${p.why_go.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}${p.good_to_know&&p.good_to_know.length?`<h4 style="margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Good to know</h4><ul class="notes-list">${p.good_to_know.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}</div>
-    <div class="sec"><h4>When to go</h4>${heat(p)}<div class="note" style="margin-top:6px">Best months: <b>${p.best_months.join(", ")}</b>. Scores blend comfort (35%), bugs (25%), activity fit (25%) and crowds (15%) — rules of thumb, not forecasts.</div>${p.season_notes.length?`<ul class="notes-list" style="margin-top:6px">${p.season_notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</div>
+    <div class="sec"><h4>When to go</h4>${S.month>=0?`<p style="margin:0 0 8px;line-height:1.5"><b>${esc(whyText(p,S.month))}</b></p>`:""}${heat(p)}<div class="note" style="margin-top:6px">Best months: <b>${p.best_months.join(", ")}</b>. Scores blend comfort (35%), bugs (25%), activity fit (25%) and crowds (15%) — rules of thumb, not forecasts.</div>${p.season_notes.length?`<ul class="notes-list" style="margin-top:6px">${p.season_notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</div>
     <div class="ad" id="ad-detail">ad</div>
     <div class="sec"><h4>Experiences</h4><div class="tags">${p.experiences.map(t=>`<span class="tag">${esc(t)}</span>`).join("")||"<span class='note'>Not listed</span>"}</div></div>
     <div class="sec"><h4>Amenities</h4><div class="tags">${p.amenities.map(t=>`<span class="tag">${esc(t)}</span>`).join("")||"<span class='note'>Not listed</span>"}</div></div>
