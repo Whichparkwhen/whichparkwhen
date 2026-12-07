@@ -1,0 +1,896 @@
+[
+ {
+  "id": "nps-gaar",
+  "field": "meta_description",
+  "text": "Gates of the Arctic National Park & Preserve: best in May, August and September. Roadless wilderness; bugs peak June-July and winter is brutal.",
+  "new": "Gates of the Arctic National Park & Preserve: best in May, August and September. Roadless wilderness in the Brooks Range."
+ },
+ {
+  "id": "nps-jeff",
+  "field": "summary",
+  "text": "January and February are the worst, with mean temperatures around 29 to 34 degrees, and some facilities close in winter.",
+  "new": "January and February are cold, with mean temperatures around 29 to 34 degrees and some facilities closed for winter; dress in layers and check hours first."
+ },
+ {
+  "id": "nps-gate",
+  "field": "summary",
+  "text": "January and February are the worst: the park has four distinct seasons, cold sets in, and many facilities and some roads close for winter.",
+  "new": "January and February are the cold months, with four distinct seasons and some facilities and roads closed for winter; check ahead and dress warmly."
+ },
+ {
+  "id": "nps-gari",
+  "field": "summary",
+  "text": "January and February are the worst months, with cold and closures; many facilities and some roads shut in winter.",
+  "new": "January and February are cold and quiet, with some facilities and roads closed for winter; check ahead and you will likely have the place to yourself."
+ },
+ {
+  "id": "nps-gero",
+  "field": "summary",
+  "text": "January and February score worst, and some facilities close in winter.",
+  "new": "January and February are quiet, with some facilities closed for winter; check hours first and expect space to yourself."
+ },
+ {
+  "id": "nps-gewa",
+  "field": "summary",
+  "text": "July and August are the worst months: very warm and humid, with comfort and bug scores at the bottom.",
+  "new": "July and August are very warm and humid, with the highest bug counts; go early in the day and carry repellent."
+ },
+ {
+  "id": "nps-gewa",
+  "field": "headline",
+  "text": "Washington's birthplace farm; skip the humid summer",
+  "new": "Washington's birthplace farm; best outside the humid summer"
+ },
+ {
+  "id": "nps-gwca",
+  "field": "summary",
+  "text": "January and February are the worst months for comfort, and some facilities close in winter.",
+  "new": "January and February are cold, and some facilities close in winter; layers help, and the quiet is part of the appeal."
+ },
+ {
+  "id": "nps-gwmp",
+  "field": "summary",
+  "text": "Summers are hot and humid, with highs often above 90 degrees and scattered afternoon thunderstorms, so July and August are the worst months.",
+  "new": "Summers are hot and humid, with highs often above 90 degrees and scattered afternoon thunderstorms in July and August; go early and bring water."
+ },
+ {
+  "id": "nps-gett",
+  "field": "summary",
+  "text": "January and February are the worst, with cold weather, and some facilities and roads close in winter.",
+  "new": "January and February are cold, and some facilities and roads close in winter; check ahead and dress warmly."
+ },
+ {
+  "id": "nps-gicl",
+  "field": "summary",
+  "text": "July and August are the worst: summers hover near 90 and can approach 100, and afternoon thunderstorms are common into early fall.",
+  "new": "July and August run near 90 and can approach 100, with afternoon thunderstorms common into early fall; go early and plan for shade."
+ },
+ {
+  "id": "nps-glba",
+  "field": "summary",
+  "text": "Comfort peaks from June through August, with summer temperatures averaging 50 to 60 degrees, but June and July carry the worst bugs and the biggest crowds.",
+  "new": "Comfort peaks from June through August, with summer temperatures averaging 50 to 60 degrees, though June and July bring the heaviest bugs and biggest crowds; bring repellent and book early."
+ },
+ {
+  "id": "nps-glba",
+  "field": "summary",
+  "text": "October and November are the worst months, with cold, low comfort and fewer services.",
+  "new": "October and November are cold with fewer services; pack warm layers and confirm what is open."
+ },
+ {
+  "id": "nps-glba",
+  "field": "meta_description",
+  "text": "Glacier Bay National Park & Preserve, Alaska: best May, August and September. Summer is mild and rainy; October and November are the worst.",
+  "new": "Glacier Bay National Park & Preserve, Alaska: best May, August and September. Summer is mild and rainy."
+ },
+ {
+  "id": "nps-glac",
+  "field": "summary",
+  "text": "April and November are the worst months, caught between seasons.",
+  "new": "April and November are between seasons; check road and facility status, and bring layers for changeable weather."
+ },
+ {
+  "id": "nps-glac",
+  "field": "meta_description",
+  "text": "Glacier National Park, Montana: best in September, plus January and February for winter sports. April and November are the worst months.",
+  "new": "Glacier National Park, Montana: best in September, plus January and February for winter sports."
+ },
+ {
+  "id": "nps-glec",
+  "field": "summary",
+  "text": "July and August are the worst, with hot and humid conditions and the heaviest bugs.",
+  "new": "July and August are hot and humid with the heaviest bugs; go early and carry repellent."
+ },
+ {
+  "id": "nps-glde",
+  "field": "summary",
+  "text": "January and February are the worst months, and some facilities close in winter.",
+  "new": "January and February are cold, and some facilities close in winter; layers help and the park is quiet."
+ },
+ {
+  "id": "nps-goga",
+  "field": "summary",
+  "text": "Bugs stay low all year, which makes the timing easy: aim for spring or fall to avoid the crowds.",
+  "new": "Bugs stay low all year, which makes the timing easy: spring or fall brings the lightest crowds."
+ },
+ {
+  "id": "nps-gosp",
+  "field": "summary",
+  "text": "January and February are the worst months, and many facilities and some roads close in winter.",
+  "new": "January and February are cold, and many facilities and some roads close in winter; check ahead and enjoy the quiet."
+ },
+ {
+  "id": "nps-gois",
+  "field": "summary",
+  "text": "January and February are the worst months, and many facilities close in winter.",
+  "new": "January and February are cold, and many facilities close in winter; check ahead and dress warmly."
+ },
+ {
+  "id": "nps-grca",
+  "field": "summary",
+  "text": "July and August score worst, and crowds peak then.",
+  "new": "July and August are the busiest and hottest months, with crowds at their peak; go at sunrise or head for the inner canyon early."
+ },
+ {
+  "id": "nps-para",
+  "field": "summary",
+  "text": "July and August score worst for heat.",
+  "new": "July and August are hot; hike at first light and carry plenty of water."
+ },
+ {
+  "id": "nps-grte",
+  "field": "summary",
+  "text": "November is the worst month.",
+  "new": "November is the quietest month, between seasons; check road status and bring layers."
+ },
+ {
+  "id": "nps-grte",
+  "field": "summary",
+  "text": "Bugs are worst in June and July.",
+  "new": "Bugs peak in June and July; repellent makes it workable."
+ },
+ {
+  "id": "nps-grte",
+  "field": "meta_description",
+  "text": "Grand Teton National Park, Wyoming: best in September, January and February. November is the worst month; snow is possible year-round.",
+  "new": "Grand Teton National Park, Wyoming: best in September, January and February. Snow is possible year-round."
+ },
+ {
+  "id": "nps-grko",
+  "field": "summary",
+  "text": "January and February are the worst months, and many facilities and some roads close in winter.",
+  "new": "January and February are cold, and many facilities and some roads close in winter; check ahead and layer up."
+ },
+ {
+  "id": "nps-grba",
+  "field": "meta_description",
+  "text": "Great Basin National Park: best Jan-Mar for winter quiet and Sep-Oct for stars. Skip July and August heat. Bristlecone pines, cave and dark skies.",
+  "new": "Great Basin National Park: best Jan-Mar for winter quiet and Sep-Oct for stars. Bristlecone pines, cave and dark skies."
+ },
+ {
+  "id": "nps-greg",
+  "field": "summary",
+  "text": "June is the worst month for biting insects and July and August are the busiest, so go on a weekday if you must go then.",
+  "new": "June brings biting insects and July and August are the busiest; go on a weekday if you come then."
+ },
+ {
+  "id": "nps-greg",
+  "field": "meta_description",
+  "text": "Great Egg Harbor River in New Jersey: best Aug-Oct for paddling, fall color and fewer bugs. Skip the cold, closed-up Jan-Feb. Birding and tubing.",
+  "new": "Great Egg Harbor River in New Jersey: best Aug-Oct for paddling, fall color and fewer bugs. Birding and tubing."
+ },
+ {
+  "id": "nps-grfa",
+  "field": "summary",
+  "text": "Summer is the one to skip.",
+  "new": "Summer is the hot, buggy season; early mornings and repellent help."
+ },
+ {
+  "id": "nps-grfa",
+  "field": "summary",
+  "text": "July and August are hot and humid, with days in the mid-90s not unusual, and insects are at their worst.",
+  "new": "July and August are hot and humid, with days in the mid-90s not unusual and insects at their peak; go early and carry repellent."
+ },
+ {
+  "id": "nps-grfa",
+  "field": "meta_description",
+  "text": "Great Falls Park, Virginia: best in March, October and November for strong falls and fall color. Skip the hot, buggy July and August.",
+  "new": "Great Falls Park, Virginia: best in March, October and November for strong falls and fall color."
+ },
+ {
+  "id": "nps-grsa",
+  "field": "meta_description",
+  "text": "Great Sand Dunes National Park, Colorado: best in September, with winter and summer also good. Skip cold, unsettled April and November. Dark skies.",
+  "new": "Great Sand Dunes National Park, Colorado: best in September, with winter and summer also good. Dark skies."
+ },
+ {
+  "id": "nps-grsm",
+  "field": "summary",
+  "text": "July and August are the ones to skip: hot, humid and buggy, with the lowest overall scores.",
+  "new": "July and August are hot, humid and buggy; go at first light and carry repellent."
+ },
+ {
+  "id": "nps-grsm",
+  "field": "meta_description",
+  "text": "Great Smoky Mountains National Park: best in October and November for fall color, or February for quiet. Skip the hot, buggy July and August.",
+  "new": "Great Smoky Mountains National Park: best in October and November for fall color, or February for quiet."
+ },
+ {
+  "id": "nps-grsp",
+  "field": "summary",
+  "text": "Summer is the weak season: July and August are hot, humid and buggy, which makes a long ride miserable.",
+  "new": "Summer is the hot season: July and August are humid and buggy, so start early and bring repellent for a long ride."
+ },
+ {
+  "id": "nps-grsp",
+  "field": "meta_description",
+  "text": "Green Springs historic district, Virginia: best in Feb, Nov and Dec for cool, bug-free drives. Skip hot, humid July and August. Private farms.",
+  "new": "Green Springs historic district, Virginia: best in Feb, Nov and Dec for cool, bug-free drives. Private farms."
+ },
+ {
+  "id": "nps-gree",
+  "field": "meta_description",
+  "text": "Greenbelt Park, Maryland: best in October, November and February for cool, bug-free camping near DC. Skip hot, humid July and August.",
+  "new": "Greenbelt Park, Maryland: best in October, November and February for cool, bug-free camping near DC."
+ },
+ {
+  "id": "nps-gumo",
+  "field": "meta_description",
+  "text": "Guadalupe Mountains National Park, Texas: best Jan, Mar and Apr for hiking and wildflowers. Skip the 100-degree days of July and August. Wind year-round.",
+  "new": "Guadalupe Mountains National Park, Texas: best Jan, Mar and Apr for hiking and wildflowers. Wind year-round."
+ },
+ {
+  "id": "nps-guco",
+  "field": "summary",
+  "text": "Summers are warm to hot and humid with the occasional thunderstorm, and July and August score lowest, with bugs at their worst.",
+  "new": "Summers are warm to hot and humid with the occasional thunderstorm, and July and August bring the heaviest bugs; carry repellent and go early."
+ },
+ {
+  "id": "nps-guco",
+  "field": "meta_description",
+  "text": "Guilford Courthouse National Military Park, NC: best in Oct, Nov and Feb for mild walks. Skip humid, buggy July and August. Revolutionary War site.",
+  "new": "Guilford Courthouse National Military Park, NC: best in Oct, Nov and Feb for mild walks. Revolutionary War site."
+ },
+ {
+  "id": "nps-guis",
+  "field": "meta_description",
+  "text": "Gulf Islands National Seashore, Florida: best Dec-Mar for mild weather and few bugs; swimming May-Sep. Skip July and August heat.",
+  "new": "Gulf Islands National Seashore, Florida: best Dec-Mar for mild weather and few bugs; swimming May-Sep."
+ },
+ {
+  "id": "nps-hafo",
+  "field": "meta_description",
+  "text": "Hagerman Fossil Beds National Monument, Idaho: best Aug-Oct for mild days and open facilities. Skip the cold, closed-up Jan and Feb.",
+  "new": "Hagerman Fossil Beds National Monument, Idaho: best Aug-Oct for mild days and open facilities."
+ },
+ {
+  "id": "nps-hale",
+  "field": "summary",
+  "text": "Winter and late June to July are the crowded periods, so book camping early and avoid those weeks if you can.",
+  "new": "Winter and late June to July are the crowded periods, so book camping early and aim for other weeks if your dates are flexible."
+ },
+ {
+  "id": "nps-hale",
+  "field": "meta_description",
+  "text": "Haleakala National Park, Hawaii: best Mar, Apr and Oct for mild days and lighter crowds. Skip busy, wetter June and July. Summit to rain forest.",
+  "new": "Haleakala National Park, Hawaii: best Mar, Apr and Oct for mild days and lighter crowds. Summit to rain forest."
+ },
+ {
+  "id": "nps-hamp",
+  "field": "meta_description",
+  "text": "Hampton National Historic Site, Maryland: best Oct, Nov and Feb for mild walks. Skip hot, humid July and August. Check hours in bad weather.",
+  "new": "Hampton National Historic Site, Maryland: best Oct, Nov and Feb for mild walks. Check hours in bad weather."
+ },
+ {
+  "id": "nps-haha",
+  "field": "meta_description",
+  "text": "Harmony Hall, Maryland: 18th-century Potomac estate, best in Feb, Nov and Dec. Skip hot, humid July and August with afternoon storms.",
+  "new": "Harmony Hall, Maryland: 18th-century Potomac estate, best in Feb, Nov and Dec."
+ },
+ {
+  "id": "nps-hafe",
+  "field": "meta_description",
+  "text": "Harpers Ferry National Historical Park, WV: best Sep-Nov for fall color and trails. Skip cold, closed-up Jan and Feb. Rivers and Civil War history.",
+  "new": "Harpers Ferry National Historical Park, WV: best Sep-Nov for fall color and trails. Rivers and Civil War history."
+ },
+ {
+  "id": "nps-hart",
+  "field": "meta_description",
+  "text": "Harriet Tubman National Historical Park, New York: best in March, September and October. Skip cold Jan and Feb. Check hours before you go.",
+  "new": "Harriet Tubman National Historical Park, New York: best in March, September and October. Check hours before you go."
+ },
+ {
+  "id": "nps-hatu",
+  "field": "meta_description",
+  "text": "Harriet Tubman Underground Railroad NHP, Maryland: best in Feb, Nov and Dec. Skip hot, humid July and August. Check hours before you go.",
+  "new": "Harriet Tubman Underground Railroad NHP, Maryland: best in Feb, Nov and Dec. Check hours before you go."
+ },
+ {
+  "id": "nps-hstr",
+  "field": "meta_description",
+  "text": "Harry S Truman National Historic Site, Missouri: best in March, September and October. Skip cold Jan and Feb and humid summer heat.",
+  "new": "Harry S Truman National Historic Site, Missouri: best in March, September and October."
+ },
+ {
+  "id": "nps-havo",
+  "field": "meta_description",
+  "text": "Hawaii Volcanoes National Park: best Mar, Apr and Oct for comfortable weather and lighter crowds. Skip busy June and July. Pack rain gear.",
+  "new": "Hawaii Volcanoes National Park: best Mar, Apr and Oct for comfortable weather and lighter crowds. Pack rain gear."
+ },
+ {
+  "id": "nps-heho",
+  "field": "meta_description",
+  "text": "Herbert Hoover National Historic Site, Iowa: best Sep-Nov for mild days and fall color. Skip cold, snowy Jan and Feb. Presidential birthplace.",
+  "new": "Herbert Hoover National Historic Site, Iowa: best Sep-Nov for mild days and fall color. Presidential birthplace."
+ },
+ {
+  "id": "nps-jame",
+  "field": "meta_description",
+  "text": "Historic Jamestowne, Virginia: best Feb, Nov and Dec for comfortable visits. Skip hot, humid July and August. Site of the 1607 settlement.",
+  "new": "Historic Jamestowne, Virginia: best Feb, Nov and Dec for comfortable visits. Site of the 1607 settlement."
+ },
+ {
+  "id": "nps-hofr",
+  "field": "meta_description",
+  "text": "FDR Home National Historic Site, New York: best Sep-Nov, with peak leaves in mid-October. Skip cold Jan and Feb. Homes, library and gardens.",
+  "new": "FDR Home National Historic Site, New York: best Sep-Nov, with peak leaves in mid-October. Homes, library and gardens."
+ },
+ {
+  "id": "nps-home",
+  "field": "meta_description",
+  "text": "Homestead National Historical Park, Nebraska: best in June, September and October. Skip cold Jan and Feb. Homestead Act history and prairie walks.",
+  "new": "Homestead National Historical Park, Nebraska: best in June, September and October. Homestead Act history and prairie walks."
+ },
+ {
+  "id": "nps-hocu",
+  "field": "summary",
+  "text": "Summer is warm and humid, around 75 degrees on average, with the worst of the insects in June.",
+  "new": "Summer is warm and humid, around 75 degrees on average, with the heaviest insects in June; bring repellent."
+ },
+ {
+  "id": "nps-hocu",
+  "field": "summary",
+  "text": "January and February are the ones to skip: average temperatures sit near 30 degrees, and some facilities and roads close in winter.",
+  "new": "January and February are cold, with average temperatures near 30 degrees and some facilities and roads closed for winter; dress warmly and check ahead."
+ },
+ {
+  "id": "nps-hocu",
+  "field": "meta_description",
+  "text": "Hopewell Culture National Historical Park in Ohio: ancient earthworks, best visited in March, September and October. Skip the cold of January and February.",
+  "new": "Hopewell Culture National Historical Park in Ohio: ancient earthworks, best visited in March, September and October."
+ },
+ {
+  "id": "nps-hofu",
+  "field": "summary",
+  "text": "May and June rate worst: it turns humid, bugs build, and rain of 3 to 5 inches a month is typical in spring through autumn.",
+  "new": "May and June turn humid as bugs build, and rain of 3 to 5 inches a month is typical in spring through autumn; bring repellent and a rain jacket."
+ },
+ {
+  "id": "nps-hofu",
+  "field": "meta_description",
+  "text": "Hopewell Furnace National Historic Site, Pennsylvania: best in September, October and January for fall color and winter sports. Avoid humid May and June.",
+  "new": "Hopewell Furnace National Historic Site, Pennsylvania: best in September, October and January for fall color and winter sports."
+ },
+ {
+  "id": "nps-hobe",
+  "field": "summary",
+  "text": "July and August are the ones to skip: summers here can be extremely hot and humid, and the bugs are at their worst.",
+  "new": "July and August can be extremely hot and humid with the bugs at their peak; go early and carry repellent."
+ },
+ {
+  "id": "nps-hobe",
+  "field": "meta_description",
+  "text": "Horseshoe Bend National Military Park, Alabama: visit November to February for cool weather and few bugs. Skip July and August heat.",
+  "new": "Horseshoe Bend National Military Park, Alabama: visit November to February for cool weather and few bugs."
+ },
+ {
+  "id": "nps-hosp",
+  "field": "summary",
+  "text": "July and August are the worst.",
+  "new": "July and August are the hottest months; go early and carry water."
+ },
+ {
+  "id": "nps-hosp",
+  "field": "meta_description",
+  "text": "Hot Springs National Park, Arkansas: best in November, December and February when thermal soaking suits the weather. Avoid hot, humid July and August.",
+  "new": "Hot Springs National Park, Arkansas: best in November, December and February when thermal soaking suits the weather."
+ },
+ {
+  "id": "nps-hove",
+  "field": "summary",
+  "text": "July and August are the ones to skip.",
+  "new": "July and August are hot; go early in the day and carry water."
+ },
+ {
+  "id": "nps-hove",
+  "field": "meta_description",
+  "text": "Hovenweep National Monument, Colorado: visit in March, April or October for comfortable hiking among ancient towers. Skip the heat of July and August.",
+  "new": "Hovenweep National Monument, Colorado: visit in March, April or October for comfortable hiking among ancient towers."
+ },
+ {
+  "id": "nps-hutr",
+  "field": "summary",
+  "text": "July and August are the ones to skip.",
+  "new": "July and August are hot; go early in the day and carry water."
+ },
+ {
+  "id": "nps-hutr",
+  "field": "meta_description",
+  "text": "Hubbell Trading Post National Historic Site, Arizona: best in April, October and November. Avoid summer heat and storms in July and August.",
+  "new": "Hubbell Trading Post National Historic Site, Arizona: best in April, October and November."
+ },
+ {
+  "id": "nps-iafl",
+  "field": "summary",
+  "text": "Winter is the time to skip: January and February are cold, and many facilities and some roads close.",
+  "new": "Winter is the quiet season: January and February are cold, and many facilities and some roads close, so check ahead and dress warmly."
+ },
+ {
+  "id": "nps-iatr",
+  "field": "summary",
+  "text": "May and June are the months to skip.",
+  "new": "May and June are the buggy months; repellent and a head net make it workable."
+ },
+ {
+  "id": "nps-iatr",
+  "field": "meta_description",
+  "text": "Ice Age National Scenic Trail, Wisconsin: best in September, October and January. Skip buggy May and June on this 1,200-mile footpath.",
+  "new": "Ice Age National Scenic Trail, Wisconsin: best in September, October and January on this 1,200-mile footpath."
+ },
+ {
+  "id": "nps-indu",
+  "field": "summary",
+  "text": "April and May are the months to skip, with cool, raw weather and rising bugs.",
+  "new": "April and May bring cool, raw weather and rising bugs; pack layers and repellent."
+ },
+ {
+  "id": "nps-indu",
+  "field": "meta_description",
+  "text": "Indiana Dunes National Park: best in September, October and January, with summer for swimming. Skip raw, buggy April and May.",
+  "new": "Indiana Dunes National Park: best in September, October and January, with summer for swimming."
+ },
+ {
+  "id": "nps-isro",
+  "field": "summary",
+  "text": "Winter is the time to skip.",
+  "new": "Winter is the quiet season, cold with limited services; check ahead and layer up."
+ },
+ {
+  "id": "nps-jela",
+  "field": "summary",
+  "text": "July and August are the months to skip.",
+  "new": "July and August are hot and humid; go early and carry repellent."
+ },
+ {
+  "id": "nps-jela",
+  "field": "summary",
+  "text": "Humidity in summer can reach 90 percent, making temperatures feel 10 to 20 degrees hotter than the reading, and mosquitoes are at their worst.",
+  "new": "Summer humidity can reach 90 percent, making temperatures feel 10 to 20 degrees hotter than the reading, and mosquitoes are at their peak; go early and bring repellent."
+ },
+ {
+  "id": "nps-jela",
+  "field": "meta_description",
+  "text": "Jean Lafitte National Historical Park and Preserve, Louisiana: best from November to February. Skip hot, buggy July and August.",
+  "new": "Jean Lafitte National Historical Park and Preserve, Louisiana: best from November to February."
+ },
+ {
+  "id": "nps-jica",
+  "field": "summary",
+  "text": "July and August are the months to skip.",
+  "new": "July and August are hot and humid; go early in the day and carry water."
+ },
+ {
+  "id": "nps-jica",
+  "field": "meta_description",
+  "text": "Jimmy Carter National Historical Park, Georgia: best in November, December and February. Avoid hot, stormy July and August.",
+  "new": "Jimmy Carter National Historical Park, Georgia: best in November, December and February."
+ },
+ {
+  "id": "nps-joda",
+  "field": "summary",
+  "text": "January and February are the months to skip: they are cold, and many facilities and some roads close in winter.",
+  "new": "January and February are cold, and many facilities and some roads close in winter; check ahead and dress warmly."
+ },
+ {
+  "id": "nps-joda",
+  "field": "meta_description",
+  "text": "John Day Fossil Beds National Monument, Oregon: best in August, September and October. Skip January and February, when roads and facilities close.",
+  "new": "John Day Fossil Beds National Monument, Oregon: best in August, September and October when roads and facilities are open."
+ },
+ {
+  "id": "nps-jomu",
+  "field": "summary",
+  "text": "The Mediterranean climate means hot, dry summers, with temperatures from near 60 to near 100, so July and August are the months to skip.",
+  "new": "The Mediterranean climate brings hot, dry summers, with temperatures from near 60 to near 100; in July and August go in the morning and carry water."
+ },
+ {
+  "id": "nps-jomu",
+  "field": "meta_description",
+  "text": "John Muir National Historic Site, California: best in March, April and October. Skip the hot, dry July and August.",
+  "new": "John Muir National Historic Site, California: best in March, April and October."
+ },
+ {
+  "id": "nps-jofl",
+  "field": "summary",
+  "text": "Winters are cold and severe, and January and February are the months to skip, since many facilities and some roads close.",
+  "new": "Winters are cold and severe, and in January and February many facilities and some roads close; check ahead and dress warmly."
+ },
+ {
+  "id": "nps-jofl",
+  "field": "meta_description",
+  "text": "Johnstown Flood National Memorial, Pennsylvania: best in September, October and November. Winters are severe, so skip January and February.",
+  "new": "Johnstown Flood National Memorial, Pennsylvania: best in September, October and November, when winters ease off."
+ },
+ {
+  "id": "nps-jotr",
+  "field": "summary",
+  "text": "June through September are the months to skip: comfort scores sink to 1 in summer, and the heat is serious for any hiking.",
+  "new": "June through September is the hot season, with comfort scores down to 1 and serious heat for hiking; go at dawn, carry plenty of water, and keep hikes short."
+ },
+ {
+  "id": "nps-juba",
+  "field": "summary",
+  "text": "July and August are the months to skip: summer heat in the desert Southwest is hard on anyone outdoors.",
+  "new": "July and August bring desert Southwest heat that is hard on anyone outdoors; go at first light and carry plenty of water."
+ },
+ {
+  "id": "nps-juba",
+  "field": "meta_description",
+  "text": "Juan Bautista de Anza National Historic Trail: best January to April and October in the Southwest. Skip the heat of July and August.",
+  "new": "Juan Bautista de Anza National Historic Trail: best January to April and October in the Southwest."
+ },
+ {
+  "id": "nps-kaho",
+  "field": "meta_description",
+  "text": "Kaloko-Honokohau National Historical Park, Hawaii: best in March, April and October. Skip June and July for the hottest, brightest days.",
+  "new": "Kaloko-Honokohau National Historical Park, Hawaii: best in March, April and October for milder days."
+ },
+ {
+  "id": "nps-kaww",
+  "field": "summary",
+  "text": "June and July are the months to skip.",
+  "new": "June and July are buggy; repellent and a head net make it workable."
+ },
+ {
+  "id": "nps-kaww",
+  "field": "meta_description",
+  "text": "Katahdin Woods and Waters National Monument, Maine: best in September, October and January. Skip buggy June and July in the north woods.",
+  "new": "Katahdin Woods and Waters National Monument, Maine: best in September, October and January in the north woods."
+ },
+ {
+  "id": "nps-katm",
+  "field": "summary",
+  "text": "The comfort scores peak from June to August, when it is warmest, but that is also when mosquitoes and other bugs are at their worst and crowds are thickest.",
+  "new": "Comfort scores peak from June to August, when it is warmest, though mosquitoes and other bugs are at their peak and crowds are thickest; bring a head net and book early."
+ },
+ {
+  "id": "nps-keaq",
+  "field": "summary",
+  "text": "July and August are the ones to skip: June through September is warm and humid, highs often hit the 80s or low 90s, and afternoon thunderstorms build on humid days.",
+  "new": "July and August are warm and humid, with highs often in the 80s or low 90s and afternoon thunderstorms on humid days; go early and plan for shade."
+ },
+ {
+  "id": "nps-keaq",
+  "field": "summary",
+  "text": "Summer also brings the worst of the bugs.",
+  "new": "Summer also brings the heaviest bugs; carry repellent."
+ },
+ {
+  "id": "nps-keaq",
+  "field": "meta_description",
+  "text": "Kenilworth Park & Aquatic Gardens in DC: best in October and November, with fall color and cool air. Skip July and August heat, humidity and bugs.",
+  "new": "Kenilworth Park & Aquatic Gardens in DC: best in October and November, with fall color and cool air."
+ },
+ {
+  "id": "nps-kemo",
+  "field": "summary",
+  "text": "July and August are the ones to avoid, since this area gets the same hot summers as Atlanta and humid heat makes hiking miserable.",
+  "new": "July and August bring the same hot summers as Atlanta, with humid heat on the trails; hike at first light and carry plenty of water."
+ },
+ {
+  "id": "nps-kemo",
+  "field": "meta_description",
+  "text": "Kennesaw Mountain National Battlefield Park: best in November, December and February for mild hiking. Avoid humid July and August heat. Entry is $5.",
+  "new": "Kennesaw Mountain National Battlefield Park: best in November, December and February for mild hiking. Entry is $5."
+ },
+ {
+  "id": "nps-kewe",
+  "field": "summary",
+  "text": "January and February are the worst: cold, with many facilities and some roads closed for winter.",
+  "new": "January and February are cold, with many facilities and some roads closed for winter; check ahead and dress warmly."
+ },
+ {
+  "id": "nps-kimo",
+  "field": "summary",
+  "text": "Summers are very hot and humid, and July and August score lowest, so skip them if you can.",
+  "new": "Summers are very hot and humid, and July and August score lowest; go early and carry water."
+ },
+ {
+  "id": "nps-kimo",
+  "field": "meta_description",
+  "text": "Kings Mountain National Military Park in South Carolina: best in November, December and February. Skip the very hot, humid days of July and August.",
+  "new": "Kings Mountain National Military Park in South Carolina: best in November, December and February."
+ },
+ {
+  "id": "nps-klgo",
+  "field": "summary",
+  "text": "January and February are the ones to skip: many facilities and some roads close in winter, and it is cold and dark.",
+  "new": "January and February are cold and dark, and many facilities and some roads close in winter; check ahead and layer up."
+ },
+ {
+  "id": "nps-knri",
+  "field": "summary",
+  "text": "January and February are the months to avoid.",
+  "new": "January and February are the quietest months; check ahead and dress warmly."
+ },
+ {
+  "id": "nps-kova",
+  "field": "summary",
+  "text": "Bugs are worst in June and July.",
+  "new": "Bugs peak in June and July; repellent helps."
+ },
+ {
+  "id": "nps-kowa",
+  "field": "summary",
+  "text": "July and August are the months to skip, since Washington's humidity makes summer feel hotter and winter feel colder than the thermometer says.",
+  "new": "July and August feel hotter than the thermometer says in Washington's humidity; go early or in the evening and carry water."
+ },
+ {
+  "id": "nps-kowa",
+  "field": "meta_description",
+  "text": "Korean War Veterans Memorial in DC: best in November, December and February when it is cooler. Skip the humid heat of July and August.",
+  "new": "Korean War Veterans Memorial in DC: best in November, December and February when it is cooler."
+ },
+ {
+  "id": "nps-lyba",
+  "field": "summary",
+  "text": "Summers are hot and humid, with highs often above 90 F and scattered afternoon thunderstorms, so July and August are the ones to skip.",
+  "new": "Summers are hot and humid, with highs often above 90 F and scattered afternoon thunderstorms in July and August; go early and bring water."
+ },
+ {
+  "id": "nps-lyba",
+  "field": "meta_description",
+  "text": "LBJ Memorial Grove on the Potomac: best in October and November, with fall color. Skip July and August, when highs top 90 F and storms roll in.",
+  "new": "LBJ Memorial Grove on the Potomac: best in October and November, with fall color."
+ },
+ {
+  "id": "nps-libo",
+  "field": "summary",
+  "text": "Summer is warm enough to be uncomfortable at midday, but it is not the worst on the scores.",
+  "new": "Summer is warm enough to be uncomfortable at midday but is not the lowest on the scores; go in the morning."
+ },
+ {
+  "id": "nps-linc",
+  "field": "summary",
+  "text": "July and August are the months to skip: Washington has four seasons, and humidity makes it feel hotter in summer and colder in winter than the temperature suggests.",
+  "new": "July and August feel hotter in Washington's humidity than the temperature suggests; go early or in the evening and carry water."
+ },
+ {
+  "id": "nps-linc",
+  "field": "meta_description",
+  "text": "Lincoln Memorial in DC: best in November, December and February when it is cooler. Skip July and August heat. A $1 timed entry reservation is listed.",
+  "new": "Lincoln Memorial in DC: best in November, December and February when it is cooler. A $1 timed entry reservation is listed."
+ },
+ {
+  "id": "nps-liri",
+  "field": "summary",
+  "text": "July and August score lowest: summers average in the high 80s with high humidity, and bugs are at their worst.",
+  "new": "July and August score lowest: summers average in the high 80s with high humidity and the heaviest bugs; go early and bring repellent."
+ },
+ {
+  "id": "nps-chsc",
+  "field": "summary",
+  "text": "July and August are the ones to skip: the comfort score drops to 1, and the humid subtropical heat makes walking between stops miserable.",
+  "new": "July and August are humid subtropical heat, with the comfort score at 1; walk between stops in the morning and carry water."
+ },
+ {
+  "id": "nps-chsc",
+  "field": "meta_description",
+  "text": "Little Rock Central High School National Historic Site: visit in Feb, Nov or Dec for mild weather and light crowds. Skip July and August heat.",
+  "new": "Little Rock Central High School National Historic Site: visit in Feb, Nov or Dec for mild weather and light crowds."
+ },
+ {
+  "id": "nps-long",
+  "field": "summary",
+  "text": "January and February are the ones to skip: comfort scores are 1, winters are very cold with high snowfall, and many facilities and some roads close, so check before you go.",
+  "new": "January and February are very cold with high snowfall, comfort scores are 1, and many facilities and some roads close; check before you go and layer up."
+ },
+ {
+  "id": "nps-lowe",
+  "field": "summary",
+  "text": "Skip January and February: comfort scores are 1, and many facilities and some roads close in winter, so check before you go.",
+  "new": "January and February are cold, with comfort scores of 1, and many facilities and some roads close in winter; check before you go."
+ },
+ {
+  "id": "nps-lode",
+  "field": "summary",
+  "text": "Skip January and February: comfort scores are 1, and many facilities and some roads close in winter.",
+  "new": "January and February are cold, with comfort scores of 1, and many facilities and some roads close in winter; check ahead and dress warmly."
+ },
+ {
+  "id": "nps-lyjo",
+  "field": "summary",
+  "text": "Summer runs 70 F to 95 F and can top 100 F in July and August, which is when you should skip it: comfort drops to 1 and the hours outdoors become hard work.",
+  "new": "Summer runs 70 F to 95 F and can top 100 F in July and August, when comfort drops to 1; go at dawn and keep outdoor hours short."
+ },
+ {
+  "id": "nps-mawa",
+  "field": "summary",
+  "text": "Summer is hot and humid, and July and August score lowest for comfort, so skip them if you can.",
+  "new": "Summer is hot and humid, and July and August score lowest for comfort; go early and carry water."
+ },
+ {
+  "id": "nps-maac",
+  "field": "summary",
+  "text": "January and February are the months to skip, with comfort scores of 1.",
+  "new": "January and February are the quietest months, with comfort scores of 1; dress warmly."
+ },
+ {
+  "id": "nps-maca",
+  "field": "summary",
+  "text": "Skip July and August: comfort scores are 1, and bugs are at their worst.",
+  "new": "July and August bring the heaviest bugs, with comfort scores of 1; carry repellent and go early."
+ },
+ {
+  "id": "nps-mana",
+  "field": "summary",
+  "text": "Skip July and August: comfort scores are 1, and the history is spread across open fields.",
+  "new": "July and August are hot, with comfort scores of 1, and the history is spread across open fields; go early and bring water and a hat."
+ },
+ {
+  "id": "nps-mana",
+  "field": "meta_description",
+  "text": "Manassas National Battlefield Park: best in October, November and February for mild weather and fall color. Avoid humid July and August.",
+  "new": "Manassas National Battlefield Park: best in October, November and February for mild weather and fall color."
+ },
+ {
+  "id": "nps-mapr",
+  "field": "summary",
+  "text": "Skip July and August: comfort scores are 2 and crowds are at their highest.",
+  "new": "July and August have comfort scores of 2 and the highest crowds; go early to find space."
+ },
+ {
+  "id": "nps-manz",
+  "field": "summary",
+  "text": "Summer temperatures can soar over 100 degrees, so skip July and August, when the scores are lowest.",
+  "new": "Summer temperatures can soar over 100 degrees in July and August; go at first light and carry plenty of water."
+ },
+ {
+  "id": "nps-mabi",
+  "field": "summary",
+  "text": "Skip May and June.",
+  "new": "May and June are the buggy months; repellent makes it workable."
+ },
+ {
+  "id": "nps-mabi",
+  "field": "meta_description",
+  "text": "Marsh-Billings-Rockefeller NHP: best in January for winter sports and in September and October for fall color. Skip bugs in May and June.",
+  "new": "Marsh-Billings-Rockefeller NHP: best in January for winter sports and in September and October for fall color."
+ },
+ {
+  "id": "nps-mlkm",
+  "field": "summary",
+  "text": "Skip July and August: comfort scores are 1, and standing outside on a paved plaza in humid heat is not pleasant.",
+  "new": "July and August are humid, with comfort scores of 1 on a paved plaza; go early or in the evening and carry water."
+ },
+ {
+  "id": "nps-mlkm",
+  "field": "summary",
+  "text": "Spring and early fall are middle choices, with scores that fall between the best and worst months.",
+  "new": "Spring and early fall are middle choices, with scores that fall between the best and lowest months."
+ },
+ {
+  "id": "nps-mlkm",
+  "field": "summary",
+  "text": "Since you can visit any hour, an early morning or an evening visit can help you dodge the worst of summer if you have to come then.",
+  "new": "Since you can visit any hour, an early morning or an evening visit takes the edge off summer if you come then."
+ },
+ {
+  "id": "nps-mlkm",
+  "field": "meta_description",
+  "text": "Martin Luther King, Jr. Memorial in Washington, DC: best in February, November and December. Avoid humid July and August afternoons.",
+  "new": "Martin Luther King, Jr. Memorial in Washington, DC: best in February, November and December."
+ },
+ {
+  "id": "nps-malu",
+  "field": "summary",
+  "text": "Summers are warm and humid, with average afternoon highs in the lower 90s, and July and August score lowest, so skip them if you can.",
+  "new": "Summers are warm and humid, with average afternoon highs in the lower 90s, and July and August score lowest; go early and carry water."
+ },
+ {
+  "id": "nps-mamc",
+  "field": "summary",
+  "text": "Summer runs 70 to 90 F with high humidity, so skip July and August, and drink plenty of water.",
+  "new": "Summer runs 70 to 90 F with high humidity in July and August; go early and drink plenty of water."
+ },
+ {
+  "id": "nps-memy",
+  "field": "summary",
+  "text": "Skip July and August: summer is hot and humid, with temperatures from 70 F to 95 F and frequent thunderstorms.",
+  "new": "July and August are hot and humid, with temperatures from 70 F to 95 F and frequent thunderstorms; go early and carry water."
+ },
+ {
+  "id": "nps-memy",
+  "field": "summary",
+  "text": "Hours vary by day, so check the official page before you go, since a short trip is not worth much if the doors are shut.",
+  "new": "Hours vary by day, so check the official page before you go to make sure the doors are open."
+ },
+ {
+  "id": "nps-meve",
+  "field": "summary",
+  "text": "Skip July and August: temperatures can pass 90 F, thunderstorms are common, and crowds are heaviest.",
+  "new": "July and August bring temperatures past 90 F, frequent thunderstorms and the heaviest crowds; go early in the day."
+ },
+ {
+  "id": "nps-meve",
+  "field": "meta_description",
+  "text": "Mesa Verde National Park: best in January to March for quiet winter trips and clear skies. Skip hot, stormy July and August.",
+  "new": "Mesa Verde National Park: best in January to March for quiet winter trips and clear skies."
+ },
+ {
+  "id": "nps-misp",
+  "field": "summary",
+  "text": "July is usually the warmest month, at around 86 F, and July and August score lowest for comfort, so skip them.",
+  "new": "July is usually the warmest month, at around 86 F, and July and August score lowest for comfort; go early and carry water."
+ },
+ {
+  "id": "nps-miss",
+  "field": "summary",
+  "text": "Skip June and July: bugs build and the scores are lowest.",
+  "new": "June and July bring building bugs and the lowest scores; repellent makes it workable."
+ },
+ {
+  "id": "nps-miss",
+  "field": "meta_description",
+  "text": "Mississippi National River & Recreation Area: best in September, October and January. Skip buggy June and July for fall color and winter sports.",
+  "new": "Mississippi National River & Recreation Area: best in September, October and January for fall color and winter sports."
+ },
+ {
+  "id": "nps-mnrr",
+  "field": "summary",
+  "text": "Skip April and November, the lowest-scoring months.",
+  "new": "April and November are the lowest-scoring months, between seasons; bring layers."
+ },
+ {
+  "id": "nps-mnrr",
+  "field": "meta_description",
+  "text": "Missouri National Recreational River: best in September, January and February, with summer swimming mid-June to August. Skip April and November.",
+  "new": "Missouri National Recreational River: best in September, January and February, with summer swimming mid-June to August."
+ },
+ {
+  "id": "nps-moja",
+  "field": "summary",
+  "text": "Skip June through August: comfort scores bottom out at the lowest rating, and July and August rank worst overall.",
+  "new": "June through August have comfort scores at the lowest rating, and July and August rank lowest overall; go at dawn and carry plenty of water."
+ },
+ {
+  "id": "nps-moja",
+  "field": "meta_description",
+  "text": "Mojave National Preserve: visit January through April for cool desert days, spring wildflowers and dark skies. Skip the extreme summer heat.",
+  "new": "Mojave National Preserve: visit January through April for cool desert days, spring wildflowers and dark skies."
+ },
+ {
+  "id": "nps-mono",
+  "field": "summary",
+  "text": "Summer is the one to avoid.",
+  "new": "Summer is hot and buggy; go early and carry repellent."
+ },
+ {
+  "id": "nps-mono",
+  "field": "summary",
+  "text": "June through August highs average around 87 degrees, comfort scores sink to the minimum in July and August, and mosquitoes and similar pests are at their worst.",
+  "new": "June through August highs average around 87 degrees, with comfort scores at the minimum in July and August and mosquitoes at their peak; go early and bring repellent."
+ },
+ {
+  "id": "nps-mono",
+  "field": "meta_description",
+  "text": "Monocacy National Battlefield in Maryland is best in October and November, with fall color and fewer bugs. Skip the hot, buggy summer.",
+  "new": "Monocacy National Battlefield in Maryland is best in October and November, with fall color and fewer bugs."
+ },
+ {
+  "id": "nps-moca",
+  "field": "summary",
+  "text": "July and August score worst.",
+  "new": "July and August are the hottest months; go early and carry water."
+ }
+]

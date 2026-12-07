@@ -86,7 +86,7 @@ def state_month_why(st, parks):
         why = []
         if c <= 1: why.append("weather is the limiting factor")
         elif c >= 5: why.append("weather is about as good as it gets")
-        if b <= 2: why.append("bugs are at their worst")
+        if b <= 2: why.append("bugs peak")
         if cr <= 2: why.append("expect peak crowds and full campgrounds")
         elif cr >= 5: why.append("parks are quiet")
         out.append(f"{MONTH_FULL[m]} is {feel} for {st['name']} {st.get('noun','state parks')} ({'statewide' if st['abbr']!='NP' else 'systemwide'} average {avg:.1f}/5)" + (f": {', '.join(why)}" if why else "") + f". Top picks: {', '.join(p['name'] for p in top)}.")
@@ -211,9 +211,9 @@ def when_text(p):
     cold_zone = p.get("zone") in ("humid_continental","semi_arid_plains","mountain_west","marine_west","alaska")
     if hot:
         word = "Cold, snow and short days" if cold_zone else "Heat and humidity"
-        s.append(f"{word} make {spans(hot)} the most demanding stretch" + ("." if not buggy else f", and biting insects are at their worst in {spans(buggy)}."))
+        s.append(f"{word} make {spans(hot)} the most demanding stretch" + ("." if not buggy else f", and biting insects peak in {spans(buggy)} — bring repellent."))
     elif buggy:
-        s.append(f"Biting insects are at their worst in {spans(buggy)}.")
+        s.append(f"Biting insects peak in {spans(buggy)}; bring repellent.")
     if crowded: s.append(f"Expect the biggest crowds in {spans(crowded)}; go midweek or arrive at opening.")
     if peak and len(peak) <= 6:
         s.append(f"If you're coming specifically for what this park does best, {spans(peak)} is when it shines.")

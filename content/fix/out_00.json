@@ -1,0 +1,896 @@
+[
+ {
+  "id": "Q4689293",
+  "field": "summary",
+  "text": "Midsummer is the most comfortable stretch for weather, and it is also when mosquitoes and other bugs are at their worst, so bring protection.",
+  "new": "Midsummer is the most comfortable stretch for weather, and it is also when mosquitoes and other bugs peak, so bring protection."
+ },
+ {
+  "id": "Q4689293",
+  "field": "summary",
+  "text": "January and February are the ones to skip: it is cold, facilities and some roads close for winter, and a trip here depends entirely on boat or plane logistics.",
+  "new": "January and February are cold, with facilities and some roads closed for winter; a trip here depends entirely on boat or plane logistics, so plan those first."
+ },
+ {
+  "id": "Q4689293",
+  "field": "meta_description",
+  "text": "Afognak Island State Park, a roadless wilderness near Kodiak. Best March to May for waterfalls and fewer crowds; skip January and February.",
+  "new": "Afognak Island State Park, a roadless wilderness near Kodiak. Best March to May for waterfalls and fewer crowds."
+ },
+ {
+  "id": "Q129060196",
+  "field": "summary",
+  "text": "January and February score worst: it is cold and many facilities and some roads close in winter, so check before you drive out.",
+  "new": "January and February are cold, with many facilities and some roads closed for winter; check ahead before you drive out."
+ },
+ {
+  "id": "Q4915675",
+  "field": "summary",
+  "text": "June and July score worst: the weather is warm, but bugs and crowds peak.",
+  "new": "June and July are warm, with bugs and crowds at their peak; bring repellent and go on a weekday."
+ },
+ {
+  "id": "Q104865415",
+  "field": "summary",
+  "text": "Winter, especially January and February, scores worst: it is cold, and facilities and some roads close for the season, so check before you plan a winter trip.",
+  "new": "Winter, especially January and February, is cold, with facilities and some roads closed for the season; check conditions before you plan a winter trip."
+ },
+ {
+  "id": "Q104865415",
+  "field": "meta_description",
+  "text": "Boswell Bay Beaches State Marine Park near Cordova: undeveloped beach camping. Best June, August and September; skip January and February.",
+  "new": "Boswell Bay Beaches State Marine Park near Cordova: undeveloped beach camping. Best June, August and September."
+ },
+ {
+  "id": "Q5091016",
+  "field": "summary",
+  "text": "April and October score worst: the shoulder seasons are muddy or icy and not much is going on.",
+  "new": "April and October are the shoulder seasons, muddy or icy and quiet; bring boots and traction."
+ },
+ {
+  "id": "Q5091017",
+  "field": "summary",
+  "text": "You get the warmest comfort scores of the shoulder seasons and fewer bugs than the peak of summer, when June and July are the worst for insects and crowds.",
+  "new": "You get the warmest comfort scores of the shoulder seasons and fewer bugs than the peak of summer, when June and July bring the most insects and crowds."
+ },
+ {
+  "id": "Q49478042",
+  "field": "summary",
+  "text": "January and February are the ones to skip: the weather is cold, and facilities and some roads close in winter.",
+  "new": "January and February are cold, with facilities and some roads closed for winter; dress warm and check ahead."
+ },
+ {
+  "id": "Q49478042",
+  "field": "meta_description",
+  "text": "Chilkat State Park near Haines: inlet camping, whale spotting and coastal hikes. Best June, August and September; skip winter.",
+  "new": "Chilkat State Park near Haines: inlet camping, whale spotting and coastal hikes. Best June, August and September."
+ },
+ {
+  "id": "Q1089333",
+  "field": "summary",
+  "text": "October and November score worst: crowds are thinner but conditions are poor, and many facilities and some roads close in winter.",
+  "new": "October and November are quieter with thinner crowds, but conditions are rougher and many facilities and some roads close for winter; check ahead."
+ },
+ {
+  "id": "Q5250139",
+  "field": "summary",
+  "text": "January and February are the months to skip: it is cold, and facilities and some roads close in winter.",
+  "new": "January and February are cold, with facilities and some roads closed for winter; dress warm and check ahead."
+ },
+ {
+  "id": "Q833436",
+  "field": "summary",
+  "text": "The water is warm enough for swimming from mid-June through August, and August and September bring fewer bugs than June and July, which are worst.",
+  "new": "The water is warm enough for swimming from mid-June through August, and August and September bring fewer bugs than June and July, when they peak."
+ },
+ {
+  "id": "Q833436",
+  "field": "summary",
+  "text": "January and February are the months to avoid: it is cold, and many facilities and some roads close in winter.",
+  "new": "January and February are cold, with many facilities and some roads closed for winter; dress warm and check ahead."
+ },
+ {
+  "id": "Q833436",
+  "field": "meta_description",
+  "text": "Denali State Park along the George Parks Highway: camping, ridge hikes and rivers. Best June, August and September; skip January and February.",
+  "new": "Denali State Park along the George Parks Highway: camping, ridge hikes and rivers. Best June, August and September."
+ },
+ {
+  "id": "Q5470700",
+  "field": "summary",
+  "text": "January and February score worst, and some facilities close in winter.",
+  "new": "January and February are the quietest months, with some facilities closed for winter; check ahead."
+ },
+ {
+  "id": "Q6344647",
+  "field": "summary",
+  "text": "January and February are the ones to skip: it is cold, and facilities and some roads close in winter.",
+  "new": "January and February are cold, with facilities and some roads closed for winter; dress warm and check ahead."
+ },
+ {
+  "id": "Q6344647",
+  "field": "meta_description",
+  "text": "Kachemak Bay State Park near Homer: roadless glacier and bay country. Best June, August and September; skip January and February.",
+  "new": "Kachemak Bay State Park near Homer: roadless glacier and bay country. Best June, August and September."
+ },
+ {
+  "id": "Q6411898",
+  "field": "summary",
+  "text": "January and February score worst, and some facilities close in winter.",
+  "new": "January and February are the quietest months, with some facilities closed for winter; check ahead."
+ },
+ {
+  "id": "Q7084977",
+  "field": "summary",
+  "text": "January and February score worst, and some facilities and roads close in winter, so check before a cold-season visit.",
+  "new": "January and February are the quietest months, with some facilities and roads closed for winter; check before a cold-season visit."
+ },
+ {
+  "id": "Q7178910",
+  "field": "summary",
+  "text": "January and February score worst, and some facilities and roads close in winter.",
+  "new": "January and February are the quietest months, with some facilities and roads closed for winter; check ahead."
+ },
+ {
+  "id": "Q2593069",
+  "field": "summary",
+  "text": "October and November score worst, with cold, poor conditions between the seasons.",
+  "new": "October and November fall between the seasons, cold with rougher conditions; pack for changeable weather."
+ },
+ {
+  "id": "Q4923778",
+  "field": "summary",
+  "text": "Skip July and August.",
+  "new": "July and August are hot and thick with bugs; go early in the day."
+ },
+ {
+  "id": "Q4923778",
+  "field": "summary",
+  "text": "The heat is punishing, bugs are at their worst, and there is little here to offset that, since there is no pool or lake.",
+  "new": "The heat is heavy, bugs peak, and there is no pool or lake to offset it, so go at first light and carry repellent."
+ },
+ {
+  "id": "Q4923778",
+  "field": "meta_description",
+  "text": "Bladon Springs State Park in Alabama: old spa springs, quiet forest and birding. Best in February, November and December; skip the July heat.",
+  "new": "Bladon Springs State Park in Alabama: old spa springs, quiet forest and birding. Best in February, November and December."
+ },
+ {
+  "id": "Q4929902",
+  "field": "summary",
+  "text": "Just know that the air itself is miserable then: comfort scores bottom out in July and August and the bugs are at their peak.",
+  "new": "The air is heavy then: comfort scores bottom out in July and August and the bugs peak, so go early and carry repellent."
+ },
+ {
+  "id": "Q4982787",
+  "field": "summary",
+  "text": "Avoid July and August: comfort drops to the bottom of the scale, mosquitoes are at full strength, and a canyon hike in that heat is hard work.",
+  "new": "July and August are the hottest months, with comfort at the bottom of the scale and mosquitoes at full strength; a canyon hike then is hard work, so start at first light."
+ },
+ {
+  "id": "Q4982787",
+  "field": "meta_description",
+  "text": "Buck's Pocket State Park, Alabama: canyon overlook, 15+ miles of trails and an OHV trail. Best in February, March and November; avoid July heat.",
+  "new": "Buck's Pocket State Park, Alabama: canyon overlook, 15+ miles of trails and an OHV trail. Best in February, March and November."
+ },
+ {
+  "id": "Q5087845",
+  "field": "summary",
+  "text": "July and August are the ones to skip: comfort is at the bottom of the scale and bugs are at their worst.",
+  "new": "July and August are the hottest months, with comfort at the bottom of the scale and bugs at their worst; go early and bring repellent."
+ },
+ {
+  "id": "Q5088818",
+  "field": "meta_description",
+  "text": "Cheaha State Park, Alabama: the state's highest point, lodge, cabins and trails. Best in Feb, Nov and Dec; skip the sticky July and August.",
+  "new": "Cheaha State Park, Alabama: the state's highest point, lodge, cabins and trails. Best in Feb, Nov and Dec."
+ },
+ {
+  "id": "Q5094503",
+  "field": "summary",
+  "text": "July and August are hot, the bugs are at their worst, and comfort scores bottom out.",
+  "new": "July and August are hot, the bugs are at their worst, and comfort scores bottom out; go early and carry repellent."
+ },
+ {
+  "id": "Q5096208",
+  "field": "summary",
+  "text": "July and August are the months to avoid: the heat is heavy, mosquitoes thrive, and the park has no lake or pool to offset it.",
+  "new": "July and August are heavy with heat and mosquitoes, and the park has no lake or pool to offset it; go at first light and bring repellent."
+ },
+ {
+  "id": "Q5096208",
+  "field": "meta_description",
+  "text": "Chickasaw State Park, Alabama: birding, pavilions and camping on the Black Belt Birding Trail. Best in Feb, Nov and Dec; avoid July heat.",
+  "new": "Chickasaw State Park, Alabama: birding, pavilions and camping on the Black Belt Birding Trail. Best in Feb, Nov and Dec."
+ },
+ {
+  "id": "Q5244116",
+  "field": "summary",
+  "text": "The pool season runs roughly May to September, but July and August are the hot, buggy months to avoid for hiking.",
+  "new": "The pool season runs roughly May to September, though July and August are hot and buggy for hiking; hike early and spend afternoons at the pool."
+ },
+ {
+  "id": "Q5244116",
+  "field": "meta_description",
+  "text": "DeSoto State Park, Alabama: waterfalls, 35+ miles of trails and lodging on Lookout Mountain. Best in March, April and November; avoid July.",
+  "new": "DeSoto State Park, Alabama: waterfalls, 35+ miles of trails and lodging on Lookout Mountain. Best in March, April and November."
+ },
+ {
+  "id": "Q31584705",
+  "field": "summary",
+  "text": "July and August are the ones to skip, since comfort scores are at their lowest and bugs peak.",
+  "new": "July and August are when comfort scores are lowest and bugs peak; go early in the day and bring repellent."
+ },
+ {
+  "id": "Q31584705",
+  "field": "meta_description",
+  "text": "Fort Morgan State Historic Site, Alabama: a history stop near Mobile. Best in February, November and December; avoid July and August heat.",
+  "new": "Fort Morgan State Historic Site, Alabama: a history stop near Mobile. Best in February, November and December."
+ },
+ {
+  "id": "Q5487511",
+  "field": "meta_description",
+  "text": "Frank Jackson State Park, Alabama: stocked 1,000-acre lake, RV camping and scarecrow trail. Best in Feb, Nov and Dec; avoid July and August.",
+  "new": "Frank Jackson State Park, Alabama: stocked 1,000-acre lake, RV camping and scarecrow trail. Best in Feb, Nov and Dec."
+ },
+ {
+  "id": "Q12060187",
+  "field": "summary",
+  "text": "July and August are the months to skip: comfort scores are at their lowest and bugs are at their worst.",
+  "new": "July and August are when comfort scores are lowest and bugs are at their worst; go early and bring repellent."
+ },
+ {
+  "id": "Q12060187",
+  "field": "meta_description",
+  "text": "Historic Blakeley State Park, Alabama: Civil War site, delta cruises and 20+ miles of trails. Best in Feb, Nov and Dec; skip July and August.",
+  "new": "Historic Blakeley State Park, Alabama: Civil War site, delta cruises and 20+ miles of trails. Best in Feb, Nov and Dec."
+ },
+ {
+  "id": "Q6212961",
+  "field": "summary",
+  "text": "Swimming runs roughly May to September, but July and August bring heat and the worst bugs, with comfort at its lowest.",
+  "new": "Swimming runs roughly May to September, though July and August bring heat and the heaviest bugs, with comfort at its lowest; stay near the water and carry repellent."
+ },
+ {
+  "id": "Q6212961",
+  "field": "meta_description",
+  "text": "Joe Wheeler State Park, Alabama: lodge, golf, marina and camping on Wheeler Lake. Best in February, October and November; avoid July.",
+  "new": "Joe Wheeler State Park, Alabama: lodge, golf, marina and camping on Wheeler Lake. Best in February, October and November."
+ },
+ {
+  "id": "Q6476712",
+  "field": "summary",
+  "text": "July and August are the months to skip: heat is intense, mosquitoes are at their worst and a lake walk in full sun is uncomfortable.",
+  "new": "July and August bring intense heat and the worst mosquitoes, so a lake walk in full sun is best done at first light."
+ },
+ {
+  "id": "Q6476712",
+  "field": "meta_description",
+  "text": "Lake Lurleen State Park, Alabama: hiking and lake views near Tuscaloosa. Best in February, November and December; avoid July and August.",
+  "new": "Lake Lurleen State Park, Alabama: hiking and lake views near Tuscaloosa. Best in February, November and December."
+ },
+ {
+  "id": "Q6478891",
+  "field": "summary",
+  "text": "Swimming runs roughly May to September, though July and August are very hot and the mosquitoes are at their worst, so schedule lake time early or late in the day or go in the shoulder months.",
+  "new": "Swimming runs roughly May to September, though July and August are very hot and the mosquitoes peak, so schedule lake time early or late in the day or go in the shoulder months."
+ },
+ {
+  "id": "Q6478891",
+  "field": "meta_description",
+  "text": "Lakepoint State Park, Alabama: lakeside lodge, cabins, camping and birding on Lake Eufaula. Best in Feb, Nov and Dec; avoid July and August.",
+  "new": "Lakepoint State Park, Alabama: lakeside lodge, cabins, camping and birding on Lake Eufaula. Best in Feb, Nov and Dec."
+ },
+ {
+  "id": "Q6803502",
+  "field": "summary",
+  "text": "July and August are the months to avoid: heat is heavy, comfort scores are lowest and bugs are at their peak, and a wetland park is no place to be in that.",
+  "new": "July and August are heavy with heat, with comfort scores lowest and bugs at their peak in a wetland park; go early and bring repellent."
+ },
+ {
+  "id": "Q6803502",
+  "field": "meta_description",
+  "text": "Meaher State Park, Alabama: pier fishing, delta boardwalk, camping and cabins by Mobile Bay. Best in Feb, Nov and Dec; avoid July and August.",
+  "new": "Meaher State Park, Alabama: pier fishing, delta boardwalk, camping and cabins by Mobile Bay. Best in Feb, Nov and Dec."
+ },
+ {
+  "id": "Q6904905",
+  "field": "summary",
+  "text": "Summer is the time to skip: July and August have the lowest comfort scores and the most bugs.",
+  "new": "Summer is the hot, buggy season: July and August have the lowest comfort scores and the most bugs, so go early and carry repellent."
+ },
+ {
+  "id": "Q7073634",
+  "field": "meta_description",
+  "text": "Oak Mountain State Park, Alabama: 100+ miles of trails near Birmingham, lake and camping. Best in February, March and November; avoid July.",
+  "new": "Oak Mountain State Park, Alabama: 100+ miles of trails near Birmingham, lake and camping. Best in February, March and November."
+ },
+ {
+  "id": "Q7152115",
+  "field": "meta_description",
+  "text": "Paul M. Grist State Park, Alabama: 100-acre lake, trails and birding near Selma. Best in February, October and November; avoid July heat.",
+  "new": "Paul M. Grist State Park, Alabama: 100-acre lake, trails and birding near Selma. Best in February, October and November."
+ },
+ {
+  "id": "Q7360190",
+  "field": "summary",
+  "text": "July and August are hot, with the worst mosquitoes and lowest comfort, so skip them unless you only plan to be on the water.",
+  "new": "July and August are hot, with the worst mosquitoes and lowest comfort, so they suit a day spent on the water best."
+ },
+ {
+  "id": "Q7360190",
+  "field": "meta_description",
+  "text": "Roland Cooper State Park, Alabama: bass fishing, birding and dark-sky stargazing. Best in February, November and December; skip July.",
+  "new": "Roland Cooper State Park, Alabama: bass fishing, birding and dark-sky stargazing. Best in February, November and December."
+ },
+ {
+  "id": "Q8023917",
+  "field": "summary",
+  "text": "Swimming runs roughly May to September, but July and August bring the worst heat and mosquitoes, with comfort at its lowest.",
+  "new": "Swimming runs roughly May to September, though July and August bring the heaviest heat and mosquitoes, with comfort at its lowest; go early and bring repellent."
+ },
+ {
+  "id": "Q8023917",
+  "field": "meta_description",
+  "text": "Wind Creek State Park, Alabama: Lake Martin camping, glamping, fishing and Chimney Rock. Best in February, November and December; avoid July.",
+  "new": "Wind Creek State Park, Alabama: Lake Martin camping, glamping, fishing and Chimney Rock. Best in February, November and December."
+ },
+ {
+  "id": "Q4791828",
+  "field": "summary",
+  "text": "The park scores best in February, November and December, and comfort is at its lowest in July and August, when heat and bugs are at their worst.",
+  "new": "The park scores best in February, November and December, while comfort is lowest in July and August, when heat and bugs peak; go early and carry repellent."
+ },
+ {
+  "id": "Q4791828",
+  "field": "meta_description",
+  "text": "Arkansas Museum of Natural Resources in Smackover: oil and brine history. Best in February, November and December; skip the July-August heat.",
+  "new": "Arkansas Museum of Natural Resources in Smackover: oil and brine history. Best in February, November and December."
+ },
+ {
+  "id": "Q672913",
+  "field": "summary",
+  "text": "July and August are the ones to skip: comfort drops to the bottom of the scale and bugs peak from June through August, which matters in a flat, wet landscape beside rivers.",
+  "new": "July and August are the hottest months, with comfort at the bottom of the scale and bugs peaking from June through August in a flat, wet landscape beside rivers; go early and bring repellent."
+ },
+ {
+  "id": "Q4996627",
+  "field": "summary",
+  "text": "Summer is poor: July and August are the worst months, with heat and heavy bugs, though swimming season runs roughly May through September.",
+  "new": "Summer is hot and buggy: July and August are the peak months for heat and bugs, though swimming season runs roughly May through September."
+ },
+ {
+  "id": "Q5032184",
+  "field": "summary",
+  "text": "July and August are the months to skip: comfort bottoms out and mosquitoes are at their worst from June through August, which is rough on a wooded lake.",
+  "new": "July and August are the hottest months, with comfort at its lowest and mosquitoes peaking from June through August around a wooded lake; go early and bring repellent."
+ },
+ {
+  "id": "Q5032184",
+  "field": "meta_description",
+  "text": "Cane Creek State Park in Arkansas: suspension-bridge trails, lake paddling and camping. Best February, November and December; avoid July-August.",
+  "new": "Cane Creek State Park in Arkansas: suspension-bridge trails, lake paddling and camping. Best February, November and December."
+ },
+ {
+  "id": "Q5166698",
+  "field": "summary",
+  "text": "July and August are the worst months, with heat and bugs.",
+  "new": "July and August bring the peak of heat and bugs; go early and carry repellent."
+ },
+ {
+  "id": "Q5174698",
+  "field": "summary",
+  "text": "Summer is a poor choice: July and August have the lowest comfort and the worst bugs, though swimming season runs roughly May to September and tubing is an option once it warms up.",
+  "new": "Summer is hot and buggy: July and August have the lowest comfort and the heaviest bugs, though swimming season runs roughly May to September and tubing is an option once it warms up."
+ },
+ {
+  "id": "Q750623",
+  "field": "summary",
+  "text": "July and August score worst: heat is intense and bugs peak.",
+  "new": "July and August bring intense heat and peak bugs; go early and carry repellent."
+ },
+ {
+  "id": "Q5189259",
+  "field": "summary",
+  "text": "Summer is the time to avoid: July and August have the worst heat and bugs.",
+  "new": "Summer is the hot, buggy season: July and August have the strongest heat and bugs, so go early in the day."
+ },
+ {
+  "id": "Q5241685",
+  "field": "summary",
+  "text": "July and August are the months to skip: heat, and the worst bugs of the year along a river and a lake.",
+  "new": "July and August bring heat and the heaviest bugs of the year along a river and a lake; go early and bring repellent."
+ },
+ {
+  "id": "Q5254652",
+  "field": "summary",
+  "text": "There is little shade on a rail-trail through open Delta country, so July and August are the ones to skip: heat peaks and bugs are at their worst.",
+  "new": "There is little shade on a rail-trail through open Delta country, so July and August bring peak heat and bugs; ride at first light and carry water and repellent."
+ },
+ {
+  "id": "Q5254652",
+  "field": "meta_description",
+  "text": "Delta Heritage Trail State Park, Arkansas: 74 miles of rail-trail for biking. Best in October, November and February; avoid July-August heat.",
+  "new": "Delta Heritage Trail State Park, Arkansas: 74 miles of rail-trail for biking. Best in October, November and February."
+ },
+ {
+  "id": "Q5267113",
+  "field": "summary",
+  "text": "July and August are the months to skip, with heat and bugs, though the caves stay the same cool temperature all year and make a good hot-day or rainy-day stop, and swimming season runs roughly May to September.",
+  "new": "July and August bring heat and bugs, though the caves stay the same cool temperature all year and make a good hot-day or rainy-day stop, and swimming season runs roughly May to September."
+ },
+ {
+  "id": "Q5646091",
+  "field": "summary",
+  "text": "July and August are the months to avoid for anything outdoors: comfort drops and bugs peak.",
+  "new": "July and August are hot and buggy for anything outdoors, with comfort lower and bugs at their peak; go early in the day."
+ },
+ {
+  "id": "Q5739664",
+  "field": "summary",
+  "text": "July and August are the worst months, with heat and bugs, and with nowhere to shelter you will want to keep the stop short.",
+  "new": "July and August bring heat and bugs, and with nowhere to shelter you will want to keep the stop short."
+ },
+ {
+  "id": "Q5773708",
+  "field": "summary",
+  "text": "July and August are the worst: heat and bugs.",
+  "new": "July and August are hot and buggy; go early in the day and bring repellent."
+ },
+ {
+  "id": "Q49513063",
+  "field": "summary",
+  "text": "July and August score worst, with heat and bugs, though swimming season runs roughly May to September and the marina opens for summer.",
+  "new": "July and August bring heat and bugs, though swimming season runs roughly May to September and the marina opens for summer."
+ },
+ {
+  "id": "Q6475281",
+  "field": "summary",
+  "text": "Summer is the hard season: July and August have the worst heat and bugs, though swimming season runs roughly May to September.",
+  "new": "Summer is the hot season: July and August bring peak heat and bugs, though swimming season runs roughly May to September."
+ },
+ {
+  "id": "Q6475315",
+  "field": "summary",
+  "text": "July and August are the worst, with heat and bugs, though swimming season runs roughly May to September.",
+  "new": "July and August bring heat and bugs, though swimming season runs roughly May to September."
+ },
+ {
+  "id": "Q25003982",
+  "field": "summary",
+  "text": "July and August are the months to skip: heat and the worst bugs.",
+  "new": "July and August are hot and buggy; go early and carry repellent."
+ },
+ {
+  "id": "Q6475885",
+  "field": "summary",
+  "text": "July and August are the worst, with heat and bugs.",
+  "new": "July and August are hot and buggy; go early in the day and bring repellent."
+ },
+ {
+  "id": "Q6475885",
+  "field": "meta_description",
+  "text": "Lake Fort Smith State Park, Arkansas: Ozark trailhead, cabins and fishing. Best in February, March and December; avoid July-August.",
+  "new": "Lake Fort Smith State Park, Arkansas: Ozark trailhead, cabins and fishing. Best in February, March and December."
+ },
+ {
+  "id": "Q6475897",
+  "field": "summary",
+  "text": "July and August are the worst months, with heat and the heaviest bugs, which is hard on a small campground by a lake.",
+  "new": "July and August bring heat and the heaviest bugs around a small lakeside campground; go early and bring repellent."
+ },
+ {
+  "id": "Q12061081",
+  "field": "summary",
+  "text": "July and August are the ones to skip: heat and bugs.",
+  "new": "July and August are hot and buggy; go early and carry repellent."
+ },
+ {
+  "id": "Q1872230",
+  "field": "summary",
+  "text": "Mosquitoes are worst June through August, and heat peaks in July and August, which are the months to skip.",
+  "new": "Mosquitoes peak June through August and heat peaks in July and August; go early and carry repellent."
+ },
+ {
+  "id": "Q1872230",
+  "field": "meta_description",
+  "text": "Louisiana Purchase State Park, Arkansas: survey marker in a forested wetland. Best in February, November and December; avoid summer bugs.",
+  "new": "Louisiana Purchase State Park, Arkansas: survey marker in a forested wetland. Best in February, November and December."
+ },
+ {
+  "id": "Q1724843",
+  "field": "summary",
+  "text": "July and August are the months to skip: heat and bugs.",
+  "new": "July and August are hot and buggy; go early and carry repellent."
+ },
+ {
+  "id": "Q6771371",
+  "field": "summary",
+  "text": "July and August are the months to skip: heat and the worst bugs.",
+  "new": "July and August bring heat and the heaviest bugs of the year; go early and bring repellent."
+ },
+ {
+  "id": "Q6771371",
+  "field": "meta_description",
+  "text": "Marks' Mills Battleground State Park, Arkansas: 1864 Civil War site. Best in February, November and December; skip hot July and August.",
+  "new": "Marks' Mills Battleground State Park, Arkansas: 1864 Civil War site. Best in February, November and December."
+ },
+ {
+  "id": "Q14681247",
+  "field": "summary",
+  "text": "July and August are the ones to skip, with heat and the worst bugs on a marshy lake.",
+  "new": "July and August bring heat and the heaviest bugs on a marshy lake; go early and bring repellent."
+ },
+ {
+  "id": "Q49528473",
+  "field": "summary",
+  "text": "July and August are the worst months, with heat and the heaviest bugs near the water.",
+  "new": "July and August bring heat and the heaviest bugs near the water; go early and carry repellent."
+ },
+ {
+  "id": "Q6921965",
+  "field": "summary",
+  "text": "July and August are the worst months, with heat and bugs, though the lodge has an indoor pool and swimming season runs roughly May to September.",
+  "new": "July and August bring heat and bugs, though the lodge has an indoor pool and swimming season runs roughly May to September."
+ },
+ {
+  "id": "Q7138516",
+  "field": "summary",
+  "text": "July and August are the months to skip: heat and bugs.",
+  "new": "July and August are hot and buggy; go early and carry repellent."
+ },
+ {
+  "id": "Q7138516",
+  "field": "meta_description",
+  "text": "Parkin Archeological State Park, Arkansas: Mississippian village and free museum. Best in October, November and February; skip July-August.",
+  "new": "Parkin Archeological State Park, Arkansas: Mississippian village and free museum. Best in October, November and February."
+ },
+ {
+  "id": "Q7178366",
+  "field": "summary",
+  "text": "July and August are the worst months, with heat and bugs, though swimming season runs roughly May to September and the pools help.",
+  "new": "July and August bring heat and bugs, though swimming season runs roughly May to September and the pools help."
+ },
+ {
+  "id": "Q7196303",
+  "field": "summary",
+  "text": "A summit climb in July or August is the worst plan: heat and bugs are at their peak, and comfort scores bottom out.",
+  "new": "A summit climb in July or August meets peak heat and bugs, with comfort scores at the bottom; start at sunrise and carry plenty of water."
+ },
+ {
+  "id": "Q7196303",
+  "field": "meta_description",
+  "text": "Pinnacle Mountain State Park near Little Rock: summit hike, mountain biking and paddling. Best October, November and February; avoid summer heat.",
+  "new": "Pinnacle Mountain State Park near Little Rock: summit hike, mountain biking and paddling. Best October, November and February."
+ },
+ {
+  "id": "Q7208461",
+  "field": "summary",
+  "text": "July and August are the worst months, with heat and the worst bugs.",
+  "new": "July and August bring heat and the heaviest bugs; go early and bring repellent."
+ },
+ {
+  "id": "Q7236888",
+  "field": "summary",
+  "text": "July and August are the months to skip: heat and bugs.",
+  "new": "July and August are hot and buggy; go early and carry repellent."
+ },
+ {
+  "id": "Q7237873",
+  "field": "summary",
+  "text": "July and August are the months to skip: heat and bugs on a large open battlefield.",
+  "new": "July and August bring heat and bugs on a large open battlefield; go early and bring water and repellent."
+ },
+ {
+  "id": "Q7237873",
+  "field": "meta_description",
+  "text": "Prairie Grove Battlefield State Park, Arkansas: Civil War battlefield and museum. Best in October, November and February; skip July-August.",
+  "new": "Prairie Grove Battlefield State Park, Arkansas: Civil War battlefield and museum. Best in October, November and February."
+ },
+ {
+  "id": "Q7270551",
+  "field": "summary",
+  "text": "July and August are the worst months, with heat and bugs.",
+  "new": "July and August bring heat and bugs; go early and carry repellent."
+ },
+ {
+  "id": "Q7930637",
+  "field": "summary",
+  "text": "Skip July and August.",
+  "new": "July and August are hot and buggy here; plan around the heat."
+ },
+ {
+  "id": "Q7930637",
+  "field": "summary",
+  "text": "Heat scores bottom out, mosquitoes and other bugs are at their worst, and it is hard to enjoy trails or lakes.",
+  "new": "Heat scores bottom out and mosquitoes and other bugs peak, so trails and lakes are best enjoyed early in the day with repellent."
+ },
+ {
+  "id": "Q7930637",
+  "field": "meta_description",
+  "text": "Village Creek State Park, Arkansas: trails, lakes, golf and Trail of Tears history. Best in October, November and February; skip July and August.",
+  "new": "Village Creek State Park, Arkansas: trails, lakes, golf and Trail of Tears history. Best in October, November and February."
+ },
+ {
+  "id": "Q7330943",
+  "field": "summary",
+  "text": "July and August score lowest for comfort, and mosquitoes and other bugs are at their peak, so a day on the marsh trails can be miserable.",
+  "new": "July and August score lowest for comfort, with mosquitoes and other bugs at their peak, so a day on the marsh trails calls for an early start and repellent."
+ },
+ {
+  "id": "Q7330943",
+  "field": "meta_description",
+  "text": "White Oak Lake State Park, Arkansas: fishing, birding and quiet camping. Visit in February, November or December; avoid buggy, hot July and August.",
+  "new": "White Oak Lake State Park, Arkansas: fishing, birding and quiet camping. Visit in February, November or December."
+ },
+ {
+  "id": "Q23902089",
+  "field": "summary",
+  "text": "Skip July and August: from June through August the heat is severe, and the park scores at its lowest.",
+  "new": "From June through August the heat is severe and the park scores at its lowest; July and August work best with an early start and plenty of water."
+ },
+ {
+  "id": "Q23902089",
+  "field": "meta_description",
+  "text": "Alamo Lake State Park in western Arizona: bass fishing, log cabins and dark skies. Best in January, March and April; avoid the July-August heat.",
+  "new": "Alamo Lake State Park in western Arizona: bass fishing, log cabins and dark skies. Best in January, March and April."
+ },
+ {
+  "id": "Q895891",
+  "field": "summary",
+  "text": "Plan to skip July and August, when midday heat makes a garden stroll miserable and the park scores lowest.",
+  "new": "July and August bring midday heat that is hard on a garden stroll and the park scores lowest; go at opening time."
+ },
+ {
+  "id": "Q895891",
+  "field": "meta_description",
+  "text": "Boyce Thompson Arboretum, Arizona's largest botanical garden: best in March, October and November for wildflowers and fall color. Skip July and August.",
+  "new": "Boyce Thompson Arboretum, Arizona's largest botanical garden: best in March, October and November for wildflowers and fall color."
+ },
+ {
+  "id": "Q5051277",
+  "field": "summary",
+  "text": "Stay away in July and August.",
+  "new": "July and August are very hot; go at first light and carry plenty of water."
+ },
+ {
+  "id": "Q5051277",
+  "field": "meta_description",
+  "text": "Catalina State Park near Tucson: saguaros, 150+ bird species, trails and camping. Best January, March and April; avoid July and August heat.",
+  "new": "Catalina State Park near Tucson: saguaros, 150+ bird species, trails and camping. Best January, March and April."
+ },
+ {
+  "id": "Q5054046",
+  "field": "summary",
+  "text": "The water is warm enough for swimming from mid-June through August, but that is also when the park is hot and crowded, and July and August are the worst months.",
+  "new": "The water is warm enough for swimming from mid-June through August, which is also when the park is hot and crowded, with July and August the peak; arrive early."
+ },
+ {
+  "id": "Q37945844",
+  "field": "summary",
+  "text": "July and August are the months to skip, because the desert heat is at its worst.",
+  "new": "July and August bring peak desert heat; go at first light and carry plenty of water."
+ },
+ {
+  "id": "Q37945844",
+  "field": "meta_description",
+  "text": "Dankworth Pond State Park near Safford, AZ: winter birding and stocked trout. Best January, March and April; skip the July-August heat.",
+  "new": "Dankworth Pond State Park near Safford, AZ: winter birding and stocked trout. Best January, March and April."
+ },
+ {
+  "id": "Q5245226",
+  "field": "summary",
+  "text": "Summers are warm and the park is busiest in July and August, which are the months to avoid.",
+  "new": "Summers are warm and the park is busiest in July and August; arrive early on a weekday."
+ },
+ {
+  "id": "Q5245226",
+  "field": "meta_description",
+  "text": "Dead Horse Ranch State Park on the Verde River near Cottonwood, AZ: cabins, camping and trails. Best March, April and October; avoid July-August.",
+  "new": "Dead Horse Ranch State Park on the Verde River near Cottonwood, AZ: cabins, camping and trails. Best March, April and October."
+ },
+ {
+  "id": "Q5472218",
+  "field": "summary",
+  "text": "July and August are the ones to skip, since the walk between buildings is hot and the park scores lowest.",
+  "new": "July and August are hot between the buildings and the park scores lowest; visit at opening time and carry water."
+ },
+ {
+  "id": "Q5472218",
+  "field": "meta_description",
+  "text": "Fort Verde State Historic Park in Camp Verde, AZ: Arizona's best-preserved frontier fort. Best April, October and November; skip July-August.",
+  "new": "Fort Verde State Historic Park in Camp Verde, AZ: Arizona's best-preserved frontier fort. Best April, October and November."
+ },
+ {
+  "id": "Q43371126",
+  "field": "summary",
+  "text": "July and August are the months to avoid: with a hike of this length, summer heat is a real problem, and the comfort scores bottom out from June through August.",
+  "new": "With a hike of this length, summer heat is a real factor and comfort scores bottom out from June through August; go at first light."
+ },
+ {
+  "id": "Q43371126",
+  "field": "meta_description",
+  "text": "Granite Mountain Hotshots Memorial State Park near Yarnell, AZ: a 7-mile memorial hike. Best January, March and April; avoid summer heat.",
+  "new": "Granite Mountain Hotshots Memorial State Park near Yarnell, AZ: a 7-mile memorial hike. Best January, March and April."
+ },
+ {
+  "id": "Q1626227",
+  "field": "summary",
+  "text": "July and August are the ones to skip because of heat.",
+  "new": "July and August bring heat; go early in the day and carry water."
+ },
+ {
+  "id": "Q1626227",
+  "field": "meta_description",
+  "text": "Homolovi State Park near Winslow, AZ: 300+ ancestral Hopi sites and an observatory. Best March, April and October; avoid July-August heat.",
+  "new": "Homolovi State Park near Winslow, AZ: 300+ ancestral Hopi sites and an observatory. Best March, April and October."
+ },
+ {
+  "id": "Q6476115",
+  "field": "summary",
+  "text": "July and August are the months to skip unless you plan to be on the water all day, since heat and crowds peak together.",
+  "new": "July and August suit a day on the water, since heat and crowds peak together on land."
+ },
+ {
+  "id": "Q6684007",
+  "field": "summary",
+  "text": "Avoid July and August, when the heat makes the Flatiron route risky and the comfort scores hit the floor.",
+  "new": "July and August are hot enough to make the Flatiron route risky and comfort scores hit the floor; hike at first light or choose a shorter trail."
+ },
+ {
+  "id": "Q6684007",
+  "field": "meta_description",
+  "text": "Lost Dutchman State Park near Apache Junction, AZ: Superstition hikes and camping. Best January, March and April; avoid July-August heat.",
+  "new": "Lost Dutchman State Park near Apache Junction, AZ: Superstition hikes and camping. Best January, March and April."
+ },
+ {
+  "id": "Q6801146",
+  "field": "summary",
+  "text": "Avoid July and August, when the heat is severe and a walking tour becomes a chore, though the museum itself is indoors.",
+  "new": "July and August are severely hot and a walking tour is best done at opening time, though the museum itself is indoors."
+ },
+ {
+  "id": "Q6801146",
+  "field": "meta_description",
+  "text": "McFarland State Historic Park in Florence, AZ: an 1878 adobe courthouse museum. Best January, February and March; skip the July-August heat.",
+  "new": "McFarland State Historic Park in Florence, AZ: an 1878 adobe courthouse museum. Best January, February and March."
+ },
+ {
+  "id": "Q7099296",
+  "field": "summary",
+  "text": "July and August are the months to skip because the heat is severe.",
+  "new": "July and August are severely hot; go at first light and carry water."
+ },
+ {
+  "id": "Q7099296",
+  "field": "meta_description",
+  "text": "Oracle State Park near Tucson, AZ: 15 miles of trails and a dark sky park. Best January, March and April; avoid July-August heat.",
+  "new": "Oracle State Park near Tucson, AZ: 15 miles of trails and a dark sky park. Best January, March and April."
+ },
+ {
+  "id": "Q7144149",
+  "field": "meta_description",
+  "text": "Patagonia Lake State Park in Arizona: boating, camping and birding. Best December through March; skip July and August heat.",
+  "new": "Patagonia Lake State Park in Arizona: boating, camping and birding. Best December through March."
+ },
+ {
+  "id": "Q6629785",
+  "field": "summary",
+  "text": "Skip July and August.",
+  "new": "July and August are very hot; go at first light and carry plenty of water."
+ },
+ {
+  "id": "Q6629785",
+  "field": "meta_description",
+  "text": "Picacho Peak State Park near Tucson, AZ: peak hikes, wildflowers and camping. Best January, March and April; avoid July-August heat.",
+  "new": "Picacho Peak State Park near Tucson, AZ: peak hikes, wildflowers and camping. Best January, March and April."
+ },
+ {
+  "id": "Q6629765",
+  "field": "summary",
+  "text": "Avoid July and August, when the heat is high and the park is busy.",
+  "new": "July and August are hot and busy; arrive early and carry water."
+ },
+ {
+  "id": "Q6629765",
+  "field": "meta_description",
+  "text": "Red Rock State Park near Sedona, AZ: currently closed for flood damage. When open, best March, April and October; avoid July and August.",
+  "new": "Red Rock State Park near Sedona, AZ: currently closed for flood damage. When open, best March, April and October."
+ },
+ {
+  "id": "Q7351662",
+  "field": "summary",
+  "text": "July and August are the months to skip because the desert heat is severe.",
+  "new": "July and August bring severe desert heat; go at first light and carry plenty of water."
+ },
+ {
+  "id": "Q7351662",
+  "field": "meta_description",
+  "text": "Roper Lake State Park near Safford, AZ: lakeside cabins, fishing and birding. Best January, March and April; avoid July and August heat.",
+  "new": "Roper Lake State Park near Safford, AZ: lakeside cabins, fishing and birding. Best January, March and April."
+ },
+ {
+  "id": "Q7818722",
+  "field": "meta_description",
+  "text": "Tombstone Courthouse State Historic Park in Arizona: an 1882 courthouse museum. Best January, February and March; skip July-August heat.",
+  "new": "Tombstone Courthouse State Historic Park in Arizona: an 1882 courthouse museum. Best January, February and March."
+ },
+ {
+  "id": "Q7850700",
+  "field": "summary",
+  "text": "July and August are the ones to skip, because the heat makes outdoor walking unpleasant.",
+  "new": "July and August are hot for outdoor walking; go at opening time and carry water."
+ },
+ {
+  "id": "Q7850700",
+  "field": "meta_description",
+  "text": "Tubac Presidio State Historic Park in Arizona: a 1752 Spanish presidio and museum. Best January, March and April; skip July-August heat.",
+  "new": "Tubac Presidio State Historic Park in Arizona: a 1752 Spanish presidio and museum. Best January, March and April."
+ },
+ {
+  "id": "Q8061042",
+  "field": "meta_description",
+  "text": "Yuma Quartermaster Depot State Historic Park (Colorado River State Historic Park) in Arizona. Best January to March; avoid the July-August heat.",
+  "new": "Yuma Quartermaster Depot State Historic Park (Colorado River State Historic Park) in Arizona. Best January to March."
+ },
+ {
+  "id": "Q1128074",
+  "field": "summary",
+  "text": "July and August are the months to skip, since the heat is intense and much of the visit is outside.",
+  "new": "July and August are intensely hot and much of the visit is outside; go at opening time and carry water."
+ },
+ {
+  "id": "Q1128074",
+  "field": "meta_description",
+  "text": "Yuma Territorial Prison in Arizona: walk the 1876 cells and ruins above the Colorado River. Best January to March; avoid July-August heat.",
+  "new": "Yuma Territorial Prison in Arizona: walk the 1876 cells and ruins above the Colorado River. Best January to March."
+ },
+ {
+  "id": "Q4683728",
+  "field": "summary",
+  "text": "Summer is the warmest stretch, and comfort scores peak from June through September, but crowds hit their worst in July and August and bugs are moderate.",
+  "new": "Summer is the warmest stretch, and comfort scores peak from June through September, though crowds are heaviest in July and August and bugs are moderate; arrive early."
+ },
+ {
+  "id": "Q4683728",
+  "field": "summary",
+  "text": "December and January are the ones to skip, when comfort scores bottom out.",
+  "new": "December and January are the quietest months, with comfort scores at their lowest; bring layers and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q4683728",
+  "field": "meta_description",
+  "text": "Admiral William Standley State Recreation Area: small redwood grove on the Eel River. Best in April, September and October; skip January and December.",
+  "new": "Admiral William Standley State Recreation Area: small redwood grove on the Eel River. Best in April, September and October."
+ },
+ {
+  "id": "Q3363997",
+  "field": "summary",
+  "text": "July and August are the ones to skip: they are the warmest months in the scores and the busiest.",
+  "new": "July and August are the warmest months in the scores and the busiest; go early in the day."
+ },
+ {
+  "id": "Q3363997",
+  "field": "meta_description",
+  "text": "Ahjumawi Lava Springs State Park is boat-access only. Go in March, April or October for mild weather and wildflowers; skip July and August.",
+  "new": "Ahjumawi Lava Springs State Park is boat-access only. Go in March, April or October for mild weather and wildflowers."
+ },
+ {
+  "id": "Q122905630",
+  "field": "summary",
+  "text": "July and August rank worst, with the lowest comfort and the heaviest crowds.",
+  "new": "July and August bring the lowest comfort and the heaviest crowds; arrive early on a weekday."
+ },
+ {
+  "id": "Q122905630",
+  "field": "meta_description",
+  "text": "Albany State Marine Reserve in the Oakland area: a protected preserve. Best months are March, April and October; July and August rank worst.",
+  "new": "Albany State Marine Reserve in the Oakland area: a protected preserve. Best months are March, April and October."
+ },
+ {
+  "id": "Q4754128",
+  "field": "summary",
+  "text": "July and August are the months to skip: comfort drops and crowds peak.",
+  "new": "July and August see comfort drop and crowds peak; go early in the day."
+ }
+]

@@ -1,0 +1,896 @@
+[
+ {
+  "id": "Q1939190",
+  "field": "summary",
+  "text": "Bugs are at their worst in June and July, so bring repellent.",
+  "new": "Bugs are thickest in June and July; bring repellent."
+ },
+ {
+  "id": "Q26859000",
+  "field": "summary",
+  "text": "Early summer has the worst bugs, and July and August have the biggest crowds.",
+  "new": "Early summer brings the heaviest bugs, and July and August the biggest crowds; bring repellent."
+ },
+ {
+  "id": "Q26859000",
+  "field": "summary",
+  "text": "Skip January and February: comfort is very low, and some facilities and roads close in winter.",
+  "new": "January and February are quiet and cold, with comfort very low and some facilities and roads closed for winter; check before you go."
+ },
+ {
+  "id": "Q16898512",
+  "field": "summary",
+  "text": "April and November are the worst times, in between seasons with poor comfort.",
+  "new": "April and November are in-between months with poor comfort; pack for changeable weather."
+ },
+ {
+  "id": "Q16898512",
+  "field": "meta_description",
+  "text": "Placid Lake State Park, Montana: calm-water camping and fishing, plus winter skiing. Best in January, February and September; avoid April and November.",
+  "new": "Placid Lake State Park, Montana: calm-water camping and fishing, plus winter skiing. Best in January, February and September."
+ },
+ {
+  "id": "Q7368095",
+  "field": "summary",
+  "text": "July and August are the worst, with heat and lower scores, and the exposed prairie offers little shade.",
+  "new": "July and August are hot with lower scores, and the exposed prairie offers little shade; go early and bring water."
+ },
+ {
+  "id": "Q7368095",
+  "field": "meta_description",
+  "text": "Rosebud Battlefield State Park, Montana: a remote 1876 battle site on the prairie. Best January to March and fall; skip July and August.",
+  "new": "Rosebud Battlefield State Park, Montana: a remote 1876 battle site on the prairie. Best January to March and fall."
+ },
+ {
+  "id": "Q16899639",
+  "field": "summary",
+  "text": "April and November are the worst, with poor comfort and snow storms that can close the day-use area early.",
+  "new": "April and November bring poor comfort and snow storms that can close the day-use area early; check conditions before you go."
+ },
+ {
+  "id": "Q16899639",
+  "field": "meta_description",
+  "text": "Salmon Lake State Park, Montana: camping, fishing and paddling by the Clearwater River. Best September, January and February; skip April and November.",
+  "new": "Salmon Lake State Park, Montana: camping, fishing and paddling by the Clearwater River. Best September, January and February."
+ },
+ {
+  "id": "Q7580627",
+  "field": "summary",
+  "text": "April and November are the worst, with poor comfort and in-between conditions.",
+  "new": "April and November are in-between months with poor comfort; dress in layers."
+ },
+ {
+  "id": "Q7795727",
+  "field": "summary",
+  "text": "Summer is warm enough for swimming from mid-June through August, with bugs worst in June and July and crowds highest in July and August.",
+  "new": "Summer is warm enough for swimming from mid-June through August, with bugs thickest in June and July and crowds highest in July and August."
+ },
+ {
+  "id": "Q7821165",
+  "field": "summary",
+  "text": "Bugs are worst in June and July, and crowds peak in July and August.",
+  "new": "Bugs are thickest in June and July, and crowds peak in July and August; bring repellent."
+ },
+ {
+  "id": "Q28153516",
+  "field": "summary",
+  "text": "January and November are the worst, and some facilities and roads close in winter, so check before you go.",
+  "new": "January and November are the quietest months, and some facilities and roads close in winter, so check before you go."
+ },
+ {
+  "id": "Q54874282",
+  "field": "summary",
+  "text": "April and November are the worst.",
+  "new": "April and November are in-between months; dress for changeable weather."
+ },
+ {
+  "id": "Q54874282",
+  "field": "meta_description",
+  "text": "West Shore State Park, Flathead Lake, Montana: camping, boating and swimming. Best in September, January and February; skip April and November.",
+  "new": "West Shore State Park, Flathead Lake, Montana: camping, boating and swimming. Best in September, January and February."
+ },
+ {
+  "id": "Q4705811",
+  "field": "summary",
+  "text": "July and August score worst, with comfort and bugs both at the bottom of the scale, and the grounds are outdoors, so a summer visit means walking in heat.",
+  "new": "July and August are hot and buggy, with comfort and bugs both at their lowest, and the grounds are outdoors; walk early in the day."
+ },
+ {
+  "id": "Q4705811",
+  "field": "meta_description",
+  "text": "Alamance Battleground near Burlington, NC: 1771 Regulator battle site. Best in February, November and December; skip the July and August heat.",
+  "new": "Alamance Battleground near Burlington, NC: 1771 Regulator battle site. Best in February, November and December."
+ },
+ {
+  "id": "Q4890653",
+  "field": "summary",
+  "text": "July and August are the ones to skip: comfort and bugs both bottom out, and a battlefield is mostly outdoor walking.",
+  "new": "July and August are hot and buggy, with comfort and bugs both at their lowest, and a battlefield is mostly outdoor walking; go early."
+ },
+ {
+  "id": "Q5047556",
+  "field": "summary",
+  "text": "July and August are worst, when comfort and bugs both hit their lows, and the shade on sandy trails will not save you.",
+  "new": "July and August are hot and buggy, with comfort and bugs both at their lows, and the shade on sandy trails only goes so far; start early."
+ },
+ {
+  "id": "Q3364034",
+  "field": "summary",
+  "text": "July and August are the worst months for heat and bugs.",
+  "new": "July and August are hot and buggy; start early and carry repellent."
+ },
+ {
+  "id": "Q3364037",
+  "field": "summary",
+  "text": "July and August are the worst: comfort and bugs both score at the bottom, which matters in a wet, wooded place.",
+  "new": "July and August are hot and buggy, which matters in a wet, wooded place; bring repellent and go early."
+ },
+ {
+  "id": "Q3364010",
+  "field": "summary",
+  "text": "July and August are worst, with high heat and bugs.",
+  "new": "July and August bring high heat and bugs; go early and bring repellent."
+ },
+ {
+  "id": "Q3364048",
+  "field": "summary",
+  "text": "Swimming season runs roughly May to September, but July and August are worst for comfort and bugs, and a wet wooded park gets uncomfortable fast.",
+  "new": "Swimming season runs roughly May to September, but July and August are hot and buggy, and a wet wooded park gets uncomfortable fast; bring repellent and go early."
+ },
+ {
+  "id": "Q3364051",
+  "field": "summary",
+  "text": "July and August are worst, with heat and bugs scoring at the bottom.",
+  "new": "July and August bring heat and bugs; start early and carry repellent."
+ },
+ {
+  "id": "Q5712263",
+  "field": "summary",
+  "text": "July and August score worst for comfort and bugs, so if you want to see it, an early-morning walk or a cooler month is the better call.",
+  "new": "July and August are hot and buggy; an early-morning walk or a cooler month makes the visit easier."
+ },
+ {
+  "id": "Q5712263",
+  "field": "meta_description",
+  "text": "Hemlock Bluffs Nature Preserve in Cary, NC: a small, stroller-friendly preserve. Best in February, November and December; avoid July and August.",
+  "new": "Hemlock Bluffs Nature Preserve in Cary, NC: a small, stroller-friendly preserve. Best in February, November and December."
+ },
+ {
+  "id": "Q1801022",
+  "field": "summary",
+  "text": "July and August are worst for comfort and bugs, so avoid mid-summer on the trails.",
+  "new": "July and August are hot and buggy on the trails; walk early and carry repellent."
+ },
+ {
+  "id": "Q14708012",
+  "field": "summary",
+  "text": "July and August are the worst months for comfort and bugs, so save a summer trip for the water and an early start.",
+  "new": "July and August are hot and buggy; spend a summer trip on the water, with an early start."
+ },
+ {
+  "id": "Q6797548",
+  "field": "summary",
+  "text": "Swim season is roughly May to September, but July and August are worst for comfort and bugs.",
+  "new": "Swim season is roughly May to September, but July and August are hot and buggy; bring repellent."
+ },
+ {
+  "id": "Q6922218",
+  "field": "summary",
+  "text": "July and August score worst.",
+  "new": "July and August are the lowest-scoring months of the year; go early in the day."
+ },
+ {
+  "id": "Q7075722",
+  "field": "summary",
+  "text": "July and August score worst for comfort and bugs, so a hot-weather trip means a short walk early in the day.",
+  "new": "July and August are hot and buggy, so a hot-weather trip works best as a short walk early in the day."
+ },
+ {
+  "id": "Q7296418",
+  "field": "summary",
+  "text": "July and August are worst for comfort and bugs, which is rough for a hilly walk.",
+  "new": "July and August are hot and buggy for a hilly walk; start at first light and bring repellent."
+ },
+ {
+  "id": "Q7339787",
+  "field": "summary",
+  "text": "July and August are worst for comfort and bugs, though the museum gives you indoor shelter.",
+  "new": "July and August are hot and buggy, though the museum gives you indoor shelter."
+ },
+ {
+  "id": "Q7524083",
+  "field": "summary",
+  "text": "Summer is the one to skip.",
+  "new": "Summer is hot and buggy; paddle early and bring repellent."
+ },
+ {
+  "id": "Q7524083",
+  "field": "meta_description",
+  "text": "Singletary Lake State Park in North Carolina: paddle and fish a Carolina bay. Best in October, November and February; skip July and August.",
+  "new": "Singletary Lake State Park in North Carolina: paddle and fish a Carolina bay. Best in October, November and February."
+ },
+ {
+  "id": "Q7568006",
+  "field": "meta_description",
+  "text": "South Mountains State Park, NC: waterfall, trout river and 50 miles of trail. Best in March, October and November; avoid July and August heat.",
+  "new": "South Mountains State Park, NC: waterfall, trout river and 50 miles of trail. Best in March, October and November."
+ },
+ {
+  "id": "Q1935404",
+  "field": "summary",
+  "text": "July and August are the ones to skip, with the lowest comfort and the most bugs.",
+  "new": "July and August bring the lowest comfort and the most bugs; start early and carry repellent."
+ },
+ {
+  "id": "Q1935404",
+  "field": "meta_description",
+  "text": "Stone Mountain State Park, NC: a 600-foot granite dome, waterfalls and trout streams. Best in March, October and November; skip July and August.",
+  "new": "Stone Mountain State Park, NC: a 600-foot granite dome, waterfalls and trout streams. Best in March, October and November."
+ },
+ {
+  "id": "Q14708280",
+  "field": "summary",
+  "text": "Summer is the time to skip, since July and August score under 2 out of 5 for heat and bugs.",
+  "new": "Summer is hot and buggy, with July and August scoring under 2 out of 5 for heat and bugs; go early and carry repellent."
+ },
+ {
+  "id": "Q14708280",
+  "field": "meta_description",
+  "text": "William B. Umstead State Park near Raleigh: trails, lakes and camping. Best in October, November and February; skip hot, buggy July and August.",
+  "new": "William B. Umstead State Park near Raleigh: trails, lakes and camping. Best in October, November and February."
+ },
+ {
+  "id": "Q813486",
+  "field": "meta_description",
+  "text": "Beaver Lake State Park, North Dakota: prairie lake with a swim beach, cabins and trails. Best in June, September and October; skip deep winter.",
+  "new": "Beaver Lake State Park, North Dakota: prairie lake with a swim beach, cabins and trails. Best in June, September and October."
+ },
+ {
+  "id": "Q1438425",
+  "field": "meta_description",
+  "text": "Fort Abraham Lincoln State Park, North Dakota: Mandan earthlodges, fort buildings and river trails. Best in September and October; avoid midsummer.",
+  "new": "Fort Abraham Lincoln State Park, North Dakota: Mandan earthlodges, fort buildings and river trails. Best in September and October."
+ },
+ {
+  "id": "Q1438729",
+  "field": "summary",
+  "text": "May and November are the months to skip: the weather is unsettled and the season is changing.",
+  "new": "May and November are changeable months, with unsettled weather as the season turns; pack layers."
+ },
+ {
+  "id": "Q1438729",
+  "field": "meta_description",
+  "text": "Fort Stevenson State Park, North Dakota: Lake Sakakawea boating, fishing and a fort replica. Best in June and September; skip May and November.",
+  "new": "Fort Stevenson State Park, North Dakota: Lake Sakakawea boating, fishing and a fort replica. Best in June and September."
+ },
+ {
+  "id": "Q5472191",
+  "field": "summary",
+  "text": "January and February are the worst choice: very cold, little access, and little to see indoors.",
+  "new": "January and February are very cold, with little access and little to see indoors; check hours before you go."
+ },
+ {
+  "id": "Q6477619",
+  "field": "summary",
+  "text": "April and November are the months to avoid, when the weather is raw and the season is turning.",
+  "new": "April and November are raw, with the season turning; dress warm."
+ },
+ {
+  "id": "Q6477619",
+  "field": "meta_description",
+  "text": "Lake Sakakawea State Park, North Dakota: marina, salmon fishing, wind and a swim beach. Best in June, September and winter; skip April and November.",
+  "new": "Lake Sakakawea State Park, North Dakota: marina, salmon fishing, wind and a swim beach. Best in June, September and winter."
+ },
+ {
+  "id": "Q1822181",
+  "field": "meta_description",
+  "text": "Lewis and Clark State Park, North Dakota: Lake Sakakawea beach, fishing and prairie trails. Best in September and June; skip April and November.",
+  "new": "Lewis and Clark State Park, North Dakota: Lake Sakakawea beach, fishing and prairie trails. Best in September and June."
+ },
+ {
+  "id": "Q4804396",
+  "field": "summary",
+  "text": "January and February are the worst months, with cold weather, and many facilities and some roads close in winter.",
+  "new": "January and February are cold, and many facilities and some roads close in winter; check before you go."
+ },
+ {
+  "id": "Q4951402",
+  "field": "summary",
+  "text": "January and February are the worst months, and many facilities and roads close in winter.",
+  "new": "January and February are quiet, and many facilities and roads close in winter; check before you go."
+ },
+ {
+  "id": "Q14704823",
+  "field": "summary",
+  "text": "April and November are the worst months, with raw, in-between weather.",
+  "new": "April and November bring raw, in-between weather; bring layers."
+ },
+ {
+  "id": "Q34877459",
+  "field": "summary",
+  "text": "January and February are the worst months: cold, with some facilities closed, though the grounds open from sunrise to dusk.",
+  "new": "January and February are cold, with some facilities closed, though the grounds open from sunrise to dusk."
+ },
+ {
+  "id": "Q5471305",
+  "field": "summary",
+  "text": "In winter the buildings are open by appointment only, and January and February are the worst months for cold and limited access.",
+  "new": "In winter the buildings are open by appointment only, and January and February are cold with limited access; call ahead."
+ },
+ {
+  "id": "Q14704882",
+  "field": "summary",
+  "text": "July and August are the worst months: hot, buggy and humid.",
+  "new": "July and August are hot, buggy and humid; go early and bring repellent."
+ },
+ {
+  "id": "Q6234569",
+  "field": "summary",
+  "text": "Midsummer is warm, and January and February are the worst months for cold and winter driving; some facilities close in the colder months, so confirm before you go.",
+  "new": "Midsummer is warm, and January and February are cold with winter driving; some facilities close in the colder months, so confirm before you go."
+ },
+ {
+  "id": "Q7227576",
+  "field": "summary",
+  "text": "April and November are the worst months, being in-between weather.",
+  "new": "April and November are in-between months with changeable weather; bring layers."
+ },
+ {
+  "id": "Q49562498",
+  "field": "summary",
+  "text": "January and February are the worst months: it is cold, and many facilities and some roads close in winter, so check conditions before driving.",
+  "new": "January and February are cold, and many facilities and some roads close in winter; check conditions before driving."
+ },
+ {
+  "id": "Q4695078",
+  "field": "summary",
+  "text": "Winter is the one to skip.",
+  "new": "Winter is the quiet season, with the gate closed; check access before you go."
+ },
+ {
+  "id": "Q4695078",
+  "field": "meta_description",
+  "text": "Ahern State Park in Laconia: Lake Winnisquam walks, fishing and swimming. Best August to October; skip winter when the gate closes.",
+  "new": "Ahern State Park in Laconia: Lake Winnisquam walks, fishing and swimming. Best August to October."
+ },
+ {
+  "id": "Q4876355",
+  "field": "meta_description",
+  "text": "Bear Brook State Park, Allenstown NH: 40 miles of trails, ponds, camping and museums. Best September, October and winter; avoid April and May mud.",
+  "new": "Bear Brook State Park, Allenstown NH: 40 miles of trails, ponds, camping and museums. Best September, October and winter."
+ },
+ {
+  "id": "Q29641536",
+  "field": "summary",
+  "text": "Summer is pleasant but June brings the worst bugs and July and August the most people.",
+  "new": "Summer is pleasant, though June brings the thickest bugs and July and August the most people; bring repellent."
+ },
+ {
+  "id": "Q29641826",
+  "field": "summary",
+  "text": "Winter is the one to skip, when many facilities close.",
+  "new": "Winter is quiet, and many facilities close; check before you go."
+ },
+ {
+  "id": "Q29641828",
+  "field": "summary",
+  "text": "June and July score worst, when bugs are at their thickest and crowds peak, though paddling and fishing remain possible.",
+  "new": "June and July bring the thickest bugs and peak crowds, though paddling and fishing remain possible; bring repellent."
+ },
+ {
+  "id": "Q29641828",
+  "field": "meta_description",
+  "text": "Coleman State Park, Stewartstown NH: trout fishing, ATV trails and snowmobiling in the north woods. Best January, September and October; avoid June bugs.",
+  "new": "Coleman State Park, Stewartstown NH: trout fishing, ATV trails and snowmobiling in the north woods. Best January, September and October."
+ },
+ {
+  "id": "Q5284999",
+  "field": "summary",
+  "text": "Spring runoff makes the falls strongest from March through May, though May and June score worst overall for mud and bugs, and June is the buggiest month.",
+  "new": "Spring runoff makes the falls strongest from March through May, though May and June bring mud and bugs, with June the buggiest month; boots and repellent make it workable."
+ },
+ {
+  "id": "Q5284999",
+  "field": "meta_description",
+  "text": "Dixville Notch State Park, NH: Flume Brook waterfalls, Table Rock trails and winter skiing. Best September, October and January; skip May and June.",
+  "new": "Dixville Notch State Park, NH: Flume Brook waterfalls, Table Rock trails and winter skiing. Best September, October and January."
+ },
+ {
+  "id": "Q29641810",
+  "field": "summary",
+  "text": "June brings the worst bugs, and July and August the biggest crowds.",
+  "new": "June brings the thickest bugs, and July and August the biggest crowds; bring repellent."
+ },
+ {
+  "id": "Q29641863",
+  "field": "summary",
+  "text": "June brings the worst bugs, and July and August the most visitors.",
+  "new": "June brings the thickest bugs, and July and August the most visitors; bring repellent."
+ },
+ {
+  "id": "Q29641871",
+  "field": "summary",
+  "text": "Summer is pleasant but June brings the worst bugs and July and August the most visitors.",
+  "new": "Summer is pleasant, though June brings the thickest bugs and July and August the most visitors."
+ },
+ {
+  "id": "Q29641869",
+  "field": "summary",
+  "text": "June and July score lowest, with the worst bugs and heaviest crowds.",
+  "new": "June and July bring the thickest bugs and heaviest crowds; bring repellent and go early."
+ },
+ {
+  "id": "Q3364115",
+  "field": "summary",
+  "text": "June brings the worst bugs, and July and August the biggest crowds.",
+  "new": "June brings the thickest bugs, and July and August the biggest crowds; bring repellent."
+ },
+ {
+  "id": "Q7198286",
+  "field": "summary",
+  "text": "May and June are the weakest months, with mud and the worst bugs.",
+  "new": "May and June are mud and bug season; boots and repellent make it workable."
+ },
+ {
+  "id": "Q7198286",
+  "field": "meta_description",
+  "text": "Pisgah State Park, NH: the state's largest park, with 55 miles of trails, ponds and winter sports. Best January, February and October; avoid mud season.",
+  "new": "Pisgah State Park, NH: the state's largest park, with 55 miles of trails, ponds and winter sports. Best January, February and October."
+ },
+ {
+  "id": "Q2148228",
+  "field": "summary",
+  "text": "Skip January and February: it is cold, activity is low and some facilities and roads close for winter.",
+  "new": "January and February are cold and quiet, and some facilities and roads close for winter; check before you go."
+ },
+ {
+  "id": "Q7361275",
+  "field": "summary",
+  "text": "January and February are the ones to skip, since the road and facilities can close for winter.",
+  "new": "January and February are quiet, since the road and facilities can close for winter."
+ },
+ {
+  "id": "Q29641860",
+  "field": "summary",
+  "text": "Winter is the time to skip: January and February are very cold and facilities close.",
+  "new": "January and February are very cold and facilities close; winter is the quietest season."
+ },
+ {
+  "id": "Q29641823",
+  "field": "summary",
+  "text": "Skip January and February, when it is cold and facilities are limited.",
+  "new": "January and February are cold, with limited facilities; dress warm."
+ },
+ {
+  "id": "Q29641820",
+  "field": "summary",
+  "text": "January and February are the months to skip.",
+  "new": "January and February are the quietest months; check winter access."
+ },
+ {
+  "id": "Q29641815",
+  "field": "summary",
+  "text": "Skip January and February.",
+  "new": "January and February are the quietest months."
+ },
+ {
+  "id": "Q4730378",
+  "field": "summary",
+  "text": "Summer is comfortable but insects are worst in June and crowds peak in July and August, when weekend entrance fees apply.",
+  "new": "Summer is comfortable, though insects peak in June and crowds in July and August, when weekend entrance fees apply."
+ },
+ {
+  "id": "Q4730378",
+  "field": "summary",
+  "text": "Skip January and February: it is cold, activity is low, and some facilities and roads close.",
+  "new": "January and February are cold and quiet, and some facilities and roads close."
+ },
+ {
+  "id": "Q4730439",
+  "field": "summary",
+  "text": "Summer is pleasant but bugs are worst in June and the trails busiest in July and August.",
+  "new": "Summer is pleasant, though bugs peak in June and the trails are busiest in July and August."
+ },
+ {
+  "id": "Q4861485",
+  "field": "summary",
+  "text": "January and February are the ones to skip: cold, low activity, and some facilities and roads close for winter.",
+  "new": "January and February are cold and quiet, and some facilities and roads close for winter."
+ },
+ {
+  "id": "Q102896736",
+  "field": "summary",
+  "text": "July and August are the busiest and most comfortable by temperature, but June is the worst month for insects.",
+  "new": "July and August are the busiest and most comfortable by temperature, but June brings the heaviest insects; bring repellent."
+ },
+ {
+  "id": "Q5173189",
+  "field": "summary",
+  "text": "Beaches are open in summer and the water is swimmable from mid-June through August, but July and August bring crowds and June brings the worst insects.",
+  "new": "Beaches are open in summer and the water is swimmable from mid-June through August, but July and August bring crowds and June brings the heaviest insects."
+ },
+ {
+  "id": "Q5299927",
+  "field": "summary",
+  "text": "Summer is warm and comfortable but June is the worst month for insects, and July and August are the busiest.",
+  "new": "Summer is warm and comfortable, though June brings the heaviest insects and July and August are the busiest."
+ },
+ {
+  "id": "Q5299927",
+  "field": "summary",
+  "text": "January and February are the ones to skip, with cold weather, low activity and some facilities and roads closed.",
+  "new": "January and February are cold and quiet, with some facilities and roads closed."
+ },
+ {
+  "id": "Q21055467",
+  "field": "summary",
+  "text": "July and August are the busiest, and June is the worst month for insects.",
+  "new": "July and August are the busiest, and June brings the heaviest insects; bring repellent."
+ },
+ {
+  "id": "Q24257055",
+  "field": "summary",
+  "text": "Skip May and June, the weakest scores, when bugs are heavy.",
+  "new": "May and June are the lower-scoring months, with heavy bugs; bring repellent."
+ },
+ {
+  "id": "Q24257055",
+  "field": "meta_description",
+  "text": "High Point State Park, NJ: the state's highest point, monument views and skiing. Best in January, February and October; skip May and June.",
+  "new": "High Point State Park, NJ: the state's highest point, monument views and skiing. Best in January, February and October."
+ },
+ {
+  "id": "Q6083013",
+  "field": "summary",
+  "text": "Water is warm enough for swimming from mid-June through August, but July and August are the busiest and June is the worst for insects.",
+  "new": "Water is warm enough for swimming from mid-June through August, but July and August are the busiest and June brings the heaviest insects."
+ },
+ {
+  "id": "Q6096864",
+  "field": "summary",
+  "text": "May and June are the weakest, with insects at their worst.",
+  "new": "May and June are the lower-scoring months, with insects at their thickest; bring repellent."
+ },
+ {
+  "id": "Q6096864",
+  "field": "meta_description",
+  "text": "Kittatinny Valley State Park, NJ: glacial lakes, trout fishing and winter sports. Best in January, February and October; skip May and June.",
+  "new": "Kittatinny Valley State Park, NJ: glacial lakes, trout fishing and winter sports. Best in January, February and October."
+ },
+ {
+  "id": "Q6673115",
+  "field": "summary",
+  "text": "June brings the worst insects, and July and August are the busiest.",
+  "new": "June brings the thickest insects, and July and August are the busiest."
+ },
+ {
+  "id": "Q7193329",
+  "field": "summary",
+  "text": "Summer is hot and buggy, with June the worst.",
+  "new": "Summer is hot and buggy, with June the thickest; bring repellent and go early."
+ },
+ {
+  "id": "Q49546198",
+  "field": "summary",
+  "text": "July and August are the busiest, and June is the worst for insects.",
+  "new": "July and August are the busiest, and June brings the heaviest insects."
+ },
+ {
+  "id": "Q22060903",
+  "field": "summary",
+  "text": "July and August are the busiest and June is the worst month for insects.",
+  "new": "July and August are the busiest and June brings the heaviest insects."
+ },
+ {
+  "id": "Q7335027",
+  "field": "summary",
+  "text": "Skip April and May, the weakest months.",
+  "new": "April and May are the lowest-scoring months; check conditions before you go."
+ },
+ {
+  "id": "Q7335027",
+  "field": "meta_description",
+  "text": "Ringwood State Park, NJ: Skylands gardens, historic manor and Shepherd Lake. Best in September, October and January for skiing; skip April and May.",
+  "new": "Ringwood State Park, NJ: Skylands gardens, historic manor and Shepherd Lake. Best in September, October and January for skiing."
+ },
+ {
+  "id": "Q7610966",
+  "field": "summary",
+  "text": "January and February are the ones to skip, with cold weather, low activity and some facilities and roads closed.",
+  "new": "January and February are cold and quiet, with some facilities and roads closed."
+ },
+ {
+  "id": "Q7653944",
+  "field": "meta_description",
+  "text": "Swartswood State Park, NJ: glacial lake swimming, camping and winter skiing. Best in January, September and October; skip April and May.",
+  "new": "Swartswood State Park, NJ: glacial lake swimming, camping and winter skiing. Best in January, September and October."
+ },
+ {
+  "id": "Q24259875",
+  "field": "summary",
+  "text": "Summer is warm, but June is the worst month for insects and July and August are crowded.",
+  "new": "Summer is warm, though June brings the heaviest insects and July and August are crowded."
+ },
+ {
+  "id": "Q34867210",
+  "field": "summary",
+  "text": "July and August are the busiest, and June is the worst month for insects.",
+  "new": "July and August are the busiest, and June brings the heaviest insects."
+ },
+ {
+  "id": "Q7971803",
+  "field": "summary",
+  "text": "May and June are weakest, with insects at their worst.",
+  "new": "May and June are the lower-scoring months, with insects at their thickest; bring repellent."
+ },
+ {
+  "id": "Q7971803",
+  "field": "meta_description",
+  "text": "Washington Crossing State Park, NJ: Delaware River crossing site, trails and skiing. Best in January, February and October; skip May and June.",
+  "new": "Washington Crossing State Park, NJ: Delaware River crossing site, trails and skiing. Best in January, February and October."
+ },
+ {
+  "id": "Q4930612",
+  "field": "summary",
+  "text": "July and August are the ones to skip: it is hot and the lake is at its busiest, though that is also when the water is warm enough for swimming, from mid-June.",
+  "new": "July and August are hot and the lake is at its busiest, though that is also when the water is warm enough for swimming, from mid-June; go early."
+ },
+ {
+  "id": "Q4930612",
+  "field": "meta_description",
+  "text": "Bluewater Lake State Park, NM: tiger muskie fishing and camping near Grants. Best January to March; skip the busy, hot July and August.",
+  "new": "Bluewater Lake State Park, NM: tiger muskie fishing and camping near Grants. Best January to March."
+ },
+ {
+  "id": "Q4949155",
+  "field": "summary",
+  "text": "If you want the water, go in May or September to catch the swimming without the worst of the heat.",
+  "new": "If you want the water, go in May or September to catch the swimming without the peak heat."
+ },
+ {
+  "id": "Q4957687",
+  "field": "summary",
+  "text": "Summer is the busy swimming season, but June through August is punishing in the sun, so only come then if you plan to be on the water early or late.",
+  "new": "Summer is the busy swimming season, but June through August is hot in the sun, so plan to be on the water early or late."
+ },
+ {
+  "id": "Q5064824",
+  "field": "summary",
+  "text": "July and August are the ones to skip because they run hot.",
+  "new": "July and August run hot; go early in the day."
+ },
+ {
+  "id": "Q5120088",
+  "field": "summary",
+  "text": "June and July have comfortable days too but the worst mosquito pressure.",
+  "new": "June and July have comfortable days too but the heaviest mosquitoes; bring repellent."
+ },
+ {
+  "id": "Q1094168",
+  "field": "summary",
+  "text": "The Chihuahuan Desert makes summer miserable: June through August comfort is at its lowest and the sun is relentless.",
+  "new": "The Chihuahuan Desert makes summer hot: June through August comfort is at its lowest and the sun is strong; go at first light and carry water."
+ },
+ {
+  "id": "Q5180051",
+  "field": "summary",
+  "text": "June and July are warm and pleasant for the temperature but the mosquitoes are at their worst.",
+  "new": "June and July are warm and pleasant for the temperature, with the mosquitoes at their thickest; bring repellent."
+ },
+ {
+  "id": "Q5359305",
+  "field": "summary",
+  "text": "June through August is the worst stretch, hot and busy, even though the water is warmest.",
+  "new": "June through August is hot and busy, even though the water is warmest; swim early or late."
+ },
+ {
+  "id": "Q5359305",
+  "field": "summary",
+  "text": "If you want the swim, go in May or September and avoid midday.",
+  "new": "If you want the swim, go in May or September and stay to mornings and evenings."
+ },
+ {
+  "id": "Q5953558",
+  "field": "summary",
+  "text": "Summer is the one to avoid: July and August are the least comfortable and the busiest.",
+  "new": "Summer is the busiest and least comfortable season, July and August especially; go early in the day."
+ },
+ {
+  "id": "Q6510269",
+  "field": "summary",
+  "text": "June through August are punishing, with the lowest comfort scores.",
+  "new": "June through August are hot, with the lowest comfort scores; go early in the day."
+ },
+ {
+  "id": "Q6510269",
+  "field": "meta_description",
+  "text": "Leasburg Dam State Park near Las Cruces: Rio Grande paddling, birding and stargazing. Best January, March and April; avoid summer.",
+  "new": "Leasburg Dam State Park near Las Cruces: Rio Grande paddling, birding and stargazing. Best January, March and April."
+ },
+ {
+  "id": "Q6551027",
+  "field": "summary",
+  "text": "Summer is the stretch to skip.",
+  "new": "Summer is the hot, low-scoring stretch; go early in the day."
+ },
+ {
+  "id": "Q6551027",
+  "field": "meta_description",
+  "text": "Lincoln State Monument in New Mexico: Old West history, the Lincoln County War and Billy the Kid. Best in January, March and April; skip July and August.",
+  "new": "Lincoln State Monument in New Mexico: Old West history, the Lincoln County War and Billy the Kid. Best in January, March and April."
+ },
+ {
+  "id": "Q6753452",
+  "field": "summary",
+  "text": "July and August are the ones to skip: they have the lowest scores of the year, the heaviest crowds, and some bugs.",
+  "new": "July and August have the lowest scores of the year, the heaviest crowds, and some bugs; go on a weekday morning."
+ },
+ {
+  "id": "Q6753452",
+  "field": "meta_description",
+  "text": "Manzano Mountains State Park, New Mexico: quiet camping and hiking in the foothills. Best in March, April and October; skip crowded July and August.",
+  "new": "Manzano Mountains State Park, New Mexico: quiet camping and hiking in the foothills. Best in March, April and October."
+ },
+ {
+  "id": "Q6821329",
+  "field": "meta_description",
+  "text": "Mesilla Valley Bosque State Park near Las Cruces: Rio Grande birding and trails. Best in January, March and April; summer heat makes July-August a skip.",
+  "new": "Mesilla Valley Bosque State Park near Las Cruces: Rio Grande birding and trails. Best in January, March and April."
+ },
+ {
+  "id": "Q14706070",
+  "field": "meta_description",
+  "text": "Morphy Lake State Park near Mora, NM: trout fishing, canoeing and winter snow play. Best January to March; skip busy July and August.",
+  "new": "Morphy Lake State Park near Mora, NM: trout fishing, canoeing and winter snow play. Best January to March."
+ },
+ {
+  "id": "Q14706084",
+  "field": "summary",
+  "text": "From June through August comfort is at its worst and July and August are the lowest-rated months, so skip them.",
+  "new": "From June through August comfort is at its lowest, and July and August are the lowest-rated months; go at first light."
+ },
+ {
+  "id": "Q14706084",
+  "field": "meta_description",
+  "text": "Oliver Lee Memorial State Park, NM: Dog Canyon springs, a historic ranch house and desert camping. Best January, March and April; avoid July and August.",
+  "new": "Oliver Lee Memorial State Park, NM: Dog Canyon springs, a historic ranch house and desert camping. Best January, March and April."
+ },
+ {
+  "id": "Q7419899",
+  "field": "summary",
+  "text": "Skip April and November.",
+  "new": "April and November are the quiet in-between months."
+ },
+ {
+  "id": "Q7419899",
+  "field": "summary",
+  "text": "Both are the lowest-scoring months, and November has the worst comfort of the year.",
+  "new": "Both are the lowest-scoring months, and November has the lowest comfort of the year; bring warm layers."
+ },
+ {
+  "id": "Q7419899",
+  "field": "meta_description",
+  "text": "Santa Rosa Lake State Park, NM: fishing, boating, swimming and camping. Best in September, January and February; skip April and November.",
+  "new": "Santa Rosa Lake State Park, NM: fishing, boating, swimming and camping. Best in September, January and February."
+ },
+ {
+  "id": "Q7620327",
+  "field": "summary",
+  "text": "April and November are the weak months, and November has the worst comfort score of the year.",
+  "new": "April and November are the in-between months, and November has the lowest comfort score of the year; bring warm layers."
+ },
+ {
+  "id": "Q7634987",
+  "field": "summary",
+  "text": "July is the one to skip: it ranks lowest, with crowds and bugs at their worst.",
+  "new": "July ranks lowest, with crowds and bugs at their thickest; go early and bring repellent."
+ },
+ {
+  "id": "Q7634987",
+  "field": "summary",
+  "text": "November is also poor, with the worst comfort score.",
+  "new": "November is also lower-scoring, with the lowest comfort score; bring warm layers."
+ },
+ {
+  "id": "Q7634987",
+  "field": "meta_description",
+  "text": "Sugarite Canyon State Park near Raton, NM: lakes, a coal-mining camp and winter sports. Best in September and January to March; skip July. Boil water.",
+  "new": "Sugarite Canyon State Park near Raton, NM: lakes, a coal-mining camp and winter sports. Best in September and January to March. Boil water."
+ },
+ {
+  "id": "Q7637983",
+  "field": "summary",
+  "text": "April and November score lowest, and November has the worst comfort of the year, so plan around them.",
+  "new": "April and November score lowest, and November has the lowest comfort of the year, so pack layers."
+ },
+ {
+  "id": "Q7637983",
+  "field": "meta_description",
+  "text": "Sumner Lake State Park near Fort Sumner, NM: boating, swimming and lakeside camping. Best in September, January and February; skip April and November.",
+  "new": "Sumner Lake State Park near Fort Sumner, NM: boating, swimming and lakeside camping. Best in September, January and February."
+ },
+ {
+  "id": "Q7902607",
+  "field": "summary",
+  "text": "April and November are the lowest-scoring months, and November has the worst comfort of the year.",
+  "new": "April and November are the lowest-scoring months, and November has the lowest comfort of the year; bring warm layers."
+ },
+ {
+  "id": "Q7902607",
+  "field": "meta_description",
+  "text": "Ute Lake State Park, NM: 8,200-acre Canadian River reservoir for fishing, boating and camping. Best in September and winter; skip April and November.",
+  "new": "Ute Lake State Park, NM: 8,200-acre Canadian River reservoir for fishing, boating and camping. Best in September and winter."
+ },
+ {
+  "id": "Q7928566",
+  "field": "summary",
+  "text": "July and November score lowest, and November has the worst comfort, so avoid it.",
+  "new": "July and November score lowest, and November has the lowest comfort; bring warm layers."
+ },
+ {
+  "id": "Q7928566",
+  "field": "meta_description",
+  "text": "Vietnam Veterans Memorial in Angel Fire, NM: a national memorial, no longer a state park. Best in January to March and September; avoid July and November.",
+  "new": "Vietnam Veterans Memorial in Angel Fire, NM: a national memorial, no longer a state park. Best in January to March and September."
+ },
+ {
+  "id": "nps-abli",
+  "field": "summary",
+  "text": "Skip July and August: summer is hot and humid, bugs are at their worst from June through September, and comfort bottoms out.",
+  "new": "July and August are hot and humid, with bugs thickest from June through September and comfort at its lowest; go early and bring repellent."
+ },
+ {
+  "id": "nps-abli",
+  "field": "meta_description",
+  "text": "Abraham Lincoln Birthplace National Historical Park in Kentucky: best in Feb, Nov and Dec. Skip humid July and August. Cave, museum and picnic tips.",
+  "new": "Abraham Lincoln Birthplace National Historical Park in Kentucky: best in Feb, Nov and Dec. Cave, museum and picnic tips."
+ },
+ {
+  "id": "nps-afam",
+  "field": "summary",
+  "text": "Skip July and August, when the heat and bugs score worst.",
+  "new": "July and August are hot and buggy; visit in the morning."
+ },
+ {
+  "id": "nps-afam",
+  "field": "meta_description",
+  "text": "African American Civil War Memorial in Washington, DC: best in Feb, Nov and Dec, and comfortable in spring and fall. Skip sticky July and August.",
+  "new": "African American Civil War Memorial in Washington, DC: best in Feb, Nov and Dec, and comfortable in spring and fall."
+ },
+ {
+  "id": "nps-agfo",
+  "field": "meta_description",
+  "text": "Agate Fossil Beds National Monument in Nebraska: best in June, September and October. Avoid brutal winter cold and summer storms. Hiking and museum.",
+  "new": "Agate Fossil Beds National Monument in Nebraska: best in June, September and October. Hiking and museum."
+ },
+ {
+  "id": "nps-alag",
+  "field": "summary",
+  "text": "Comfort peaks from June through August, but that is also when bugs are worst, and crowds are highest in July and August.",
+  "new": "Comfort peaks from June through August, but bugs are thickest then too, and crowds are highest in July and August; bring repellent."
+ },
+ {
+  "id": "nps-aleu",
+  "field": "summary",
+  "text": "Comfort peaks from June through August, but bugs are also at their worst and crowds peak in July and August.",
+  "new": "Comfort peaks from June through August, but bugs are also at their thickest and crowds peak in July and August; bring repellent."
+ },
+ {
+  "id": "nps-amme",
+  "field": "meta_description",
+  "text": "American Memorial Park on Saipan: best in December, January and February. Dry season runs December to June; skip rainy July and August.",
+  "new": "American Memorial Park on Saipan: best in December, January and February. Dry season runs December to June; July and August are rainy."
+ },
+ {
+  "id": "nps-amis",
+  "field": "summary",
+  "text": "Skip April and November, which score lowest; weather in southwest Texas can change in minutes.",
+  "new": "April and November score lowest; weather in southwest Texas can change in minutes, so pack layers."
+ },
+ {
+  "id": "nps-amis",
+  "field": "meta_description",
+  "text": "Amistad National Recreation Area in Texas: best in January, February and September. Swim mid-June to August; skip April and November.",
+  "new": "Amistad National Recreation Area in Texas: best in January, February and September. Swim mid-June to August."
+ }
+]

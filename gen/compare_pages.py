@@ -108,6 +108,6 @@ def phenomenon_pages(summaries, band, park_card_fn):
         body = f"""<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">Natural phenomena</div><h1>{esc(h1)}</h1>
 <p class="reading" style="font-size:17px;line-height:1.6;color:var(--text-secondary)">{esc(intro)} {len(rows)} parks across the country carry this feature; the most by state: {esc(states_txt)}.</p></section>
 <div class="card"><div class="grid">{cards}</div></div>
-<p class="note">Each card shows the park's score in its own peak month for this phenomenon. Scores blend comfort, bugs, crowds and activity fit (1 = skip, 5 = ideal); see <a href="/about/">how they work</a>.</p></div>"""
+<p class="note">Each card shows the park's score in its own peak month for this phenomenon. Scores blend comfort, bugs, crowds and activity fit (1 = off-season, 5 = ideal); see <a href="/about/">how they work</a>.</p></div>"""
         out.append((f"/phenomena/{slug}/", f"{h1} ({len(rows)} parks, ranked by season)", intro[:150], body))
     return out

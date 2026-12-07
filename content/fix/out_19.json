@@ -1,0 +1,878 @@
+[
+ {
+  "id": "Q5563141",
+  "field": "summary",
+  "text": "Skip January and February.",
+  "new": "January and February are the quietest months, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q1437018",
+  "field": "summary",
+  "text": "Winter is the time to skip for the telescope: January and February score lowest, and many facilities and some roads close.",
+  "new": "Winter is the quiet season at the telescope: January and February are the coldest months, and many facilities and some roads close, so check before you go."
+ },
+ {
+  "id": "Q5608787",
+  "field": "summary",
+  "text": "January and December are the ones to skip, as they are cold with the lowest comfort scores of the year.",
+  "new": "January and December are cold and the quietest months; dress warm and keep outings short."
+ },
+ {
+  "id": "Q5608787",
+  "field": "meta_description",
+  "text": "Griffin Bay State Park, San Juan County: a small marine park with two campsites. Best in April, September and October; skip January and December.",
+  "new": "Griffin Bay State Park, San Juan County: a small marine park with two campsites. Best in April, September and October."
+ },
+ {
+  "id": "Q5608934",
+  "field": "summary",
+  "text": "January and December are the ones to skip, with cold, wet, windy conditions and the lowest comfort scores.",
+  "new": "January and December are cold and wet; layers and rain gear make it workable."
+ },
+ {
+  "id": "Q106423093",
+  "field": "summary",
+  "text": "January and February are the months to skip.",
+  "new": "January and February are the quietest months, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q5899352",
+  "field": "summary",
+  "text": "January and December are the ones to skip: cold, wet water makes the crossing less pleasant and comfort scores are lowest.",
+  "new": "January and December are cold and wet; layers and rain gear make it workable."
+ },
+ {
+  "id": "Q5899349",
+  "field": "summary",
+  "text": "January and December are the ones to skip, as they are cold and wet with the lowest comfort scores.",
+  "new": "January and December are cold and wet; layers and rain gear make it workable."
+ },
+ {
+  "id": "Q5899349",
+  "field": "meta_description",
+  "text": "Hope Island Marine State Park, Skagit County: boat-in camping and beaches. Best in June, July and September; skip January and December.",
+  "new": "Hope Island Marine State Park, Skagit County: boat-in camping and beaches. Best in June, July and September."
+ },
+ {
+  "id": "Q49504510",
+  "field": "summary",
+  "text": "January and December are the months to skip: cold and low on comfort.",
+  "new": "January and December are cold and quiet; dress warm and keep outings short."
+ },
+ {
+  "id": "Q49504510",
+  "field": "meta_description",
+  "text": "Iceberg Island State Marine Park, Everett area: little detail on record. Best in April, September and October; skip January and December.",
+  "new": "Iceberg Island State Marine Park, Everett area: little detail on record. Best in April, September and October."
+ },
+ {
+  "id": "Q5995639",
+  "field": "summary",
+  "text": "October and November are the ones to skip: they have the lowest comfort scores and little going on.",
+  "new": "October and November are the quietest months of the year, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q5998740",
+  "field": "summary",
+  "text": "January and December are the ones to skip, with the lowest comfort scores of the year.",
+  "new": "January and December are the quietest months of the year, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q6072607",
+  "field": "summary",
+  "text": "Skip January and February.",
+  "new": "January and February are the quietest months, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q49506125",
+  "field": "summary",
+  "text": "January and December are the ones to skip, as they are cold with the lowest comfort scores and little reason to linger outdoors.",
+  "new": "January and December are cold and the quietest months; dress warm and keep outings short."
+ },
+ {
+  "id": "Q49506125",
+  "field": "meta_description",
+  "text": "Jackson House State Park Heritage Site, Winlock, WA: 1850 pioneer cabin and picnic spot. Best April, September, October; skip January and December.",
+  "new": "Jackson House State Park Heritage Site, Winlock, WA: 1850 pioneer cabin and picnic spot. Best April, September, October."
+ },
+ {
+  "id": "Q49506598",
+  "field": "summary",
+  "text": "January and December are the ones to skip, as they are cold and wet with the lowest comfort scores.",
+  "new": "January and December are cold and wet; layers and rain gear make it workable."
+ },
+ {
+  "id": "Q6160986",
+  "field": "summary",
+  "text": "January and December are the ones to skip, with cold, wet weather and the lowest comfort scores.",
+  "new": "January and December are cold and wet; layers and rain gear make it workable."
+ },
+ {
+  "id": "Q6160986",
+  "field": "meta_description",
+  "text": "Jarrell Cove State Park on Harstine Island: camping, boat moorage and calm water. Best June, July and September; skip cold, wet January and December.",
+  "new": "Jarrell Cove State Park on Harstine Island: camping, boat moorage and calm water. Best June, July and September."
+ },
+ {
+  "id": "Q15229626",
+  "field": "summary",
+  "text": "January and December are the ones to skip, as they are cold with the lowest comfort scores.",
+  "new": "January and December are cold and the quietest months; dress warm and keep outings short."
+ },
+ {
+  "id": "Q6275225",
+  "field": "summary",
+  "text": "January and December are the ones to skip.",
+  "new": "January and December are the quietest months of the year, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q6287898",
+  "field": "summary",
+  "text": "January and December are the ones to skip, as they are cold with the lowest comfort scores.",
+  "new": "January and December are cold and the quietest months; dress warm and keep outings short."
+ },
+ {
+  "id": "Q6287898",
+  "field": "meta_description",
+  "text": "Joseph Whidbey State Park, Oak Harbor, WA: beach, sunsets and a day-use trail. Best in April, June and September; skip January and December.",
+  "new": "Joseph Whidbey State Park, Oak Harbor, WA: beach, sunsets and a day-use trail. Best in April, June and September."
+ },
+ {
+  "id": "Q14713773",
+  "field": "summary",
+  "text": "January and December are the ones to skip, as they are cold and low on comfort.",
+  "new": "January and December are cold and the quietest months; dress warm and keep outings short."
+ },
+ {
+  "id": "Q14713773",
+  "field": "meta_description",
+  "text": "Kanaskat-Palmer State Park, Green River Gorge, WA: camping, trails and whitewater. Best in April, May and September; skip January and December.",
+  "new": "Kanaskat-Palmer State Park, Green River Gorge, WA: camping, trails and whitewater. Best in April, May and September."
+ },
+ {
+  "id": "Q6414096",
+  "field": "summary",
+  "text": "January and December are the ones to skip, as they are cold with the lowest comfort scores.",
+  "new": "January and December are cold and the quietest months; dress warm and keep outings short."
+ },
+ {
+  "id": "Q6418314",
+  "field": "summary",
+  "text": "January and December are the ones to skip, with cold, wet weather and the lowest comfort scores.",
+  "new": "January and December are cold and wet; layers and rain gear make it workable."
+ },
+ {
+  "id": "Q6420808",
+  "field": "summary",
+  "text": "Skip July and November.",
+  "new": "July and November are the quietest months, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q6420808",
+  "field": "summary",
+  "text": "July is the hottest stretch, with high comfort scores but the worst bugs, and the Swale Canyon section closes June 21 through October 8 each year for fire danger.",
+  "new": "July is the hottest stretch, with high comfort scores and the heaviest bugs; the Swale Canyon section closes June 21 through October 8 each year for fire danger, so plan other routes then."
+ },
+ {
+  "id": "Q6430916",
+  "field": "summary",
+  "text": "January and December are the ones to skip, as they are cold with the lowest comfort scores.",
+  "new": "January and December are cold and the quietest months; dress warm and keep outings short."
+ },
+ {
+  "id": "Q6475308",
+  "field": "summary",
+  "text": "July and November are the ones to skip.",
+  "new": "July and November are the quietest months of the year, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q6475308",
+  "field": "summary",
+  "text": "July is the hottest and most crowded stretch, with bugs at their worst.",
+  "new": "July is the hottest and most crowded stretch, with bugs at their peak; early mornings and repellent make it workable."
+ },
+ {
+  "id": "Q1800913",
+  "field": "summary",
+  "text": "Spring brings waterfalls, which run strongest from March to May, but April and November are the ones to skip: they have the lowest scores and the least going on.",
+  "new": "Spring brings waterfalls, which run strongest from March to May; April and November are the quieter months, with less going on."
+ },
+ {
+  "id": "Q6477630",
+  "field": "summary",
+  "text": "January and December are the ones to skip, with cold, wet weather and the lowest comfort scores.",
+  "new": "January and December are cold and wet; layers and rain gear make it workable."
+ },
+ {
+  "id": "Q6477924",
+  "field": "summary",
+  "text": "January and December are the ones to skip, as they are cold and wet with the lowest comfort scores.",
+  "new": "January and December are cold and wet; layers and rain gear make it workable."
+ },
+ {
+  "id": "Q3825815",
+  "field": "summary",
+  "text": "Comfort is strong from June through September, and the water is swimmable mid-June through August, but July and November are the ones to skip.",
+  "new": "Comfort is strong from June through September, and the water is swimmable mid-June through August; July is busy and November is quiet."
+ },
+ {
+  "id": "Q141958214",
+  "field": "summary",
+  "text": "January and December are the ones to skip, as they are cold with the lowest comfort scores.",
+  "new": "January and December are cold and the quietest months; dress warm and keep outings short."
+ },
+ {
+  "id": "Q141958214",
+  "field": "meta_description",
+  "text": "Larabee State Park, Everett area: little detail on record. Best in April, September and October; skip cold January and December.",
+  "new": "Larabee State Park, Everett area: little detail on record. Best in April, September and October."
+ },
+ {
+  "id": "Q1464919",
+  "field": "summary",
+  "text": "January and December are the ones to skip, with cold weather and the lowest comfort scores.",
+  "new": "January and December are cold and the quietest months; dress warm and keep outings short."
+ },
+ {
+  "id": "Q1810449",
+  "field": "summary",
+  "text": "January and December are the ones to skip.",
+  "new": "January and December are the quietest months of the year, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q6537229",
+  "field": "summary",
+  "text": "January and December are the ones to skip, as they are cold and low on comfort, and wet trails are rougher on horse and rider.",
+  "new": "January and December are cold and wet; layers and rain gear make it workable."
+ },
+ {
+  "id": "Q6537232",
+  "field": "summary",
+  "text": "Skip January and February: it is cold, many facilities and some roads close in winter, and there is little to do.",
+  "new": "January and February are cold, and many facilities and some roads close in winter, with little going on; check before you go."
+ },
+ {
+  "id": "Q6537232",
+  "field": "meta_description",
+  "text": "Lewis & Clark Trail State Park in Washington: shaded Touchet River camping and tubing. Best August to October; skip January and February.",
+  "new": "Lewis & Clark Trail State Park in Washington: shaded Touchet River camping and tubing. Best August to October."
+ },
+ {
+  "id": "Q6550987",
+  "field": "summary",
+  "text": "Skip January and February.",
+  "new": "January and February are the quietest months, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q6550987",
+  "field": "meta_description",
+  "text": "Lincoln Rock State Park near Wenatchee: lake swimming, paddling and camping on the Columbia. Best August to October; skip January and February.",
+  "new": "Lincoln Rock State Park near Wenatchee: lake swimming, paddling and camping on the Columbia. Best August to October."
+ },
+ {
+  "id": "Q6781202",
+  "field": "summary",
+  "text": "Skip January and February, which score lowest.",
+  "new": "January and February are the quietest months, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q6781202",
+  "field": "meta_description",
+  "text": "Maryhill State Park on the Columbia River: waterfront camping and a beach. Best August to October; skip January and February.",
+  "new": "Maryhill State Park on the Columbia River: waterfront camping and a beach. Best August to October."
+ },
+ {
+  "id": "Q1915309",
+  "field": "meta_description",
+  "text": "McMicken Island Marine State Park in Puget Sound: boat-in island with a tide-walk. Best June, July and September; skip December and January.",
+  "new": "McMicken Island Marine State Park in Puget Sound: boat-in island with a tide-walk. Best June, July and September."
+ },
+ {
+  "id": "Q19875818",
+  "field": "meta_description",
+  "text": "Mount Spokane State Park near Spokane: 100 miles of trails, groomed winter routes. Best January to March and September; avoid November.",
+  "new": "Mount Spokane State Park near Spokane: 100 miles of trails, groomed winter routes. Best January to March and September."
+ },
+ {
+  "id": "Q7083061",
+  "field": "meta_description",
+  "text": "Olallie State Park near North Bend: waterfalls on the South Fork Snoqualmie River. Best April, May and September; skip December and January.",
+  "new": "Olallie State Park near North Bend: waterfalls on the South Fork Snoqualmie River. Best April, May and September."
+ },
+ {
+  "id": "Q14713863",
+  "field": "meta_description",
+  "text": "Olmstead Place State Park near Ellensburg: a pioneer farm to tour and walk. Best September and winter snow season; avoid November.",
+  "new": "Olmstead Place State Park near Ellensburg: a pioneer farm to tour and walk. Best September and winter snow season."
+ },
+ {
+  "id": "Q7134340",
+  "field": "meta_description",
+  "text": "Paradise Point State Park near Ridgefield: riverfront camping, swimming and disc golf. Best April, June and September; skip winter.",
+  "new": "Paradise Point State Park near Ridgefield: riverfront camping, swimming and disc golf. Best April, June and September."
+ },
+ {
+  "id": "Q20712458",
+  "field": "summary",
+  "text": "Skip January and February: they score lowest, and many facilities and some roads close in winter.",
+  "new": "January and February are the quieter months, and many facilities and some roads close in winter; check before you go."
+ },
+ {
+  "id": "Q7578877",
+  "field": "summary",
+  "text": "January and February are the worst: many facilities and some roads close in winter, so check before you go.",
+  "new": "January and February are winter months when many facilities and some roads close; check before you go."
+ },
+ {
+  "id": "Q49564994",
+  "field": "meta_description",
+  "text": "Squak Mountain State Park near Renton. Few details on record; April, September and October score best, January and December worst.",
+  "new": "Squak Mountain State Park near Renton. Few details on record; April, September and October score best."
+ },
+ {
+  "id": "Q49565018",
+  "field": "meta_description",
+  "text": "Squaxin Island State Park in the Tacoma area. Little detail on record; April, September and October score best, winter worst.",
+  "new": "Squaxin Island State Park in the Tacoma area. Little detail on record; April, September and October score best."
+ },
+ {
+  "id": "Q7582271",
+  "field": "summary",
+  "text": "July is the worst month, followed by November, so skip midsummer heat and the in-between weeks before snow arrives.",
+  "new": "July is hot and November is the in-between stretch before snow arrives; go early in the day in midsummer and bring layers in November."
+ },
+ {
+  "id": "Q7605408",
+  "field": "summary",
+  "text": "January and February are the worst: many facilities and some roads close in winter.",
+  "new": "January and February are winter months when many facilities and some roads close."
+ },
+ {
+  "id": "Q7611158",
+  "field": "summary",
+  "text": "Midsummer scores lower, and January and February are the worst because of the cold and winter closures.",
+  "new": "Midsummer scores lower; January and February are cold, with winter closures, so check before you go."
+ },
+ {
+  "id": "Q7611161",
+  "field": "summary",
+  "text": "January and February are the worst: the summit road is not maintained in winter, so plan on it being hard or impossible to drive.",
+  "new": "January and February bring winter conditions: the summit road is not maintained, so plan on it being hard or impossible to drive."
+ },
+ {
+  "id": "Q49567056",
+  "field": "meta_description",
+  "text": "Sucia Island State Park in the Everett area. Little detail on record; April, September and October score best, winter worst.",
+  "new": "Sucia Island State Park in the Everett area. Little detail on record; April, September and October score best."
+ },
+ {
+  "id": "Q7638389",
+  "field": "summary",
+  "text": "January and February score worst because many facilities and some roads close in winter, and water at sites 1 to 31 may be turned off any time after October.",
+  "new": "January and February are winter months when many facilities and some roads close, and water at sites 1 to 31 may be turned off any time after October."
+ },
+ {
+  "id": "Q49572511",
+  "field": "summary",
+  "text": "Avoid the reef-lined west cove when landing, and pack out all your trash.",
+  "new": "Take care landing at the reef-lined west cove, and pack out all your trash."
+ },
+ {
+  "id": "Q7857724",
+  "field": "summary",
+  "text": "January and February score worst because many facilities and some roads close in winter.",
+  "new": "January and February are winter months when many facilities and some roads close."
+ },
+ {
+  "id": "Q49576647",
+  "field": "summary",
+  "text": "Sites are mostly full hookup, with a couple of hiker/biker sites, and most visitors skip tent camping because of strong winds.",
+  "new": "Sites are mostly full hookup, with a couple of hiker/biker sites; strong winds make tent camping a challenge, so bring sturdy stakes."
+ },
+ {
+  "id": "Q473737",
+  "field": "meta_description",
+  "text": "Amnicon Falls State Park, Wisconsin: river waterfalls best in spring runoff and early October color. When to visit, what to do and what to skip.",
+  "new": "Amnicon Falls State Park, Wisconsin: river waterfalls best in spring runoff and early October color. When to visit and what to do."
+ },
+ {
+  "id": "Q4832928",
+  "field": "summary",
+  "text": "Biting insects are at their worst in June, and July and August are the busiest months.",
+  "new": "Biting insects peak in June, and July and August are the busiest months."
+ },
+ {
+  "id": "Q858484",
+  "field": "summary",
+  "text": "January and February are the worst months.",
+  "new": "January and February are the quietest months, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q999659",
+  "field": "summary",
+  "text": "Swimming is comfortable from mid-June through August, though June is when insects are at their worst and summer weekends are the busiest.",
+  "new": "Swimming is comfortable from mid-June through August, though June is when insects peak and summer weekends are the busiest."
+ },
+ {
+  "id": "Q1131404",
+  "field": "summary",
+  "text": "June brings the worst biting insects, and July and August draw the biggest crowds, so weekdays help.",
+  "new": "June brings peak biting insects numbers, and July and August draw the biggest crowds, so weekdays help."
+ },
+ {
+  "id": "Q14714432",
+  "field": "meta_description",
+  "text": "Devil's Lake State Park, Wisconsin: quartzite bluffs, beaches and 30 miles of trails. Best in September and October; avoid summer crowds.",
+  "new": "Devil's Lake State Park, Wisconsin: quartzite bluffs, beaches and 30 miles of trails. Best in September and October."
+ },
+ {
+  "id": "Q5589540",
+  "field": "summary",
+  "text": "May and June are the weakest months, and June is when insects are at their worst.",
+  "new": "May and June are the quieter shoulder months, and June is when insects peak."
+ },
+ {
+  "id": "Q5589619",
+  "field": "summary",
+  "text": "May and June are the weakest months, with June the worst for insects.",
+  "new": "May and June are the quieter shoulder months, with insects peaking in June, so pack repellent."
+ },
+ {
+  "id": "Q5674991",
+  "field": "summary",
+  "text": "The water is warm enough for swimming from mid-June through August, but June is the worst month for insects and July and August bring the biggest crowds.",
+  "new": "The water is warm enough for swimming from mid-June through August, but June is peak insect season and July and August bring the biggest crowds."
+ },
+ {
+  "id": "Q5755042",
+  "field": "summary",
+  "text": "June is the worst for insects, and July and August are the busiest, particularly on the water.",
+  "new": "June is peak insect season, and July and August are the busiest, particularly on the water."
+ },
+ {
+  "id": "Q6476433",
+  "field": "summary",
+  "text": "The water is warm enough for swimming from mid-June through August, though June is the worst month for insects and July and August are the busiest.",
+  "new": "The water is warm enough for swimming from mid-June through August, though June is peak insect season and July and August are the busiest."
+ },
+ {
+  "id": "Q6479043",
+  "field": "summary",
+  "text": "June brings the worst insects.",
+  "new": "June brings peak insects numbers, so pack repellent."
+ },
+ {
+  "id": "Q3363988",
+  "field": "summary",
+  "text": "Summer brings the most boaters and campers in July and August, and June is the worst month for biting insects, which matters in backwaters.",
+  "new": "Summer brings the most boaters and campers in July and August, and June is peak biting insect season, which matters in backwaters."
+ },
+ {
+  "id": "Q946429",
+  "field": "summary",
+  "text": "June is the worst for insects, and July and August are the busiest.",
+  "new": "June is peak insect season, and July and August are the busiest."
+ },
+ {
+  "id": "Q14714563",
+  "field": "summary",
+  "text": "May and June are the weakest months, with June the worst for insects.",
+  "new": "May and June are the quieter shoulder months, with insects peaking in June, so pack repellent."
+ },
+ {
+  "id": "Q7019011",
+  "field": "summary",
+  "text": "Summer brings the most visitors in July and August, and June is the worst month for insects.",
+  "new": "Summer brings the most visitors in July and August, and June is peak insect season, so pack repellent."
+ },
+ {
+  "id": "Q7148600",
+  "field": "summary",
+  "text": "June is the worst for insects, and July and August are the busiest, so weekdays help.",
+  "new": "June is peak insect season, and July and August are the busiest, so weekdays help."
+ },
+ {
+  "id": "Q7162369",
+  "field": "summary",
+  "text": "June is the worst month for insects, and July and August are the busiest.",
+  "new": "June is peak insect season, and July and August are the busiest."
+ },
+ {
+  "id": "Q7162965",
+  "field": "summary",
+  "text": "July and August are the busiest months, and June is the worst for insects.",
+  "new": "July and August are the busiest months, and June is peak insect season, so pack repellent."
+ },
+ {
+  "id": "Q3363993",
+  "field": "summary",
+  "text": "Summer is better for canoeing, though June is the worst month for insects on the water and July and August are the busiest.",
+  "new": "Summer is better for canoeing, though June is peak insect season on the water and July and August are the busiest."
+ },
+ {
+  "id": "Q7234773",
+  "field": "summary",
+  "text": "June is the worst month for insects, and July and August are the busiest, since Door County fills up in summer.",
+  "new": "June is peak insect season, and July and August are the busiest, since Door County fills up in summer."
+ },
+ {
+  "id": "Q2042776",
+  "field": "summary",
+  "text": "May and June are the weakest months, with June worst for insects.",
+  "new": "May and June are the quieter shoulder months, with insects peaking in June, so pack repellent."
+ },
+ {
+  "id": "Q14714597",
+  "field": "summary",
+  "text": "Summer is the most comfortable for temperature, but the bug scores are at their worst in June and the park is busiest in July and August.",
+  "new": "Summer is the most comfortable for temperature, though bugs peak in June and the park is busiest in July and August."
+ },
+ {
+  "id": "Q14714597",
+  "field": "summary",
+  "text": "Skip January and February: it is bitterly cold, and many facilities and some roads close for winter, so check before driving out.",
+  "new": "January and February are bitterly cold, and many facilities and some roads close for winter; check before driving out."
+ },
+ {
+  "id": "Q7621008",
+  "field": "summary",
+  "text": "Avoid January and February: deep cold, and many facilities and some roads close in winter.",
+  "new": "January and February bring deep cold, and many facilities and some roads close in winter; dress warm and check ahead."
+ },
+ {
+  "id": "Q12071323",
+  "field": "summary",
+  "text": "Summer is warm and pleasant for paddling but brings mosquitoes, with June the worst.",
+  "new": "Summer is warm and pleasant for paddling but brings mosquitoes, peaking in June; pack repellent."
+ },
+ {
+  "id": "Q12071323",
+  "field": "summary",
+  "text": "January and February are the ones to skip: it is very cold and many facilities and some roads close for the season, so confirm before you drive.",
+  "new": "January and February are cold and the quietest months; dress warm and keep outings short."
+ },
+ {
+  "id": "Q7995878",
+  "field": "summary",
+  "text": "Skip January and February: cold, and many facilities and some roads close in winter.",
+  "new": "January and February are cold, and many facilities and some roads close in winter; check before you go."
+ },
+ {
+  "id": "Q14714657",
+  "field": "summary",
+  "text": "May and June are the ones to skip, when bugs build and little is special.",
+  "new": "May and June are the quieter shoulder months, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q14714657",
+  "field": "meta_description",
+  "text": "Wildcat Mountain State Park, WI: Kickapoo valley views, trails and winter skiing. Best in October, January and February; skip May and June.",
+  "new": "Wildcat Mountain State Park, WI: Kickapoo valley views, trails and winter skiing. Best in October, January and February."
+ },
+ {
+  "id": "Q8022351",
+  "field": "summary",
+  "text": "Skip January and February: many facilities and some roads close in winter.",
+  "new": "January and February are cold, and many facilities and some roads close in winter; check before you go."
+ },
+ {
+  "id": "Q989464",
+  "field": "summary",
+  "text": "Skip January and February: it is very cold and many facilities and some roads close in winter.",
+  "new": "January and February are very cold, and many facilities and some roads close in winter; check before you go."
+ },
+ {
+  "id": "Q8051991",
+  "field": "summary",
+  "text": "Skip April and May, when it is muddy and cool and there is little to do.",
+  "new": "April and May are muddy and cool with little going on; waterproof boots and a quiet pace make it workable."
+ },
+ {
+  "id": "Q8051991",
+  "field": "meta_description",
+  "text": "Yellowstone Lake State Park, WI: swimming, camping and winter sports. Best in January, September and October; skip April and May.",
+  "new": "Yellowstone Lake State Park, WI: swimming, camping and winter sports. Best in January, September and October."
+ },
+ {
+  "id": "Q14713964",
+  "field": "summary",
+  "text": "Mosquito season is worst in June, and July and August are the busiest months, so go on a weekday if you can.",
+  "new": "Mosquito season peaks in June, and July and August are the busiest months; go on a weekday if you can."
+ },
+ {
+  "id": "Q14713964",
+  "field": "meta_description",
+  "text": "Audra State Park, WV: river swimming, paddling, a cave and 65 campsites. Best August to October; skip January and February. Seasonal guide.",
+  "new": "Audra State Park, WV: river swimming, paddling, a cave and 65 campsites. Best August to October. Seasonal guide."
+ },
+ {
+  "id": "Q4837623",
+  "field": "summary",
+  "text": "Summer is workable but it is the buggiest stretch, with June the worst, and July and August draw the biggest crowds.",
+  "new": "Summer is workable but it is the buggiest stretch, peaking in June, and July and August draw the biggest crowds."
+ },
+ {
+  "id": "Q4837623",
+  "field": "meta_description",
+  "text": "Babcock State Park, WV: the Glade Creek Grist Mill, cabins and gorge hiking. Best September through November; avoid January and February.",
+  "new": "Babcock State Park, WV: the Glade Creek Grist Mill, cabins and gorge hiking. Best September through November."
+ },
+ {
+  "id": "Q4879578",
+  "field": "summary",
+  "text": "May and June are the weak spots, with June the worst for mosquitoes.",
+  "new": "May and June are the quieter shoulder months, with mosquitoes peaking in June, so pack repellent."
+ },
+ {
+  "id": "Q4892101",
+  "field": "summary",
+  "text": "July and August bring the most people, and June is the worst for mosquitoes.",
+  "new": "July and August bring the most people, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q2422073",
+  "field": "summary",
+  "text": "Summer is pleasant for comfort but brings the thickest crowds in July and August and the worst mosquitoes in June.",
+  "new": "Summer is pleasant for comfort but brings the thickest crowds in July and August and peak mosquito numbers in June, so pack repellent."
+ },
+ {
+  "id": "Q742819",
+  "field": "summary",
+  "text": "June is the worst for mosquitoes, and July and August are the busiest.",
+  "new": "June is peak mosquito season, and July and August are the busiest."
+ },
+ {
+  "id": "Q4930583",
+  "field": "summary",
+  "text": "Summer is comfortable but crowded in July and August, and June is the worst month for bugs.",
+  "new": "Summer is comfortable but crowded in July and August, and June is peak bug season, so pack repellent."
+ },
+ {
+  "id": "Q5027102",
+  "field": "summary",
+  "text": "Swimming is realistic from mid-June through August, but those weeks bring the crowds, and June is the worst for mosquitoes.",
+  "new": "Swimming is realistic from mid-June through August, but those weeks bring the crowds, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q3364026",
+  "field": "summary",
+  "text": "Summer scores well for comfort and the water is warm enough to swim from mid-June, but July and August are the busiest and June is the worst for mosquitoes.",
+  "new": "Summer scores well for comfort and the water is warm enough to swim from mid-June, but July and August are the busiest and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q5044056",
+  "field": "summary",
+  "text": "Summer is comfortable, but July and August are the busiest, and June is the worst month for mosquitoes.",
+  "new": "Summer is comfortable, but July and August are the busiest, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q5049180",
+  "field": "summary",
+  "text": "Summer is comfortable, but July and August are the busiest, and June brings the worst mosquitoes.",
+  "new": "Summer is comfortable, but July and August are the busiest, and June brings peak mosquitoes numbers, so pack repellent."
+ },
+ {
+  "id": "Q5052292",
+  "field": "summary",
+  "text": "The deep forest shade makes summer comfortable, but July and August are the busiest, and June has the worst mosquitoes.",
+  "new": "The deep forest shade makes summer comfortable, but July and August are the busiest, and June brings peak mosquitoes numbers, so pack repellent."
+ },
+ {
+  "id": "Q5096827",
+  "field": "summary",
+  "text": "Summer crowds are heaviest in July and August, and June has the worst mosquitoes.",
+  "new": "Summer crowds are heaviest in July and August, and June brings peak mosquitoes numbers, so pack repellent."
+ },
+ {
+  "id": "Q5308365",
+  "field": "summary",
+  "text": "Summer is comfortable, but July and August are the busiest, and June is the worst for mosquitoes.",
+  "new": "Summer is comfortable, but July and August are the busiest, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q5603758",
+  "field": "summary",
+  "text": "May and June are the weakest months, and June in particular is the worst for mosquitoes.",
+  "new": "May and June are the quieter shoulder months, and mosquitoes peak in June."
+ },
+ {
+  "id": "Q5685231",
+  "field": "summary",
+  "text": "Summer is warm, but July and August are the busiest, and June is the worst for mosquitoes.",
+  "new": "Summer is warm, but July and August are the busiest, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q5882225",
+  "field": "summary",
+  "text": "Summer is comfortable under the trees, but July and August are the busiest, and June is the worst month for mosquitoes.",
+  "new": "Summer is comfortable under the trees, but July and August are the busiest, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q6649050",
+  "field": "summary",
+  "text": "Summer is comfortable, but July and August are the busiest, and June is the worst for mosquitoes.",
+  "new": "Summer is comfortable, but July and August are the busiest, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q6684222",
+  "field": "summary",
+  "text": "July and August are the busiest weeks, and June is the worst for mosquitoes, so September and October give the best mix of comfort and quiet.",
+  "new": "July and August are the busiest weeks, and mosquitoes peak in June; September and October give the best mix of comfort and quiet."
+ },
+ {
+  "id": "Q6898540",
+  "field": "summary",
+  "text": "July and August are the busiest, and June is the worst for mosquitoes.",
+  "new": "July and August are the busiest, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q6903052",
+  "field": "summary",
+  "text": "If you do pass through the area, the scoring that applies to the region says March, September and October are the most pleasant months, with June the worst for mosquitoes and July and August the busiest.",
+  "new": "If you do pass through the area, the scoring for the region says March, September and October are the most pleasant months, with mosquitoes peaking in June and July and August the busiest."
+ },
+ {
+  "id": "Q7054143",
+  "field": "summary",
+  "text": "Summer is warm, but July and August are the busiest, and June is the worst for mosquitoes, which can be bad in the shade along a trail.",
+  "new": "Summer is warm, but July and August are the busiest, and June is peak mosquito season, which can be bad in the shade along a trail."
+ },
+ {
+  "id": "Q7196315",
+  "field": "summary",
+  "text": "Summer is comfortable under the trees, but July and August are the busiest, and June is the worst for mosquitoes.",
+  "new": "Summer is comfortable under the trees, but July and August are the busiest, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q7197385",
+  "field": "summary",
+  "text": "Summer is comfortable, but July and August are the busiest, and June is the worst for bugs.",
+  "new": "Summer is comfortable, but July and August are the busiest, and June is peak bug season, so pack repellent."
+ },
+ {
+  "id": "Q3364086",
+  "field": "summary",
+  "text": "May and June are the weakest months, and June is the worst for mosquitoes.",
+  "new": "May and June are the quieter shoulder months, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q7619368",
+  "field": "summary",
+  "text": "Summer is comfortable, but July and August are the busiest, and June is the worst for mosquitoes.",
+  "new": "Summer is comfortable, but July and August are the busiest, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q7819030",
+  "field": "summary",
+  "text": "Summer is comfortable, but July and August are the busiest, and June is the worst for mosquitoes.",
+  "new": "Summer is comfortable, but July and August are the busiest, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q14714352",
+  "field": "summary",
+  "text": "July and August are the busiest, and June is the worst for mosquitoes along the river.",
+  "new": "July and August are the busiest, and June is peak mosquito season along the river."
+ },
+ {
+  "id": "Q7858161",
+  "field": "summary",
+  "text": "The splash pad and golf make summer easy, but July and August are the busiest, and June has the worst mosquitoes.",
+  "new": "The splash pad and golf make summer easy, but July and August are the busiest, and June brings peak mosquitoes numbers, so pack repellent."
+ },
+ {
+  "id": "Q7859830",
+  "field": "summary",
+  "text": "Summer is comfortable, but July and August are the busiest, and June is the worst for mosquitoes.",
+  "new": "Summer is comfortable, but July and August are the busiest, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q7912041",
+  "field": "summary",
+  "text": "May and June score lowest, and June is the worst for mosquitoes.",
+  "new": "May and June are the quieter months, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q7974749",
+  "field": "summary",
+  "text": "Summer is comfortable, but July and August bring the biggest crowds, and June is the worst for mosquitoes.",
+  "new": "Summer is comfortable, but July and August bring the biggest crowds, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q7974948",
+  "field": "summary",
+  "text": "July and August bring the biggest crowds, and June is the worst for mosquitoes.",
+  "new": "July and August bring the biggest crowds, and June is peak mosquito season, so pack repellent."
+ },
+ {
+  "id": "Q1001924",
+  "field": "summary",
+  "text": "Winter is the one to skip: January and February are the lowest-scoring months, the cold is hard, and many facilities and some roads close.",
+  "new": "Winter is the quiet season: January and February are the lowest-scoring months, the cold is hard, and many facilities and some roads close; check before you go."
+ },
+ {
+  "id": "Q1145098",
+  "field": "summary",
+  "text": "January and February are the worst months, with deep cold and many facilities and some roads closed, so check before you go.",
+  "new": "January and February bring deep cold, and many facilities and some roads close, so check before you go."
+ },
+ {
+  "id": "Q15218099",
+  "field": "summary",
+  "text": "January and February are the worst: they are cold and many facilities and some roads close.",
+  "new": "January and February are cold, and many facilities and some roads close."
+ },
+ {
+  "id": "Q112633371",
+  "field": "summary",
+  "text": "January and February are the worst months, with deep cold and many facilities and some roads closed.",
+  "new": "January and February bring deep cold, and many facilities and some roads close."
+ },
+ {
+  "id": "Q1530937",
+  "field": "summary",
+  "text": "April and November are the worst months, when it is neither ski season nor warm enough for the water.",
+  "new": "April and November are the in-between months, neither ski season nor warm enough for the water; come for hiking and quiet."
+ },
+ {
+  "id": "Q15222040",
+  "field": "summary",
+  "text": "January and February are the worst months.",
+  "new": "January and February are the quietest months, and you will likely have the place to yourself."
+ },
+ {
+  "id": "Q115036",
+  "field": "summary",
+  "text": "January and February are the worst months, with deep cold and many facilities and some roads closed.",
+  "new": "January and February bring deep cold, and many facilities and some roads close."
+ },
+ {
+  "id": "Q1740332",
+  "field": "summary",
+  "text": "April and November are the worst months, when it is neither ski season nor warm.",
+  "new": "April and November are the in-between months, neither ski season nor warm; come for hiking and quiet."
+ },
+ {
+  "id": "Q7191496",
+  "field": "summary",
+  "text": "January and February are the worst months, with deep cold and many facilities and some roads closed.",
+  "new": "January and February bring deep cold, and many facilities and some roads close."
+ },
+ {
+  "id": "Q15267250",
+  "field": "summary",
+  "text": "January and February are the worst months, with deep cold and many facilities and some roads closed.",
+  "new": "January and February bring deep cold, and many facilities and some roads close."
+ },
+ {
+  "id": "Q693022",
+  "field": "summary",
+  "text": "January and February are the worst months, with deep cold and many facilities and some roads closed.",
+  "new": "January and February bring deep cold, and many facilities and some roads close."
+ },
+ {
+  "id": "Q1459967",
+  "field": "summary",
+  "text": "January and February are the worst months, with deep cold and many facilities and some roads closed.",
+  "new": "January and February bring deep cold, and many facilities and some roads close."
+ }
+]
