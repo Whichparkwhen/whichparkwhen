@@ -15,6 +15,7 @@
 <script>window.WPW_ADSENSE_CLIENT="{{ADSENSE}}";</script>{{ADS_HEAD}}
 <script src="/assets/consent.js" defer></script>
 <style>
+.weights label{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:6px;font-size:12px;margin:3px 0}.weights input{width:100%;margin:0}.weights b{text-align:right;font-weight:600}
 #stateSel{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:1px 4px;max-width:200px}
 :root{--sand:#f6f1e7;--sand-2:#ece4d4;--ink:#1e2a2b;--muted:#5f6b6c;--line:#d9d0bf;--teal:#0f766e;--teal-2:#115e59;--palm:#2f5d3a;--coral:#d9644a;--gold:#e0a53a;
 --t1:#1f8a70;--t2:#3f9d8a;--t3:#e0a53a;--t4:#c0504d;--card:#fffdf9;--radius:12px}
@@ -104,6 +105,14 @@ footer a{color:var(--muted)}
     <div class="row"><label><input type="checkbox" id="hideVisited"> Hide visited</label></div>
     <div class="row"><label><input type="checkbox" id="onlyVisited"> Only visited</label></div>
     <div class="row"><label><input type="checkbox" id="hideClosed" checked> Hide closed / restricted-access</label></div>
+    <h3>What matters to you</h3>
+    <div class="weights" id="weights">
+      <label><span>Comfort</span><input type="range" min="0" max="100" data-k="comfort"><b></b></label>
+      <label><span>Few bugs</span><input type="range" min="0" max="100" data-k="bugs"><b></b></label>
+      <label><span>Activity fit</span><input type="range" min="0" max="100" data-k="activity"><b></b></label>
+      <label><span>Few crowds</span><input type="range" min="0" max="100" data-k="crowds"><b></b></label>
+      <div class="note">Re-scores every month for every park. <a href="#" id="wReset">Reset to default</a></div>
+    </div>
     <h3>Sort</h3>
     <select class="sort" id="sort"><option value="drive">Drive time (nearest first)</option><option value="month">Best for selected month</option><option value="name">Name A–Z</option><option value="acres">Size (largest first)</option><option value="region">Group by region</option></select>
     <div class="count" id="count"></div>
@@ -149,6 +158,13 @@ const rampColor=v=>RAMP[Math.max(0,Math.min(4,Math.round(v)-1))];
 const isClosedish=p=>p.tags.includes("CLOSED")||p.tags.includes("call ahead / restricted")||!p.counts;
 function toast(t){ const el=$("#toast"); el.textContent=t; el.style.display="block"; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display="none",2200); }
 const monthScore=(p,m)=>m<0?null:p.months.overall[m];
+const W_DEFAULT={comfort:35,bugs:25,activity:25,crowds:15};
+let W=Object.assign({},W_DEFAULT,ls("wpw.weights")||{});
+function applyWeights(){ const tot=W.comfort+W.bugs+W.activity+W.crowds||1; PARKS.forEach(p=>{ const m=p.months; for(let i=0;i<12;i++){ m.overall[i]=Math.round(100*(W.comfort*m.comfort[i]+W.bugs*m.bugs[i]+W.activity*m.activity[i]+W.crowds*m.crowds[i])/tot)/100; } const o=m.overall; const idx=[...Array(12).keys()].sort((a,b)=>o[b]-o[a]).slice(0,3).sort((a,b)=>a-b); p.best_months=idx.map(i=>MONTHS[i]); }); }
+function initWeights(){ const box=$("#weights"); if(!box) return; const tot=()=>W.comfort+W.bugs+W.activity+W.crowds||1; const paint=()=>box.querySelectorAll("input").forEach(r=>{ r.value=W[r.dataset.k]; r.nextElementSibling.textContent=Math.round(100*W[r.dataset.k]/tot())+"%"; });
+  box.querySelectorAll("input").forEach(r=>{ r.oninput=()=>{ W[r.dataset.k]=+r.value; paint(); }; r.onchange=()=>{ try{localStorage.setItem("wpw.weights",JSON.stringify(W));}catch(e){} applyWeights(); refreshAll(); }; });
+  $("#wReset").onclick=e=>{ e.preventDefault(); W=Object.assign({},W_DEFAULT); try{localStorage.removeItem("wpw.weights");}catch(e){} paint(); applyWeights(); refreshAll(); }; paint();
+  if(JSON.stringify(W)!==JSON.stringify(W_DEFAULT)) applyWeights(); }
 const dirLink=p=>"https://www.google.com/maps/dir/?api=1"+(home?"&origin="+home.lat+","+home.lon:"")+"&destination="+p.lat+","+p.lon;
 function tierOf(min){ if(min==null) return "Unknown"; if(min<=90) return "Day trip"; if(min<=180) return "Long day / overnight"; if(min<=300) return "Weekend"; return "Road trip"; }
 function hav(a,b,c,d){const R=3958.8,t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b);const h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
@@ -302,6 +318,7 @@ function setView(v){ S.view=v; document.querySelectorAll("#views button").forEac
 function showMobile(p){ if(window.innerWidth>1000){ ["aside","center","right"].forEach(id=>$("#"+id).style.display=""); return; } ["aside","center","right"].forEach(id=>$("#"+id).classList.toggle("mob-on",id===p)); document.querySelectorAll("#mnav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p)); if(p==="center") setTimeout(()=>map&&map.resize(),50); }
 function refreshAll(){ const list=filtered(); const n=PARKS.filter(p=>p.counts&&isVisited(p)).length; $("#pcount").textContent=`${n} / ${TOTAL}`; $("#pbar").style.width=(100*n/TOTAL)+"%"; if(S.view==="map"){ styleMarkers(list); if(S.sel) renderDetail(byId[S.sel]); else renderList(list); } if(S.view==="calendar") renderCalendar(); if(S.view==="table") renderTable(); }
 function initUI(){
+  initWeights();
   const ss=$("#stateSel"); if(ss) ss.onchange=()=>{ location.href=ss.value; };
   const ms=$("#month"); MONTHS.forEach((m,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=MONTH_FULL[i]; ms.appendChild(o); });
   ms.onchange=()=>{ S.month=+ms.value; $("#mthresh").style.display=S.month>=0?"inline-flex":"none"; if(S.month>=0&&S.sort==="drive"){ S.sort="month"; $("#sort").value="month"; } S.fitPending=true; refreshAll(); };
