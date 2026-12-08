@@ -142,4 +142,22 @@ def build_collections(parks, MONTH_FULL, MONTH_WHY, st):
         cols.append(dict(kind="month", slug=f"best-in-{MONTH_FULL[m].lower()}", month=m, title=f"Best {S} {NT} to Visit in {MONTH_FULL[m]} (ranked)",
                          h1=f"The best {S} {N} in {MONTH_FULL[m]}", desc=f"The {len(ps)} {S} {N} that score highest for {MONTH_FULL[m]} on comfort, bugs, crowds and activities, plus the quietest parks this month.",
                          intro=MONTH_WHY[m], parks=ps, mode="month", worst=worst))
+    # NPS: lists built from real visitation data
+    if st["abbr"] == "NP":
+        vp = [p for p in live if p.get("visits")]
+        if vp:
+            top = sorted(vp, key=lambda p: -p["visits"]["annual"])[:30]
+            cols.append(dict(kind="visits", slug="most-visited", title=f"The {len(top)} most visited national parks, ranked by annual visits", h1="Most visited national parks",
+                             desc=f"The {len(top)} busiest U.S. national parks by annual recreation visits, with each one's peak month, quietest month and best months to go.",
+                             intro="Ranked by average annual recreation visits (National Park Service visitor-use statistics, three-year average). Each card shows the best months to go; open a park for its month-by-month crowd chart.", parks=top, mode="name"))
+            for m in range(12):
+                # quietest relative to the park's own peak, among parks big enough that crowds are a thing
+                cand = [p for p in vp if p["visits"]["annual"] >= 150000 and p["months"]["overall"][m] >= 3.0]
+                cand.sort(key=lambda p: p["visits"]["monthly"][m] / max(p["visits"]["monthly"]))
+                ps = cand[:20]
+                if len(ps) < 4: continue
+                cols.append(dict(kind="visits", month=m, slug=f"least-crowded-in-{MONTH_FULL[m].lower()}", title=f"Least crowded national parks in {MONTH_FULL[m]}: {len(ps)} that are quiet and still worth it",
+                                 h1=f"Least crowded national parks in {MONTH_FULL[m]}",
+                                 desc=f"National parks with the lightest {MONTH_FULL[m]} crowds relative to their own peak season, filtered to the ones that score well that month.",
+                                 intro=f"Ranked by how empty {MONTH_FULL[m]} is compared with each park's own busiest month, using National Park Service visitor counts (three-year average), and limited to parks that score at least 3 of 5 for {MONTH_FULL[m]}. Low crowds in a closed park don't count.", parks=ps, mode="month"))
     return cols

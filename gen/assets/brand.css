@@ -34,3 +34,11 @@
 .score-chip{display:inline-block;padding:2px 8px;border-radius:3px;background:var(--score-bg,var(--spruce));color:var(--score-fg,var(--text-inverse));font-weight:700;font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
 .drive-1{background:var(--drive-1-bg);color:var(--drive-1-fg)}.drive-2{background:var(--drive-2-bg);color:var(--drive-2-fg)}.drive-3{background:var(--drive-3-bg);color:var(--drive-3-fg)}.drive-4{background:var(--drive-4-bg);color:var(--drive-4-fg)}
 .sponsored-label{display:inline-block;padding:1px 7px;border:1px solid var(--sponsored-border);background:var(--sponsored-bg);color:var(--sponsored-fg);border-radius:3px;font:600 10px/1.6 var(--font-body);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
+
+/* NPS visitation chart */
+.visits .vbars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;margin:14px 0 6px;height:96px}
+.visits .vb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--text-secondary)}
+.visits .vb i{display:block;width:100%;max-width:28px;border-radius:3px 3px 0 0;background:var(--slate)}
+.visits .vb i[data-score-band="1"]{background:var(--clay)}.visits .vb i[data-score-band="2"]{background:#C98B6A}.visits .vb i[data-score-band="3"]{background:var(--grass)}.visits .vb i[data-score-band="4"]{background:#7FA394}.visits .vb i[data-score-band="5"]{background:var(--spruce)}
+.visits .vb b{margin-top:4px;font-weight:600;color:var(--text)}.visits .vb small{font-size:9.5px;white-space:nowrap}
+@media (max-width:520px){.visits .vb small{display:none}}

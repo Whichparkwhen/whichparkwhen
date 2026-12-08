@@ -243,6 +243,18 @@ def park_card(st, q, dist=None, month=None, reason=None):
             f'<div class="strip" aria-label="Month scores">{"".join(f"<i style=\"background:{ramp(v)};height:{round(12*max(0.2,(v-1)/4))}px\" title=\"{MONTHS[i]} {v:.1f}\"></i>" for i, v in enumerate(q["months"]["overall"]))}</div>'
             f'{f"<p class=reason>{esc(reason)}</p>" if reason else ""}<small>Best {", ".join(q["best_months"])}{extra}{" · "+fee if fee else ""}</small></div></a>')
 
+def fmt_n(n):
+    return f"{n/1e6:.1f}M" if n >= 1e6 else (f"{round(n/1000)}k" if n >= 10000 else f"{n:,}")
+
+def visits_box(p):
+    v = p.get("visits")
+    if not v: return ""
+    mo = v["monthly"]; peak = max(mo)
+    bars = "".join(f'<div class="vb"><i style="height:{max(3, round(64*m/peak))}px" data-score-band="{5 - (1 if m/peak>=0.85 else 2 if m/peak>=0.6 else 3 if m/peak>=0.4 else 4 if m/peak>=0.2 else 5) + 1}"></i><b>{MONTHS[i][0]}</b><small>{fmt_n(m)}</small></div>' for i, m in enumerate(mo))
+    return (f'<section class="card visits"><h2>Crowds, month by month</h2><p>About <b>{fmt_n(v["annual"])}</b> recreation visits a year. Busiest in <b>{MONTH_FULL[v["peak"]]}</b> ({fmt_n(peak)}); quietest in <b>{MONTH_FULL[v["quiet"]]}</b> ({fmt_n(mo[v["quiet"]])}, {round(100*mo[v["quiet"]]/peak)}% of the peak).</p>'
+            f'<div class="vbars" role="img" aria-label="Monthly visits: {", ".join(f"{MONTHS[i]} {fmt_n(m)}" for i, m in enumerate(mo))}">{bars}</div>'
+            f'<p class="note">Source: {esc(v["source"])}. Counts are the park\'s own recreation-visit tallies, averaged across the three years.</p></section>')
+
 def access_box(st, p):
     a = p.get("accessibility") or {}
     feats = a.get("features") or []; note = a.get("note") or ""; url = a.get("url") or ""
@@ -330,7 +342,7 @@ def build_state(st):
 {f'<p class="note" style="margin-top:10px">Camping available — reserve through the official {esc(st["agency"])} reservation system; peak-season sites can book months ahead.</p>' if 'camping' in p['tags'] else ''}
 </div>
 
-{access_box(st, p)}
+{visits_box(p)}{access_box(st, p)}
 <div class="card"><h2>Nearby {esc(N)}</h2><div class="grid">{''.join(park_card(st, q, d) for d, q in near)}</div></div>
 </div>"""
         thin = st["abbr"] != "FL" and not p.get("intro") and len(p["tags"]) < 4 and not c

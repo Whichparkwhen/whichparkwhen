@@ -22,6 +22,40 @@ ACT_TAG = {"Hiking":"hiking","Front-Country Hiking":"hiking","Backcountry Hiking
            "Playground":"playground","Caving":"cave","Hot Springs":"hot springs","Beachcombing":"beach","Surfing":"beach","Lodging":"lodge","Dog Sledding":"winter sports"}
 # A "national park" is the flagship designation. Two units are oddly named: American Samoa
 # (no designation in the NPS feed) and Redwood ("National and State Parks").
+# ---- NPS visitor-use statistics (IRMA Stats, monthly Recreation Visits, 3-year average) ----
+import csv as _csv, collections as _c
+VISITS = {}
+try:
+    _v = _c.defaultdict(lambda: _c.defaultdict(list)); _yrs = set()
+    for _r in _csv.DictReader(open(f"{ROOT}/data/national/nps_visits_raw.csv", encoding="utf-8-sig")):
+        _code = _r["UnitCode"].strip().upper(); _m = int(_r["Month"]); _yrs.add(_r["Year"])
+        _v[_code][_m].append(int((_r["RecreationVisits"] or "0").replace(",", "") or 0))
+    for _code, _mm in _v.items():
+        monthly = [round(sum(_mm.get(i, [0])) / max(1, len(_mm.get(i, [0])))) for i in range(1, 13)]
+        annual = sum(monthly); peak = max(monthly)
+        if annual < 1000 or peak == 0: continue
+        pk = monthly.index(peak); qt = min(range(12), key=lambda i: monthly[i])
+        VISITS[_code] = {"annual": annual, "monthly": monthly, "peak": pk, "quiet": qt,
+                         "years": f"{min(_yrs)}–{max(_yrs)}", "source": "NPS Visitor Use Statistics (IRMA), average of " + f"{min(_yrs)}–{max(_yrs)}"}
+except FileNotFoundError:
+    pass
+
+def apply_visits(code, months, notes):
+    """Replace climate-guessed crowds with real visitation; flag effectively-closed months."""
+    d = VISITS.get(code)
+    if not d: return None
+    peak = max(d["monthly"]); closed = []
+    for i in range(12):
+        r = d["monthly"][i] / peak
+        months["crowds"][i] = 1 if r >= 0.85 else 2 if r >= 0.6 else 3 if r >= 0.4 else 4 if r >= 0.2 else 5
+        if r < 0.07 and d["annual"] >= 50000: closed.append(i)
+    for i in range(12):
+        months["overall"][i] = round(0.35*months["comfort"][i] + 0.25*months["bugs"][i] + 0.25*months["activity"][i] + 0.15*months["crowds"][i], 2)
+        if i in closed: months["overall"][i] = min(months["overall"][i], 2.4)
+    if closed:
+        notes.append("Visitation in " + ", ".join(MONTHS[i] for i in closed) + " is under 7% of the peak month — much of the park is closed, snowed in or running on winter hours then. Check nps.gov before planning a trip in those months.")
+    return d
+
 def is_national_park(r):
     d, n = r.get("designation", ""), r.get("fullName", r.get("name", ""))
     if "Parkway" in d or "Parkway" in n: return False
@@ -54,6 +88,7 @@ for r in raw:
     if ("Junior Ranger Program" in acts or "visitor center" in tags) and "family friendly" not in tags: tags.append("family friendly")
     zone = zone_for(st if st in NAME else "CO", lat, lon) if st not in ("DC","PR","VI","GU","AS","MP") else ("humid_subtropical" if st=="DC" else "tropical")
     months, notes = score(zone, tags, lat)
+    visits = apply_visits(r["parkCode"].upper(), months, notes)
     ov = months["overall"]; order = sorted(range(12), key=lambda i: -ov[i]); best = [MONTHS[i] for i in sorted(order[:3])]
     fees = r.get("entranceFees") or []
     fee_num = None; fee_txt = ""
@@ -77,7 +112,7 @@ for r in raw:
         "experiences": [DISPLAY.get(t, t.capitalize()) for t in EXP_TAGS if t in tags], "amenities": [DISPLAY.get(t, t.capitalize()) for t in AM_TAGS if t in tags],
         "tags": tags, "zone": zone, "zone_label": ZONES[zone]["label"], "designation": r.get("designation",""), "nearest_city": nearest,
         "months": months, "best_months": best, "season_notes": notes + ([r["weatherInfo"][:300].rsplit(". ",1)[0] + "."] if r.get("weatherInfo") and len(r["weatherInfo"]) > 60 else []),
-        "straight_miles": None, "drive_miles": None, "drive_min": None, "tier": "Unknown", "counts": is_national_park(r), "designation": r.get("designation","") or "National Park",
+        "straight_miles": None, "drive_miles": None, "drive_min": None, "tier": "Unknown", "counts": is_national_park(r), "visits": visits, "designation": r.get("designation","") or "National Park",
         "wikipedia": "", "inception": None,
         "accessibility": {"features": [], "note": "", "url": f"https://www.nps.gov/{r['parkCode']}/planyourvisit/accessibility.htm"},
     })

@@ -73,6 +73,12 @@ def park_reason(col, p, st, month=None):
     o = p["months"]["overall"]; best = [MONTHS[i] for i in sorted(sorted(range(12), key=lambda i: -o[i])[:3])]
     bits = []
     kind = col["kind"]
+    if kind == "visits":
+        v = p["visits"]; mo = v["monthly"]; pk = max(mo)
+        def fn(n): return f"{n/1e6:.1f}M" if n >= 1e6 else (f"{round(n/1000)}k" if n >= 10000 else f"{n:,}")
+        if m is None:
+            return f"About {fn(v['annual'])} visits a year; busiest in {MONTH_FULL[v['peak']]}, quietest in {MONTH_FULL[v['quiet']]}. Best months: {', '.join(best)}."
+        return f"{MONTH_FULL[m]} sees about {fn(mo[m])} visits, {max(1, round(100*mo[m]/pk))}% of its {MONTH_FULL[v['peak']]} peak ({fn(pk)}). Scores {o[m]:.1f} of 5 this month."
     if kind == "month" or (kind in ("city","combo") and m is not None):
         c, b, cr, a = p["months"]["comfort"][m], p["months"]["bugs"][m], p["months"]["crowds"][m], p["months"]["activity"][m]
         good = [t for v, t in ((c, "comfortable weather"), (b, "few bugs"), (cr, "light crowds"), (a, "its main draw in season")) if v >= 4]
