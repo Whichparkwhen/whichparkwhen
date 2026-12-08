@@ -580,29 +580,35 @@ page("/", f"Which Park When — every state park and national park in the US, an
 
 
 # ---------------- partners ----------------
-STRIPE_FOUNDING = "https://buy.stripe.com/00w14pfKz3XbbyAbIL48000"   # $19.50/mo, founding
-STRIPE_LOCAL = "https://buy.stripe.com/28E8wR1TJ65j4689AD48001"      # $39/mo
+# Founding rate = 40% off standard for the first 12 months (then standard). Empty link = apply first.
+STRIPE_PARTNER = ""    # Partner, founding $29/mo (standard $49)
+STRIPE_FEATURED = ""   # Featured, founding $59/mo (standard $99)
+STRIPE_FOUNDING = STRIPE_PARTNER or "#apply"
 partners_body = f"""<div class="wrap"><section class="hero"><h1>Be the local partner on the page people read before they visit the park</h1>
 <div class="tagline">Every one of our {total_parks:,} park pages answers one question: when is this park worth the drive? The business listed on that page is the one they call next.</div></section>
 <div class="card"><h2>Who this is for</h2><p>Outfitters, kayak and bike rentals, guides, campgrounds and RV parks, cabins and lodges, bait shops, restaurants, breweries, gear stores — any business within a short drive of a state or national park whose customers are the people planning a visit.</p>
 <p>Our visitors arrive with intent: they have picked a park and a month and are deciding what to do there. A partner listing puts your name, a one-line pitch, your phone and your website on that park's page, on the list pages that feature it, and in the map planner.</p></div>
 <div class="card"><h2>Plans</h2>
+<p class="reading">Two ways to work with us. If you take bookings online, you can pay only when we send you a customer. If you'd rather have a listing, pick a plan below. <b>Founding partners get 40% off for their first 12 months.</b></p>
+<h3 style="margin-top:14px">Pay per booking</h3>
+<p class="note">For tour and rental operators that book through FareHarbor. Your "Book" button on the park page sends people straight to your booking page, and you pay the standard FareHarbor referral commission only on bookings we send. Nothing up front, nothing if we send nobody. Apply below and we'll check that your listings are eligible.</p>
+<h3 style="margin-top:14px">Listings</h3>
 <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-<div><b>Basic listing</b><span style="font-size:22px;font-family:Fraunces,serif">Free</span> <span class="note">(one park per business)</span><br><span class="note">Your business name, category, town and phone on the page for the park you serve. The one thing we ask: link to that park page from your website or a pinned social post. We send you a badge that does it in one paste.</span></div>
-<div><b>Founding partner</b><span style="font-size:22px;font-family:Fraunces,serif">$19.50/mo per park</span> <span class="note">(first 100 businesses, locked for life)</span><br><span class="note">A real listing: your 150-character pitch, a link to your website or booking page, top of the box, and a monthly click report. Add as many parks as you serve. $39/mo per park after the first hundred.</span></div>
-<div><b>Regional partner</b><span style="font-size:22px;font-family:Fraunces,serif">$199/mo</span> <span class="note">(founding rate)</span><br><span class="note">For operators at several parks: first in the box at every park you run in a region, with your pitch and booking link, plus your name on each of those parks' best-month lists and a combined click report. Usually cheaper than per-park once you're at more than ten.</span></div>
-<div><b>Featured partner</b><span style="font-size:22px;font-family:Fraunces,serif">$99/mo</span> or $899/yr<br><span class="note">For a single business that wants to lead: first in the box on up to three parks, plus a mention in the park's "why go" section and the state's month lists.</span></div>
-<div><b>Region or month sponsor</b><span style="font-size:22px;font-family:Fraunces,serif">from $500/mo</span><br><span class="note">Your brand across a whole region's pages ("Panhandle state parks presented by…") or a statewide month list, whether or not you operate there. One sponsor per region or month.</span></div>
+<div><b>Basic</b><span style="font-size:22px;font-family:Fraunces,serif">Free</span> <span class="note">(one park per business)</span><br><span class="note">Name, category, town and phone on the page for the park you serve, in exchange for a link to that park page from your website or a pinned social post. We send you a badge that does it in one paste.</span></div>
+<div><b>Partner</b><span style="font-size:22px;font-family:Fraunces,serif">$49/mo per park</span><br><span class="note"><b>Founding: $29/mo for 12 months.</b> Your pitch, a link to your website or booking page, a place above the free listings, and a monthly click report.</span></div>
+<div><b>Featured</b><span style="font-size:22px;font-family:Fraunces,serif">$99/mo per park</span><br><span class="note"><b>Founding: $59/mo for 12 months.</b> The top spot in the box, and <b>only one featured business per category per park</b>: one kayak rental, one campground, one restaurant. Plus a mention in that park's best-month lists.</span></div>
+<div><b>Regional</b><span style="font-size:22px;font-family:Fraunces,serif">$399/mo</span><br><span class="note"><b>Founding: $239/mo for 12 months.</b> For operators at several parks: featured at every park you run in a region, named on those parks' best-month lists, one combined click report.</span></div>
+<div><b>Sponsor</b><span style="font-size:22px;font-family:Fraunces,serif">from $1,500/mo</span><br><span class="note"><b>Founding: from $899/mo for 12 months.</b> Your brand across a whole region's pages or a statewide month list, whether or not you operate there. One sponsor per region or month. Built for chains, franchises and tourism boards.</span></div>
 </div>
-<p style="margin-top:10px"><a class="cta" href="{STRIPE_FOUNDING}" rel="nofollow" id="pay-founding">Start the founding plan — $19.50/mo</a> <span class="note">Secure checkout by Stripe, one park per subscription. For a free listing, regional plan or several parks at once, apply below and we'll set it up.</span></p>
-<p class="note">No contracts. Cancel any month. Paid listings are labeled "sponsored" and never change a park's scores or rankings.</p></div>
+<p style="margin-top:10px"><a class="cta" href="{STRIPE_FOUNDING}" rel="nofollow" id="pay-founding">{'Start Partner at the founding rate — $29/mo' if STRIPE_PARTNER else 'Apply for the founding rate'}</a> <span class="note">{'Secure checkout by Stripe, one park per subscription. ' if STRIPE_PARTNER else ''}For a free listing, pay-per-booking, Featured, Regional or Sponsor, apply below and we'll set it up with you.</span></p>
+<p class="note">No contracts. Cancel any month. After the founding year, plans move to the standard price. Paid listings are labeled "sponsored" and never change a park's scores or rankings.</p></div>
 <div class="card" id="apply"><h2>Apply</h2><p class="note">Takes two minutes. We reply within one business day with your park page preview (and a payment link if you chose a paid plan).</p>
 <form id="pf" class="pform">
 <div class="g2"><label>Business name<input name="business" required maxlength="120"></label><label>Your name<input name="contact" required maxlength="120"></label></div>
 <div class="g2"><label>Email<input name="email" type="email" required></label><label>Phone<input name="phone" maxlength="40"></label></div>
 <label>Website<input name="site" maxlength="200" placeholder="https://"></label>
 <div class="g2"><label>Category<select name="category"><option>Outfitter / rentals</option><option>Guide or tour</option><option>Campground / RV park</option><option>Cabins / lodging</option><option>Restaurant / brewery</option><option>Gear or bait shop</option><option>Other</option></select></label>
-<label>Plan<select name="tier"><option>Free basic listing, one park (I will link to my park page)</option><option>Founding partner ($19.50/mo per park)</option><option>Regional partner ($199/mo, several parks)</option><option>Featured partner ($99/mo)</option><option>Region or month sponsor</option><option>Not sure yet</option></select></label></div>
+<label>Plan<select name="tier"><option>Free basic listing, one park (I will link to my park page)</option><option>Pay per booking (I book through FareHarbor)</option><option>Partner ($29/mo founding, per park)</option><option>Featured ($59/mo founding, per park)</option><option>Regional ($239/mo founding)</option><option>Sponsor (from $899/mo founding)</option><option>Not sure yet</option></select></label></div>
 <label>Park(s) you serve<input name="parks" id="pf-parks" maxlength="300" placeholder="e.g. Blue Spring State Park"></label>
 <input type="hidden" name="state" id="pf-state"><input type="hidden" name="source" id="pf-source"><input type="hidden" name="ref"><input name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">
 <label>Anything else<textarea name="message" rows="3" maxlength="2000"></textarea></label>
@@ -622,7 +628,7 @@ preview_body = """<div class="wrap"><section class="hero"><div class="eyebrow" s
 <div class="card partner" id="pv"><h2 id="pv-park">Near the park <span class="sponsored-label">Sponsored</span></h2>
 <div class="pt feat"><b id="pv-name">Your Business</b> <span class="note" id="pv-kind">What you do</span><p id="pv-blurb">Your one-line pitch goes here.</p><p class="note"><a id="pv-url" href="#" rel="sponsored noopener">Website ↗</a><span id="pv-phone"></span></p></div>
 <p class="note">Listed on <a id="pv-link" href="#">the park page</a>, its list pages and in the map planner.</p></div>
-<div class="card"><h2>Founding partner plan</h2><p><b>$19.50/month</b> (half of the $39 Local plan, for as long as you stay), no contract, cancel any month. A click report arrives on the first of each month.</p><p><a class="cta" id="pv-pay" href="__PAY__" rel="nofollow">Confirm and start — $19.50/mo</a></p><p class="note">Secure checkout by Stripe. Your listing goes live within one business day of payment. Questions: hello@whichparkwhen.com</p></div></div>
+<div class="card"><h2>Founding Partner plan</h2><p><b>$29/month for your first 12 months</b> (40% off the standard $49), then $49. No contract, cancel any month. A click report arrives on the first of each month. Want the top spot instead? Featured is $59/month founding, one business per category per park.</p><p><a class="cta" id="pv-pay" href="__PAY__" rel="nofollow">__PAYLABEL__</a></p><p class="note">Your listing goes live within one business day. Questions: hello@whichparkwhen.com</p></div></div>
 <script>(function(){var q=new URLSearchParams(location.search);function g(k,d){return q.get(k)||d;}var st=g('state','florida'),pk=g('park','');var t=document.getElementById.bind(document);
 t('pv-name').textContent=g('name','Your Business');t('pv-kind').textContent=g('kind','');t('pv-blurb').textContent=g('blurb','Your one-line pitch goes here.');
 var u=g('url','');var a=t('pv-url');if(u){a.href=u;}else{a.style.display='none';}var ph=g('phone','');t('pv-phone').textContent=ph?(u?' · ':'')+ph:'';
@@ -661,7 +667,7 @@ page("/partners/badge/", "Best-time-to-visit badge for your website — Which Pa
 
 page("/partners/welcome/", "Welcome, partner — Which Park When", "Post-payment listing details for Which Park When partners.", welcome_body, st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
 
-page("/partners/preview/", "Partner listing preview — Which Park When", "Preview of a local partner listing on a Which Park When park page.", preview_body.replace("__PAY__", STRIPE_FOUNDING), st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
+page("/partners/preview/", "Partner listing preview — Which Park When", "Preview of a local partner listing on a Which Park When park page.", preview_body.replace("__PAY__", STRIPE_PARTNER or "/partners/#apply").replace("__PAYLABEL__", "Confirm and start — $29/mo" if STRIPE_PARTNER else "Confirm — we'll send your payment link"), st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
 
 # ---------------- about / privacy / terms ----------------
 zone_rows = "".join(f"<li><b>{esc(z['label'])}:</b> {esc(z['why'])}</li>" for z in ZONES.values())
