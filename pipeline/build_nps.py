@@ -48,12 +48,12 @@ def apply_visits(code, months, notes):
     for i in range(12):
         r = d["monthly"][i] / peak
         months["crowds"][i] = 1 if r >= 0.85 else 2 if r >= 0.6 else 3 if r >= 0.4 else 4 if r >= 0.2 else 5
-        if r < 0.07 and d["annual"] >= 50000: closed.append(i)
+        if r < 0.10 and d["annual"] >= 50000: closed.append(i)
     for i in range(12):
         months["overall"][i] = round(0.35*months["comfort"][i] + 0.25*months["bugs"][i] + 0.25*months["activity"][i] + 0.15*months["crowds"][i], 2)
         if i in closed: months["overall"][i] = min(months["overall"][i], 2.4)
     if closed:
-        notes.append("Visitation in " + ", ".join(MONTHS[i] for i in closed) + " is under 7% of the peak month — much of the park is closed, snowed in or running on winter hours then. Check nps.gov before planning a trip in those months.")
+        notes.append("Visitation in " + ", ".join(MONTHS[i] for i in closed) + " is under 10% of the peak month — much of the park is closed, snowed in or running on winter hours then. Check nps.gov before planning a trip in those months.")
     return d
 
 def is_national_park(r):
