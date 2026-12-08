@@ -656,7 +656,19 @@ page("/privacy/", "Privacy — Which Park When", "Privacy policy for whichparkwh
 shutil.copytree(os.path.join(ROOT, "gen", "assets"), os.path.join(SITE, "assets"), dirs_exist_ok=True)
 # legacy FL app at /map/ no longer needed; keep /data/fl.json
 seen = []; [seen.append(u) for u in urls if u not in seen]
-open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in seen) + "</urlset>")
+# Sitemap index: one child sitemap per state (first path segment), plus "site" for everything else.
+# Search Console / Bing then report indexing per state instead of one 11k-URL blob.
+groups = {}
+for u in seen:
+    seg = u[len(DOMAIN):].strip("/").split("/")[0] if u != DOMAIN + "/" else ""
+    key = seg if seg and os.path.isdir(os.path.join(SITE, seg)) and os.path.exists(os.path.join(SITE, seg, "map", "index.html")) else "site"
+    groups.setdefault(key, []).append(u)
+os.makedirs(os.path.join(SITE, "sitemaps"), exist_ok=True)
+def _urlset(us): return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in us) + "</urlset>"
+for key, us in groups.items():
+    open(os.path.join(SITE, "sitemaps", f"{key}.xml"), "w").write(_urlset(us))
+open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<sitemap><loc>{DOMAIN}/sitemaps/{k}.xml</loc><lastmod>{TODAY}</lastmod></sitemap>" for k in sorted(groups)) + "</sitemapindex>")
+print(f"sitemap index: {len(groups)} child sitemaps, {len(seen)} urls")
 if os.path.exists(os.path.join(ROOT, "gen", "404.html")): open(os.path.join(SITE, "404.html"), "w").write(open(os.path.join(ROOT, "gen", "404.html")).read())
 # IndexNow key file (Bing/Yandex/etc. verify ownership by fetching /<key>.txt)
 _IK = open(os.path.join(os.path.dirname(__file__), "indexnow_key.txt")).read().strip()

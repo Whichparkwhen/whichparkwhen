@@ -4,8 +4,10 @@ import json, os, re, sys, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = open(f"{ROOT}/gen/indexnow_key.txt").read().strip()
 HOST = "whichparkwhen.com"
-sm = open(f"{ROOT}/site/sitemap.xml").read()
-urls = re.findall(r"<loc>([^<]+)</loc>", sm)
+import glob
+urls = []
+for f in sorted(glob.glob(f"{ROOT}/site/sitemaps/*.xml")) or [f"{ROOT}/site/sitemap.xml"]:
+    urls += re.findall(r"<loc>([^<]+)</loc>", open(f).read())
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 if args: urls = args
 print(len(urls), "urls", file=sys.stderr)
