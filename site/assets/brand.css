@@ -42,3 +42,5 @@
 .visits .vb i[data-score-band="1"]{background:var(--clay)}.visits .vb i[data-score-band="2"]{background:#C98B6A}.visits .vb i[data-score-band="3"]{background:var(--grass)}.visits .vb i[data-score-band="4"]{background:#7FA394}.visits .vb i[data-score-band="5"]{background:var(--spruce)}
 .visits .vb b{margin-top:4px;font-weight:600;color:var(--text)}.visits .vb small{font-size:9.5px;white-space:nowrap}
 @media (max-width:520px){.visits .vb small{display:none}}
+
+.pt-free{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}.pt-free li{font-size:14px}

@@ -1,79 +1,60 @@
-# Partner outreach kit — Florida, Treasure Coast first
+# Partner outreach kit (v2 — Dec 8)
 
-The first partner comes from a conversation. Walk in with your phone open to the park page for the park next to them, show the empty "Near [park]" box, and say the line below. Email is for the follow-up.
+## The offer, in one breath
+"Every park has a page that answers *when* to go. Your business goes on the page for the park next to you — free — if you link to that page from your site. The first hundred who want the full listing (pitch, website link, top of the box, click report) get it at $19.50 a month for life."
 
-## The 20-second pitch (in person or phone)
+Why free-for-a-link first: each link is a backlink from a real business in the right town, which is what gets the park pages ranking. The paid tier sells itself once the page has traffic. Never pitch traffic numbers we don't have yet; pitch *being first* and *being on the page*.
 
-> I run Which Park When — it's the site people use to decide which park to go to and which month. Every park has its own page; here's the one for Jonathan Dickinson. See this box, "Near Jonathan Dickinson"? It's empty. The first local business on it is on that page for every person planning a trip there. It's $39 a month, but the first hundred founding partners pay half that for as long as they stay, and you can cancel any month. Want me to put you on it?
+## Cold email (free listing)
 
-If they hesitate: "I'll put you on for the first month free and send you the click count. If nobody clicks, you've lost nothing."
+Subject: Free listing on the {PARK} page
 
-## Email — cold, to a business near a specific park
+Hi {FIRST or "there"},
 
-Subject: The page people read before they visit {PARK}
+I'm Trevor, I live in Jensen Beach and I run Which Park When (whichparkwhen.com), a free planner that tells people which park to go to and which month to go. Every park has its own page, including {PARK}: {PARK_URL}
 
-Hi {FIRST NAME},
+There's a "Local businesses" box on that page and it's empty. I'd like to put {BUSINESS} in it — name, what you do, phone — free. The only thing I ask is a link to the {PARK} page from your website or a pinned post, so your customers can see when the park is at its best. I'll send you a badge that does it in one paste.
 
-I run Which Park When (whichparkwhen.com), a free planner that tells people which park to visit and which month to go. Every park has its own page, including {PARK}: {PARK_URL}
+If you want the full listing (your pitch, a link to your site, top of the box, a monthly click report), the first hundred businesses get it for $19.50 a month locked for life. No contract.
 
-On that page there's a box called "Near {PARK}" for local businesses — outfitters, rentals, campgrounds, places to eat. Right now it's empty. The first business listed is the one that shows up for everyone planning a trip there, with your name, a one-line pitch, your phone and a link to your site.
-
-The listing is $39 a month, no contract. The first hundred businesses to sign up are founding partners at half price for as long as they stay, and I'll send a click report every month so you can see whether it's working.
-
-If you'd like to be the one on the {PARK} page, reply to this email or apply here (two minutes): https://whichparkwhen.com/partners/?park={PARK_ENC}&state=FL
+Want the {PARK} page? Reply with your phone number and a line about what you do and I'll have it up within a day.
 
 Thanks,
 Trevor
 Which Park When — The American Park Almanac
 hello@whichparkwhen.com
 
-## Email — follow-up (5 days later, if no reply)
+## Walk-in version (30 seconds)
+"I built the site people use to pick which park to visit and when. The {PARK} page has a box for local businesses and it's empty. I'll put you in it for free — all I ask is you link to the page from your site. If you ever want the full listing it's $19.50 a month for the first hundred, forever. Here's the page on my phone."
 
-Subject: Re: The page people read before they visit {PARK}
+## Follow-up (5 days later)
+Subject: Re: Free listing on the {PARK} page
 
-Hi {FIRST NAME} — quick one. The {PARK} listing is still open. If it's easier, reply with your business name, a sentence about what you offer, and your phone, and I'll build the listing and send you a preview before anything is charged.
+Quick nudge — the {PARK} listing is still open. Reply with a phone number and a line about what you do and it's up tomorrow. {PARK_URL}
 
-Trevor
+## When they say yes (free)
+1. Add them to data/partners.json with "tier": "free" (name, kind, town, phone, park_ids). Push.
+2. Reply: "You're live: {PARK_URL}. Here's the badge for your site: https://whichparkwhen.com/partners/badge/?state={STATE_SLUG}&park={PARK_SLUG} — paste the code anywhere. When you want the full listing, this link starts it: https://buy.stripe.com/00w14pfKz3XbbyAbIL48000"
+3. Two weeks later check their site for the link; if missing, one friendly reminder.
 
-## Email — after they say yes
-
-Subject: Your Which Park When listing — preview
-
-Hi {FIRST NAME},
-
-Here's your listing as it will appear on the {PARK} page: {PREVIEW_URL}
-
-If it looks right, this link sets up the founding-partner plan ($19.50/month, half price for life, cancel any time): https://buy.stripe.com/00w14pfKz3XbbyAbIL48000
-
-The listing goes live within a day of payment and you'll get your first click report at the start of next month.
-
-Trevor
-
-## Who to approach first (in this order)
-
-1. Kayak/paddleboard rentals and guides — their customer is literally our visitor.
-2. Bait and tackle, dive and surf shops near coastal parks.
-3. Private campgrounds and RV parks within 10 miles of parks whose campgrounds fill.
-4. Breakfast places and breweries at the park's gate.
-5. Chambers of commerce and friends-of-the-park groups — free listing, in exchange for a link and an intro to their members.
-
-## What to track
-
-Keep a sheet: business, park, date contacted, channel (in person / phone / email), response, listing live, plan. The first ten conversations will tell us the price is right or wrong; don't change the price before ten.
+## When they say yes (founding)
+Send the preview link (/partners/preview/?state=…&park=…&name=…&kind=…&blurb=…&phone=…&url=…). Its "Confirm and start" button goes to Stripe. After payment they land on /partners/welcome/ and you get the details by email.
 
 ## Payment links (live, Stripe)
-
 - Founding partner, $19.50/month, locked for life: https://buy.stripe.com/00w14pfKz3XbbyAbIL48000
-- Local partner at full price ($39/month): https://buy.stripe.com/28E8wR1TJ65j4689AD48001 (use after the founding 100)
+- Local partner at full price ($39/month): https://buy.stripe.com/28E8wR1TJ65j4689AD48001 (after the founding 100)
 
-The checkout collects email and business name, so a payment tells us who to list. Build the listing from their application form or the preview link you already sent them.
+## Order of approach
+1. Businesses you can walk into: Snook Nook, Southern Angler, the kayak rental at Jonathan Dickinson.
+2. Friends-of-the-park groups and park concessionaires (always free; they link reliably).
+3. The 121 priority leads in Treasure_Coast_Partner_Leads.xlsx by email, ten a day.
 
-## How a payment flows (set up Dec 7)
+## Tracking
+Keep a column in the leads sheet: contacted / replied / free listed / link confirmed / paid. The link-confirmed count is the one that moves rankings.
 
-1. Partner pays via a Stripe link (founding $19.50/mo or local $39/mo). Checkout collects email + business name.
-2. Stripe redirects them to https://whichparkwhen.com/partners/welcome/ — a form for park, pitch, phone, website. It emails you with subject "PAID partner — listing details: <business>".
-3. Stripe emails you a successful-payment receipt (turned on in Communication preferences → Transactions and Balances).
-4. You add the business to data/partners.json (or ask Claude), push; live within the hour. Send them the park page link.
+## How a payment flows
+1. Partner pays via a Stripe link. Checkout collects email + business name.
+2. Stripe redirects to /partners/welcome/ — a form for park, pitch, phone, website. It emails you "PAID partner — listing details: <business>".
+3. Stripe emails you a receipt (Communication preferences → Transactions and Balances).
+4. Add them to data/partners.json, push; live within the hour. Send them the park page link.
 5. Cancel/refund: Stripe dashboard → Customers.
-
-If a preview link was sent first, its "Confirm and start" button carries `client_reference_id=<state>__<park>__<name>` into Stripe, so the receipt tells you which page they bought.

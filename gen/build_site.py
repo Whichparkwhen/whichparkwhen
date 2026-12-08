@@ -268,17 +268,37 @@ def access_box(st, p):
             + '<p class="note">Taken from the park\'s official page and refreshed with the data. Facilities change — confirm with the park, and tell us at hello@whichparkwhen.com if this is wrong or out of date.</p></div>')
 
 def partner_box(st, p):
-    pts = sorted(PARTNERS_BY_PARK.get(p["id"], []), key=lambda x: (x.get("tier") != "featured", x["name"]))[:3]
+    allp = PARTNERS_BY_PARK.get(p["id"], [])
+    paid = sorted([x for x in allp if x.get("tier") in ("local", "featured", "founding")], key=lambda x: (x.get("tier") != "featured", x["name"]))[:3]
+    free = sorted([x for x in allp if x.get("tier") == "free"], key=lambda x: x["name"])[:6]
     apply = f'/partners/?park={html.escape(p["name"])}&state={st["abbr"]}'
-    if not pts:
+    badge = f'/partners/badge/?state={st["slug"]}&park={p["slug"]}'
+    foot = f'<p class="note"><a href="{apply}">List your business here →</a> · <a href="{badge}">Get the "best time to visit" badge for your site</a></p>'
+    if not paid and not free:
         return (f'<div class="card partner"><h2>Near {esc(p["name"])}</h2><p class="note">No local partner yet. Run an outfitter, campground, cabin, restaurant or guide service near this park? '
-                f'<a href="{apply}">Be the first local partner on this page →</a></p></div>')
+                f'<a href="{apply}">Get listed here — basic listings are free →</a></p></div>')
     rows = "".join(f'<div class="pt{" feat" if x.get("tier")=="featured" else ""}"><b>{esc(x["name"])}</b> <span class="note">{esc(x.get("kind",""))}</span><p>{esc(x.get("blurb",""))}</p>'
                    f'<p class="note">{f"<a href=\"{esc(x["url"])}\" rel=\"sponsored noopener\" target=\"_blank\" data-partner=\"{esc(x["id"])}\">Website ↗</a>" if x.get("url") else ""}'
-                   f'{" · " + esc(x["phone"]) if x.get("phone") else ""}</p></div>' for x in pts)
-    return f'<div class="card partner"><h2>Local partners <span class="sponsored-label">Sponsored</span></h2>{rows}<p class="note"><a href="{apply}">List your business here →</a></p></div>'
+                   f'{" · " + esc(x["phone"]) if x.get("phone") else ""}</p></div>' for x in paid)
+    frows = ("".join(f'<li><b>{esc(x["name"])}</b> <span class="note">{esc(x.get("kind",""))}{" · " + esc(x["town"]) if x.get("town") else ""}{" · " + esc(x["phone"]) if x.get("phone") else ""}</span></li>' for x in free))
+    free_html = f'<ul class="pt-free">{frows}</ul>' if free else ""
+    label = ' <span class="sponsored-label">Sponsored</span>' if paid else ""
+    return f'<div class="card partner"><h2>Local businesses near {esc(p["name"])}{label}</h2>{rows}{free_html}{foot}</div>'
 
 def acres_txt(p): return f"{int(round(p['acres'])):,} acres" if p.get("acres") else ""
+
+# ---- embeddable "best time to visit" badge (SVG) ----
+def badge_svg(st, p):
+    o = p["months"]["overall"]; top = sorted(range(12), key=lambda i: -o[i])[:3]; best = max(o)
+    months = ", ".join(MONTHS[i] for i in sorted(top))
+    name = p["name"] if len(p["name"]) <= 34 else p["name"][:32].rstrip() + "…"
+    stars = f"{best:.1f}"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="88" viewBox="0 0 300 88" role="img" aria-label="{html.escape(p["name"])}: best in {months}. Which Park When.">'
+            f'<rect width="300" height="88" rx="10" fill="#F2EFE5" stroke="#263C36" stroke-width="2"/>'
+            f'<text x="16" y="24" font-family="Georgia,serif" font-size="11" letter-spacing="1.5" fill="#B85C39">BEST TIME TO VISIT</text>'
+            f'<text x="16" y="46" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#263C36">{html.escape(name)}</text>'
+            f'<text x="16" y="66" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#263C36">{html.escape(months)} · {stars}/5</text>'
+            f'<text x="284" y="80" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="9" letter-spacing="1" fill="#788D98">WHICHPARKWHEN.COM</text></svg>')
 
 def build_state(st):
     parks = st["parks"]; S = st["name"]; slug = st["slug"]; CONTENT = st["content"]
@@ -351,6 +371,8 @@ def build_state(st):
             {"@type":"Question","name":f"How much does it cost to enter {p['name']}?","acceptedAnswer":{"@type":"Answer","text":(p.get('fees') or 'The park has not published an entrance fee; check the official page.')[:300]}},
             {"@type":"Question","name":f"What can you do at {p['name']}?","acceptedAnswer":{"@type":"Answer","text":(", ".join(p['experiences'] + p['amenities']) or "See the official page for current facilities.")[:300]}}]})
         bc = crumbs([("Which Park When","/"),(S if st["abbr"] != "NP" else "National parks", f"/{slug}/"),(p["name"], f"/{slug}/{p['slug']}/")])
+        os.makedirs(os.path.join(SITE, "badge", slug), exist_ok=True)
+        open(os.path.join(SITE, "badge", slug, p["slug"] + ".svg"), "w").write(badge_svg(st, p))
         page(f"/{slug}/{p['slug']}/", title, desc, body, extra=f'<script type="application/ld+json">{json.dumps(ld)}</script>' + faq + bc + ('<meta name="robots" content="noindex,follow">' if thin else ''), st=st, og_image=p.get("image",""), index=not thin, park_id=p["id"])
 
     # ---- state index ----
@@ -564,20 +586,20 @@ partners_body = f"""<div class="wrap"><section class="hero"><h1>Be the local par
 <p>Our visitors arrive with intent: they have picked a park and a month and are deciding what to do there. A partner listing puts your name, a one-line pitch, your phone and your website on that park's page, on the list pages that feature it, and in the map planner.</p></div>
 <div class="card"><h2>Plans</h2>
 <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-<div><b>Local partner</b><span style="font-size:22px;font-family:Fraunces,serif">$39/mo</span> or $349/yr<br><span class="note">Listing on one park page + its list pages. Name, category, 150-character pitch, phone, website link. Monthly click report.</span></div>
-<div><b>Featured partner</b><span style="font-size:22px;font-family:Fraunces,serif">$99/mo</span> or $899/yr<br><span class="note">Everything in Local, highlighted at the top of the box, on up to three nearby parks, plus a mention in the park's "why go" section when it fits.</span></div>
-<div><b>Region or month sponsor</b><span style="font-size:22px;font-family:Fraunces,serif">from $500/mo</span><br><span class="note">Your brand on a whole region's pages ("Panhandle state parks presented by…") or a month list statewide. Limited to one sponsor per region.</span></div>
+<div><b>Basic listing</b><span style="font-size:22px;font-family:Fraunces,serif">Free</span><br><span class="note">Your business name, category, town and phone on one park's page. The one thing we ask: link to that park page from your website or a pinned social post, so people can find it. We check, and we send you the badge to make it easy.</span></div>
+<div><b>Founding partner</b><span style="font-size:22px;font-family:Fraunces,serif">$19.50/mo</span> <span class="note">(first 100, locked for life)</span><br><span class="note">A real listing: 150-character pitch, website link, highlighted at the top of the box, on up to three nearby parks and their list pages, plus a monthly click report. $39/mo after the first hundred.</span></div>
+<div><b>Featured partner</b><span style="font-size:22px;font-family:Fraunces,serif">$99/mo</span> or $899/yr<br><span class="note">Everything above, first in the box on up to three parks, plus a mention in the park's "why go" section and the state's month lists.</span></div>
+<div><b>Region or month sponsor</b><span style="font-size:22px;font-family:Fraunces,serif">from $500/mo</span><br><span class="note">Your brand on a whole region's pages ("Panhandle state parks presented by…") or a month list statewide. Limited to one sponsor per region or month.</span></div>
 </div>
-<p style="margin-top:14px"><b>Founding partners:</b> the first 100 businesses to sign up get their plan at half price for as long as they stay. We will tell you your number when you apply.</p>
-<p style="margin-top:10px"><a class="cta" href="{STRIPE_FOUNDING}" rel="nofollow" id="pay-founding">Start the founding plan — $19.50/mo</a> <span class="note">Secure checkout by Stripe. Already know which park you serve? Apply below first and we'll send you a preview, or pay now and we'll email you for the details.</span></p>
-<p class="note">No contracts. Cancel any month. Listings are labeled "sponsored" and never change a park's scores or rankings.</p></div>
-<div class="card" id="apply"><h2>Apply</h2><p class="note">Takes two minutes. We reply within one business day with your park page preview and a payment link.</p>
+<p style="margin-top:10px"><a class="cta" href="{STRIPE_FOUNDING}" rel="nofollow" id="pay-founding">Start the founding plan — $19.50/mo</a> <span class="note">Secure checkout by Stripe. For a free listing, just apply below.</span></p>
+<p class="note">No contracts. Cancel any month. Paid listings are labeled "sponsored" and never change a park's scores or rankings.</p></div>
+<div class="card" id="apply"><h2>Apply</h2><p class="note">Takes two minutes. We reply within one business day with your park page preview (and a payment link if you chose a paid plan).</p>
 <form id="pf" class="pform">
 <div class="g2"><label>Business name<input name="business" required maxlength="120"></label><label>Your name<input name="contact" required maxlength="120"></label></div>
 <div class="g2"><label>Email<input name="email" type="email" required></label><label>Phone<input name="phone" maxlength="40"></label></div>
 <label>Website<input name="site" maxlength="200" placeholder="https://"></label>
 <div class="g2"><label>Category<select name="category"><option>Outfitter / rentals</option><option>Guide or tour</option><option>Campground / RV park</option><option>Cabins / lodging</option><option>Restaurant / brewery</option><option>Gear or bait shop</option><option>Other</option></select></label>
-<label>Plan<select name="tier"><option>Local partner ($39/mo)</option><option>Featured partner ($99/mo)</option><option>Region or month sponsor</option><option>Not sure yet</option></select></label></div>
+<label>Plan<select name="tier"><option>Free basic listing (I will link to my park page)</option><option>Founding partner ($19.50/mo)</option><option>Featured partner ($99/mo)</option><option>Region or month sponsor</option><option>Not sure yet</option></select></label></div>
 <label>Park(s) you serve<input name="parks" id="pf-parks" maxlength="300" placeholder="e.g. Blue Spring State Park"></label>
 <input type="hidden" name="state" id="pf-state"><input type="hidden" name="source" id="pf-source"><input name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">
 <label>Anything else<textarea name="message" rows="3" maxlength="2000"></textarea></label>
@@ -620,6 +642,20 @@ welcome_body = """<div class="wrap"><section class="hero"><div class="eyebrow" s
 <script>(function(){var q=new URLSearchParams(location.search);var ref=q.get('ref')||q.get('client_reference_id')||'';document.getElementById('pf-source').value='stripe:'+(q.get('session_id')||'')+' ref:'+ref;if(ref){var parts=ref.split('__');if(parts[0])document.getElementById('pf-state').value=parts[0];if(parts[1])document.getElementById('pf-parks').value=parts[1].replace(/-/g,' ');}
 var f=document.getElementById('pf'),m=document.getElementById('pf-msg');f.addEventListener('submit',function(e){e.preventDefault();m.textContent='Sending…';var d={};new FormData(f).forEach(function(v,k){d[k]=v;});
 fetch('/api/partner-apply',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json();}).then(function(j){if(j.ok){f.innerHTML='<p><b>Got it — thank you.</b> Watch your inbox for the preview link.</p>';}else{m.textContent=j.error||'Something went wrong.';}}).catch(function(){m.textContent='Could not send. Email hello@whichparkwhen.com instead.';});});})();</script>"""
+badge_body = """<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">For businesses, parks and friends groups</div><h1>Put the park's best months on your own site</h1>
+<p class="reading" style="color:var(--text-secondary)">A small badge that shows when the park next to you is at its best, with a link to the full month-by-month page. Free to use. Pick the park, copy the code, paste it into your site, newsletter or Facebook page.</p></section>
+<div class="card"><label>Park page URL on whichparkwhen.com<input id="bd-url" placeholder="https://whichparkwhen.com/florida/jonathan-dickinson/" style="width:100%"></label>
+<p class="note">Paste the address of the park's page here (open the park on this site and copy it from your browser).</p>
+<div id="bd-out" hidden><h2>Preview</h2><p id="bd-prev"></p><h2>Embed code</h2><textarea id="bd-code" rows="4" readonly style="width:100%;font-family:monospace;font-size:12px"></textarea><p><button class="cta" id="bd-copy" type="button">Copy code</button> <span class="note" id="bd-msg"></span></p>
+<p class="note">The badge updates itself when the scores change. If you'd also like a free basic listing on that park page, <a id="bd-apply" href="/partners/">apply here</a>.</p></div></div></div>
+<script>(function(){var u=document.getElementById('bd-url'),out=document.getElementById('bd-out'),prev=document.getElementById('bd-prev'),code=document.getElementById('bd-code'),msg=document.getElementById('bd-msg');
+function go(){var m=(u.value||'').match(/whichparkwhen\.com\/([a-z-]+)\/([a-z0-9-]+)\/?/);if(!m){out.hidden=true;return;}var st=m[1],pk=m[2];if(['partners','phenomena','accessible','about','privacy','terms','national-parks-lists'].indexOf(st)>=0||pk==='map'||pk==='lists'){out.hidden=true;return;}
+var page='https://whichparkwhen.com/'+st+'/'+pk+'/',img='https://whichparkwhen.com/badge/'+st+'/'+pk+'.svg';prev.innerHTML='<a href="'+page+'"><img src="'+img+'" width="300" height="88" alt="Best time to visit"></a>';
+code.value='<a href="'+page+'"><img src="'+img+'" width="300" height="88" alt="Best time to visit — Which Park When" style="border:0"></a>';document.getElementById('bd-apply').href='/partners/?state='+st;out.hidden=false;}
+u.addEventListener('input',go);var q=new URLSearchParams(location.search);if(q.get('state')&&q.get('park')){u.value='https://whichparkwhen.com/'+q.get('state')+'/'+q.get('park')+'/';go();}
+document.getElementById('bd-copy').onclick=function(){code.select();try{navigator.clipboard.writeText(code.value);msg.textContent='Copied.';}catch(e){document.execCommand('copy');msg.textContent='Copied.';}};})();</script>"""
+page("/partners/badge/", "Best-time-to-visit badge for your website — Which Park When", "A free embeddable badge showing the best months to visit the park near your business, linking to its month-by-month page.", badge_body, st={"slug":"florida","name":"Florida"}, index=True)
+
 page("/partners/welcome/", "Welcome, partner — Which Park When", "Post-payment listing details for Which Park When partners.", welcome_body, st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
 
 page("/partners/preview/", "Partner listing preview — Which Park When", "Preview of a local partner listing on a Which Park When park page.", preview_body.replace("__PAY__", STRIPE_FOUNDING), st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
@@ -675,7 +711,7 @@ _IK = open(os.path.join(os.path.dirname(__file__), "indexnow_key.txt")).read().s
 open(os.path.join(SITE, _IK + ".txt"), "w").write(_IK)
 open(os.path.join(SITE, "ads.txt"), "w").write(("google.com, " + ADSENSE_CLIENT.replace("ca-", "") + ", DIRECT, f08c47fec0942fa0\n") if ADSENSE_CLIENT else "")
 open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
-open(os.path.join(SITE, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/data/*\n  Cache-Control: public, max-age=3600\n")
+open(os.path.join(SITE, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/data/*\n  Cache-Control: public, max-age=3600\n/badge/*\n  Cache-Control: public, max-age=86400\n  Access-Control-Allow-Origin: *\n")
 open(os.path.join(SITE, "_redirects"), "w").write("/map/ /florida/map/ 301\n/map /florida/map/ 301\n")
 print(f"built {len(seen)} pages for {len(summaries)} states ({total_parks} parks) → {SITE}")
 for s in summaries: print(f"  {s['abbr']}: {s['n']} parks, {s['cols']} lists")
