@@ -1,9 +1,19 @@
 # Partner outreach kit (v2 — Dec 8)
 
 ## The offer, in one breath
-"Every park has a page that answers *when* to go. Your business goes on the page for the park next to you — free — if you link to that page from your site. The first hundred who want the full listing (pitch, website link, top of the box, click report) get it at $19.50 a month for life."
+"Every park has a page that answers *when* to go. Your business goes on the page for the park next to you — free — if you link to that page from your site. The first hundred who want the full listing (pitch, website link, top of the box, click report) get it at $19.50 a month per park for life."
 
-Why free-for-a-link first: each link is a backlink from a real business in the right town, which is what gets the park pages ranking. The paid tier sells itself once the page has traffic. Never pitch traffic numbers we don't have yet; pitch *being first* and *being on the page*.
+## The rules (Dec 8)
+- **Free basic: one park per business**, in exchange for a link to that park page. It's the door-opener, not the product.
+- **Every additional park is paid:** founding $19.50/mo per park (first 100 businesses, locked for life), $39 after.
+- **Regional partner, $199/mo founding:** for operators at several parks. First in the box at every park they run in a region + named on those parks' best-month lists + one combined click report. Cheaper than per-park past ten parks.
+- **Featured $99/mo:** single business, first in the box on up to three parks + "why go" mention.
+- **Region/month sponsor from $500/mo:** brand across a region or month list, whether or not they operate there.
+
+Why one free park: the link back is what we need (links from real local businesses get the park pages ranking). One link gets that; a second free park gets us almost nothing. Never pitch traffic numbers we don't have yet; pitch *being first* and *being on the page*.
+
+## Multi-park operators (concessionaires, chains)
+Lead with: "You're already up at {their first park}, free. Here's what it costs to be on every park you run." Then offer per-park ($19.50 × N) or Regional ($199 flat), whichever is lower for them. Example: 6 parks = $117/mo per-park; 12 parks = $234 per-park vs $199 regional.
 
 ## Cold email (free listing)
 
@@ -13,9 +23,9 @@ Hi {FIRST or "there"},
 
 I'm Trevor, I live in Jensen Beach and I run Which Park When (whichparkwhen.com), a free planner that tells people which park to go to and which month to go. Every park has its own page, including {PARK}: {PARK_URL}
 
-There's a "Local businesses" box on that page and it's empty. I'd like to put {BUSINESS} in it — name, what you do, phone — free. The only thing I ask is a link to the {PARK} page from your website or a pinned post, so your customers can see when the park is at its best. I'll send you a badge that does it in one paste.
+There's a "Local businesses" box on that page and it's empty. I'd like to put {BUSINESS} in it — name, what you do, phone — free for your first park. The only thing I ask is a link to the {PARK} page from your website or a pinned post, so your customers can see when the park is at its best. I'll send you a badge that does it in one paste.
 
-If you want the full listing (your pitch, a link to your site, top of the box, a monthly click report), the first hundred businesses get it for $19.50 a month locked for life. No contract.
+If you want the full listing (your pitch, a link to your site, top of the box, a monthly click report), the first hundred businesses get it for $19.50 a month per park, locked for life. No contract.
 
 Want the {PARK} page? Reply with your phone number and a line about what you do and I'll have it up within a day.
 
@@ -25,7 +35,7 @@ Which Park When — The American Park Almanac
 hello@whichparkwhen.com
 
 ## Walk-in version (30 seconds)
-"I built the site people use to pick which park to visit and when. The {PARK} page has a box for local businesses and it's empty. I'll put you in it for free — all I ask is you link to the page from your site. If you ever want the full listing it's $19.50 a month for the first hundred, forever. Here's the page on my phone."
+"I built the site people use to pick which park to visit and when. The {PARK} page has a box for local businesses and it's empty. I'll put you in it for free — all I ask is you link to the page from your site. If you ever want the full listing it's $19.50 a month per park for the first hundred, forever. Here's the page on my phone."
 
 ## Follow-up (5 days later)
 Subject: Re: Free listing on the {PARK} page
