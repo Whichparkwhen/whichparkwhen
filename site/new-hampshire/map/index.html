@@ -128,7 +128,7 @@ footer a{color:var(--muted)}
     <div class="note">Visits are saved in this browser. Accounts that sync across devices are coming — use Copy backup to move them for now.</div>
   </aside>
   <div id="center" class="mob-on"><div id="map"></div><div class="legend" id="legend"></div></div>
-  <div id="right"><div id="list"></div><div id="detail"></div></div>
+  <div id="right"><p id="empty" class="note" hidden style="padding:14px 6px"></p><div id="list"></div><div id="detail"></div></div>
   <div id="calendar"></div><div id="table"></div>
 </main>
 </div>
@@ -194,7 +194,7 @@ function applyDrive(d){ PARKS.forEach(p=>{ const r=d&&d[p.id]; if(r){p.drive_mil
 function estimateDrive(){ const d={}; PARKS.forEach(p=>{ const mi=Math.round(hav(home.lat,home.lon,p.lat,p.lon)*1.3); d[p.id]=[mi,Math.round(mi/(mi<40?38:mi<120?52:60)*60),1]; }); return d; }
 async function routeAll(){
   const key="wpw.drive."+STATE.abbr+"."+(+home.lat).toFixed(3)+","+(+home.lon).toFixed(3);
-  const cached=ls(key); if(cached){ applyDrive(cached); return; }
+  const cached=ls(key); if(cached){ const vals=Object.values(cached); const good=vals.filter(v=>v&&v[1]!=null).length; if(vals.length&&good>=vals.length*0.5){ applyDrive(cached); return; } }
   applyDrive(estimateDrive()); refreshAll();
   try{
     const out={}; for(let i=0;i<PARKS.length;i+=95){
@@ -207,6 +207,7 @@ async function routeAll(){
     ls(key,out); applyDrive(out); toast("Drive times updated from "+home.name); refreshAll();
   }catch(e){ $("#homeNote").textContent="Drive times are estimates (routing service busy)."; }
 }
+document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("#empty a"); if(t){ e.preventDefault(); if(t.dataset.clear!=null){ $("#clearF").click(); } else if(t.dataset.home!=null){ showMobile("aside"); $("#homeIn").focus(); } else if(t.dataset.tier){ const c=[...document.querySelectorAll("#tiers .chip")].find(x=>x.dataset.t===t.dataset.tier); if(c&&!c.classList.contains("on")) c.click(); } return; } });
 document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("a[data-dir]"); if(a){ const p=byId[a.dataset.dir]; trk("directions",{park:p.id,drive_min:p.drive_min??-1,drive_miles:p.drive_miles??-1}); } });
 async function setHome(h){ home=h; ls("wpw.home",h); trk("search",{q:(h.name||"").slice(0,60)}); $("#homeIn").value=h.name; $("#homeLbl").textContent=h.name.split(",")[0]; $("#homeNote").textContent="Drive times from "+h.name; if(homeMarker) homeMarker.setLngLat([h.lon,h.lat]); drawRings(); await routeAll(); refreshAll(); }
 async function geocode(q){
@@ -293,7 +294,8 @@ function renderList(list){
   if(S.sort==="region"){ let h="",cur=null; list.forEach(p=>{ if(p.region!==cur){cur=p.region;h+=`<div class="group-h">${cur}</div>`;} h+=cardHtml(p); }); el.innerHTML=h; }
   else el.innerHTML=list.map(cardHtml).join("")||'<div class="note" style="padding:20px">No parks match these filters.</div>';
   el.querySelectorAll(".card").forEach(c=>c.onclick=()=>selectPark(c.dataset.id,false));
-  $("#count").textContent=`${list.length} of ${PARKS.length} parks shown · ${list.filter(isVisited).length} visited`; const sm=$("#seeMap"); if(sm){ sm.style.display=window.innerWidth<=1000?"block":"none"; sm.textContent=`Show ${list.length} parks on map`; sm.onclick=()=>{ S.fitPending=true; showMobile("center"); refreshAll(); }; }
+  $("#count").textContent=`${list.length} of ${PARKS.length} parks shown · ${list.filter(isVisited).length} visited`;
+  const emp=$("#empty"); if(emp){ if(list.length){ emp.hidden=true; } else { const t=[...S.tiers][0]; emp.hidden=false; emp.innerHTML=(S.tiers.size?`<b>No parks within that drive of ${esc((home&&home.name||"").split(",")[0])}.</b> ${t==="Day trip"?"Try <a href=\"#\" data-tier=\"Long day / overnight\">Long day (≤3h)</a>, or":"Try"} <a href=\"#\" data-home>change your start point</a>.`:`<b>Nothing matches those filters.</b> <a href="#" data-clear>Clear filters</a>.`); } } const sm=$("#seeMap"); if(sm){ sm.style.display=window.innerWidth<=1000?"block":"none"; sm.textContent=`Show ${list.length} parks on map`; sm.onclick=()=>{ S.fitPending=true; showMobile("center"); refreshAll(); }; }
 }
 function selectPark(id,fromMap){ S.sel=id; S.selFrom=fromMap?"map":"list"; trk("view",{park:id,source:S.selFrom}); const p=byId[id]; styleMarkers(filtered()); if(!fromMap&&map){ map.flyTo({center:[p.lon,p.lat],zoom:Math.max(map.getZoom(),8),duration:600}); } renderDetail(p); try{ history.replaceState(null,"","#"+p.slug); }catch(e){} if(window.innerWidth<=1000) showMobile("right"); }
 function heat(p){ const rows=[["Overall","overall"],["Comfort","comfort"],["Few bugs","bugs"],["Few crowds","crowds"],["Activity fit","activity"]]; let h='<div class="heat"><div></div>'+MONTHS.map(m=>`<div class="m">${m}</div>`).join(""); rows.forEach(([l,k])=>{ h+=`<div class="lbl">${l}</div>`+p.months[k].map((v,i)=>`<div class="c ${i===S.month?'now':''}" data-score-band="${band(v)}">${k==='overall'?v.toFixed(1):v}</div>`).join(""); }); return h+"</div>"; }
@@ -337,7 +339,7 @@ function renderTable(){
   $("#table").querySelectorAll("tbody tr").forEach(tr=>tr.onclick=()=>{ setView("map"); selectPark(tr.dataset.id,false); });
 }
 function setView(v){ S.view=v; document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.dataset.v===v)); const mapOn=v==="map"; $("#center").style.display=mapOn?"":"none"; $("#right").style.display=mapOn?"":"none"; $("#calendar").classList.toggle("on",v==="calendar"); $("#table").classList.toggle("on",v==="table"); if(mapOn){ showMobile(window.innerWidth<=1000?"center":null); setTimeout(()=>map&&map.resize(),50); } refreshAll(); }
-function showMobile(p){ if(window.innerWidth>1000){ ["aside","center","right"].forEach(id=>$("#"+id).style.display=""); return; } ["aside","center","right"].forEach(id=>$("#"+id).classList.toggle("mob-on",id===p)); document.querySelectorAll("#mnav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p)); if(p==="center") setTimeout(()=>map&&map.resize(),50); }
+function showMobile(p){ if(window.innerWidth>1000){ ["aside","center","right"].forEach(id=>$("#"+id).style.display=""); return; } ["aside","center","right"].forEach(id=>$("#"+id).classList.toggle("mob-on",id===p)); document.querySelectorAll("#mnav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p)); if(p==="center") { setTimeout(()=>map&&map.resize(),50); setTimeout(()=>map&&map.resize(),400); } }
 function refreshAll(){ const list=filtered(); const n=PARKS.filter(p=>p.counts&&isVisited(p)).length; $("#pcount").textContent=`${n} / ${TOTAL}`; $("#pbar").style.width=(100*n/TOTAL)+"%"; if(S.view==="map"){ styleMarkers(list); if(S.sel) renderDetail(byId[S.sel]); else renderList(list); } if(S.view==="calendar") renderCalendar(); if(S.view==="table") renderTable(); }
 function initUI(){
   initWeights();
@@ -365,7 +367,10 @@ function initUI(){
 }
 // boot
 initUI(); try{localStorage.setItem("wpw.state",JSON.stringify({slug:STATE.slug,name:STATE.name}));}catch(e){}
-home=ls("wpw.home")||DEFAULT_HOME; $("#homeIn").value=home.name; $("#homeLbl").textContent=home.name.split(",")[0];
+home=ls("wpw.home")||DEFAULT_HOME;
+(function(){ const bb=OUTLINE?bbox(OUTLINE):[[-72.544173, 42.696281], [-70.703921, 45.303304]]; const ok=home&&isFinite(+home.lat)&&isFinite(+home.lon); const far=ok&&(home.lat<bb[0][1]-1.5||home.lat>bb[1][1]+1.5||home.lon<bb[0][0]-2||home.lon>bb[1][0]+2);
+  if(!ok||far){ const was=home&&home.name; home=DEFAULT_HOME; if(far&&was) setTimeout(()=>toast("Drive times from "+DEFAULT_HOME.name.split(",")[0]+" — your saved start ("+was.split(",")[0]+") is outside "+STATE.name+". Change it above."),1200); } })();
+$("#homeIn").value=home.name; $("#homeLbl").textContent=home.name.split(",")[0];
 initMap(); applyDrive(estimateDrive()); refreshAll(); routeAll().then(refreshAll);
 const h=location.hash.replace("#",""); if(h){ const p=PARKS.find(x=>x.slug===h); if(p) setTimeout(()=>selectPark(p.id,false),400); }
 const QP=new URLSearchParams(location.search);
