@@ -658,6 +658,9 @@ shutil.copytree(os.path.join(ROOT, "gen", "assets"), os.path.join(SITE, "assets"
 seen = []; [seen.append(u) for u in urls if u not in seen]
 open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in seen) + "</urlset>")
 if os.path.exists(os.path.join(ROOT, "gen", "404.html")): open(os.path.join(SITE, "404.html"), "w").write(open(os.path.join(ROOT, "gen", "404.html")).read())
+# IndexNow key file (Bing/Yandex/etc. verify ownership by fetching /<key>.txt)
+_IK = open(os.path.join(os.path.dirname(__file__), "indexnow_key.txt")).read().strip()
+open(os.path.join(SITE, _IK + ".txt"), "w").write(_IK)
 open(os.path.join(SITE, "ads.txt"), "w").write(("google.com, " + ADSENSE_CLIENT.replace("ca-", "") + ", DIRECT, f08c47fec0942fa0\n") if ADSENSE_CLIENT else "")
 open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 open(os.path.join(SITE, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/data/*\n  Cache-Control: public, max-age=3600\n")
