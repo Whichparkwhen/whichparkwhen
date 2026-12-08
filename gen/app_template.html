@@ -100,6 +100,7 @@ footer a{color:var(--muted)}
     <h3>Search</h3><input class="search" id="q" placeholder="Park name, county, feature…">
     <h3>Drive from <span id="homeLbl">home</span></h3>
     <div class="chips" id="tiers"><span class="chip tier1" data-t="Day trip">Day trip · ≤1.5h</span><span class="chip tier2" data-t="Long day / overnight">Long day · ≤3h</span><span class="chip tier3" data-t="Weekend">Weekend · ≤5h</span><span class="chip tier4" data-t="Road trip">Road trip · 5h+</span></div>
+    <h3>Entrance fee</h3><div class="chips" id="fees"><span class="chip" data-f="free">Free</span><span class="chip" data-f="under10">Under $10</span><span class="chip" data-f="under20">Under $20</span></div>
     <h3>Region</h3><div class="chips" id="regions"></div>
     <h3>What it offers</h3><div class="chips" id="tags"></div>
     <h3>Status</h3>
@@ -151,7 +152,7 @@ const DEFAULT_HOME={{DEFAULT_HOME}};
 const TOTAL=PARKS.filter(p=>p.counts).length;
 const byId={}; PARKS.forEach(p=>byId[p.id]=p);
 const $=s=>document.querySelector(s);
-const S={q:"",tiers:new Set(),regions:new Set(),tags:new Set(),hideVisited:false,onlyVisited:false,hideClosed:true,npsOnly:false,sort:"drive",month:-1,mthresh:"top",view:"map",sel:null,mood:null,moodLabel:""};
+const S={q:"",tiers:new Set(),regions:new Set(),tags:new Set(),hideVisited:false,onlyVisited:false,hideClosed:true,npsOnly:false,fee:null,sort:"drive",month:-1,mthresh:"top",view:"map",sel:null,mood:null,moodLabel:""};
 let visits={}, home=null; // home: {name,lat,lon}
 function ls(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
 visits=ls("wpw.visits")||{};
@@ -221,7 +222,7 @@ function filtered(){
   let topCut=-1; if(S.month>=0&&S.mthresh==="top"){ const sc=PARKS.filter(p=>!(S.hideClosed&&isClosedish(p))).map(p=>p.months.overall[S.month]).sort((a,b)=>b-a); topCut=sc[Math.min(29,sc.length-1)]; }
   let out=PARKS.filter(p=>{
     if(S.hideClosed&&isClosedish(p)) return false; if(S.npsOnly&&!p.counts) return false; if(S.hideVisited&&isVisited(p)) return false; if(S.onlyVisited&&!isVisited(p)) return false;
-    if(S.tiers.size&&!S.tiers.has(p.tier)) return false; if(S.regions.size&&!S.regions.has(p.region)) return false;
+    if(S.tiers.size&&!S.tiers.has(p.tier)) return false; if(S.fee){ if(p.fee_num==null) return false; if(S.fee==="free"&&p.fee_num!==0) return false; if(S.fee==="under10"&&p.fee_num>=10) return false; if(S.fee==="under20"&&p.fee_num>=20) return false; } if(S.regions.size&&!S.regions.has(p.region)) return false;
     for(const t of S.tags){ if(!p.tags.includes(t)) return false; }
     if(S.mood&&S.mood.length&&!S.mood.some(t=>p.tags.includes(t))) return false;
     if(S.month>=0&&S.mthresh==="top"&&p.months.overall[S.month]<topCut) return false;
@@ -306,7 +307,7 @@ function renderDetail(p){
       <textarea id="vnotes" placeholder="Notes: what you did, campsite #, would go back?">${esc(v.notes)}</textarea><div class="btns" style="margin:8px 0 0"><button class="btn good" id="vsave">Save visit</button></div></div>
     ${p.alert?`<div class="sec"><h4>Know before you go</h4><div class="alert">${esc(p.alert)}…</div></div>`:""}
     <div class="btns">${p.url?`<a class="btn primary" href="${p.url}" target="_blank" rel="noopener">Official park page ↗</a>`:""}<a class="btn" data-dir="${p.id}" href="${dirLink(p)}" target="_blank" rel="noopener">Directions ↗</a><a class="btn" href="/${STATE.slug}/${p.slug}/">Full guide</a></div>
-    <div class="kv"><b>Hours</b><span>${esc(p.hours)||"—"}</span><b>Fees</b><span>${esc(p.fees)||"—"}</span><b>Address</b><span>${esc(p.address)}</span><b>Size</b><span>${Math.round(p.acres).toLocaleString()} acres</span><b>Access</b><span>${esc(p.access)}</span></div>
+    <div class="kv"><b>Hours</b><span>${esc(p.hours)||"—"}</span><b>Fees</b><span>${esc(p.fees)||"—"}${p.fee_source==="state"?" <small style=\"color:#777\">(statewide rate; confirm at the gate)</small>":""}</span><b>Address</b><span>${esc(p.address)}</span><b>Size</b><span>${Math.round(p.acres).toLocaleString()} acres</span><b>Access</b><span>${esc(p.access)}</span></div>
     <div class="sec">${p.why_go?p.intro.split("\n\n").map(x=>`<p style="margin:0 0 8px;line-height:1.5">${esc(x)}</p>`).join(""):`<p style="margin:0;line-height:1.5">${esc(p.intro)}…</p>`}${p.why_go&&p.why_go.length?`<h4 style="margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Why go</h4><ul class="notes-list">${p.why_go.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}${p.good_to_know&&p.good_to_know.length?`<h4 style="margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Good to know</h4><ul class="notes-list">${p.good_to_know.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}</div>
     <div class="sec"><h4>When to go</h4>${S.month>=0?`<p style="margin:0 0 8px;line-height:1.5"><b>${esc(whyText(p,S.month))}</b></p>`:""}${heat(p)}<div class="note" style="margin-top:6px">Best months: <b>${p.best_months.join(", ")}</b>. Scores blend comfort (35%), bugs (25%), activity fit (25%) and crowds (15%) — rules of thumb, not forecasts.</div>${p.season_notes.length?`<ul class="notes-list" style="margin-top:6px">${p.season_notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</div>
     <div class="ad" id="ad-detail">ad</div>
@@ -349,9 +350,10 @@ function initUI(){
   const tagCount={}; PARKS.forEach(p=>p.tags.forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
   const tagOrder=["accessible","family friendly","stroller friendly","water views","beach","springs","hot springs","waterfall","cave","camping","cabins","RV","lodge","pet friendly","paddling","swimming","snorkel/dive","fishing","boat ramp","marina","hiking","biking","mountain biking","equestrian","climbing","tubing","winter sports","OHV","hunting","tours","boat tours","historic","museum","lighthouse","visitor center","playground","disc golf","golf","scenic drive","dark skies","wildlife viewing","fall foliage","wildflowers","trail","preserve","manatees","keys","boat access only"];
   const tc=$("#tags"); tagOrder.filter(t=>tagCount[t]).forEach(t=>{ const c=document.createElement("span"); c.className="chip"; c.textContent=`${t} · ${tagCount[t]}`; c.onclick=()=>{ S.tags.has(t)?S.tags.delete(t):S.tags.add(t); c.classList.toggle("on"); trk("filter",{kind:"tag",value:t,on:S.tags.has(t)?1:0}); S.fitPending=true; refreshAll(); }; tc.appendChild(c); });
+  document.querySelectorAll("#fees .chip").forEach(c=>c.onclick=()=>{ const f=c.dataset.f; const on=S.fee!==f; document.querySelectorAll("#fees .chip").forEach(x=>x.classList.remove("on")); S.fee=on?f:null; if(on)c.classList.add("on"); trk("filter",{kind:"fee",value:f,on:on?1:0}); S.fitPending=true; refreshAll(); });
   document.querySelectorAll("#tiers .chip").forEach(c=>c.onclick=()=>{ const t=c.dataset.t; S.tiers.has(t)?S.tiers.delete(t):S.tiers.add(t); c.classList.toggle("on"); trk("filter",{kind:"tier",value:t,on:S.tiers.has(t)?1:0}); S.fitPending=true; refreshAll(); });
   $("#q").oninput=e=>{ S.q=e.target.value; S.fitPending=true; refreshAll(); }; $("#hideVisited").onchange=e=>{ S.hideVisited=e.target.checked; S.fitPending=true; refreshAll(); }; $("#onlyVisited").onchange=e=>{ S.onlyVisited=e.target.checked; S.fitPending=true; refreshAll(); }; $("#hideClosed").onchange=e=>{ S.hideClosed=e.target.checked; refreshAll(); }; if(NPS){ $("#npsOnlyRow").hidden=false; $("#npsOnly").onchange=e=>{ S.npsOnly=e.target.checked; S.fitPending=true; refreshAll(); }; } $("#sort").onchange=e=>{ S.sort=e.target.value; refreshAll(); };
-  $("#clearF").onclick=()=>{ S.q="";S.tiers.clear();S.regions.clear();S.tags.clear();S.hideVisited=false;S.onlyVisited=false; $("#q").value=""; document.querySelectorAll(".chip.on").forEach(c=>c.classList.remove("on")); $("#hideVisited").checked=false; $("#onlyVisited").checked=false; S.fitPending=true; refreshAll(); };
+  $("#clearF").onclick=()=>{ S.q="";S.tiers.clear();S.regions.clear();S.tags.clear();S.fee=null;S.hideVisited=false;S.onlyVisited=false; $("#q").value=""; document.querySelectorAll(".chip.on").forEach(c=>c.classList.remove("on")); $("#hideVisited").checked=false; $("#onlyVisited").checked=false; S.fitPending=true; refreshAll(); };
   document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>setView(b.dataset.v)); document.querySelectorAll("#mnav button").forEach(b=>b.onclick=()=>showMobile(b.dataset.p));
   $("#exportBtn").onclick=async()=>{ const txt=JSON.stringify(visits); try{ await navigator.clipboard.writeText(txt); toast("Backup copied to clipboard"); }catch(e){ $("#io").classList.add("on"); $("#ioText").value=txt; toast("Copy the text below"); } };
   $("#importBtn").onclick=()=>$("#io").classList.toggle("on");

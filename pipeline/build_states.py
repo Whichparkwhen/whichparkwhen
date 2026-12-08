@@ -57,6 +57,7 @@ def clean_text(p):
             for j in range(i, i+8): keep[j] = False
     return " ".join(x for x, k in zip(w, keep) if k)
 
+from fees import fee_for
 FEE_RX = re.compile(r"\$\s?(\d{1,3}(?:\.\d\d)?)\s*(?:per|/)\s*(vehicle|car|person|adult|day|carload)", re.I)
 def fee_of(text):
     m = FEE_RX.search(text)
@@ -99,7 +100,7 @@ for ab in sorted(want):
         months, notes = score(zone, tags, p["lat"])
         ov = months["overall"]; order = sorted(range(12), key=lambda i: -ov[i])
         best = [MONTHS[i] for i in sorted(order[:3])]
-        fee_txt, fee_num = fee_of(text)
+        fee_txt, fee_num, fee_src = fee_for(ab, text)
         # region = nearest big city area (<= 90 mi) else compass quadrant of the state
         reg = None; dist = None
         if top:
@@ -124,7 +125,7 @@ for ab in sorted(want):
             "id": p["qid"], "slug": slugify(p["name"]), "name": p["name"], "county": "", "region": reg,
             "lat": p["lat"], "lon": p["lon"], "address": "", "url": p.get("website") or p.get("article") or "",
             "acres": acres, "access": "Open" if str(status) == "200" or not p.get("website") else "Open (site check pending)",
-            "tagline": "", "hours": hours, "fees": fee_txt, "fee_num": fee_num, "alert": "",
+            "tagline": "", "hours": hours, "fees": fee_txt, "fee_num": fee_num, "fee_source": fee_src, "alert": "",
             "intro": first_sentences(wiki), "intro_src": "wikipedia" if wiki else "",
             "image": e.get("wiki_image") or "",
             "experiences": [DISPLAY.get(t, t.capitalize()) for t in EXP_TAGS if t in tags],
