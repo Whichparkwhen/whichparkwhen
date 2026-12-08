@@ -107,6 +107,7 @@ footer a{color:var(--muted)}
     <div class="row"><label><input type="checkbox" id="hideVisited"> Hide visited</label></div>
     <div class="row"><label><input type="checkbox" id="onlyVisited"> Only visited</label></div>
     <div class="row"><label><input type="checkbox" id="hideClosed" checked> Hide closed / restricted-access</label></div>
+    <div class="row"><label><input type="checkbox" id="hideClosedNow" checked> Hide parks closed right now <span class="note" id="nowNote"></span></label></div>
     <div class="row" id="npsOnlyRow" hidden><label><input type="checkbox" id="npsOnly"> Only the 63 national parks</label></div>
     <h3>What matters to you</h3>
     <div class="chips" id="presets"></div>
@@ -152,7 +153,7 @@ const DEFAULT_HOME={{DEFAULT_HOME}};
 const TOTAL=PARKS.filter(p=>p.counts).length;
 const byId={}; PARKS.forEach(p=>byId[p.id]=p);
 const $=s=>document.querySelector(s);
-const S={q:"",tiers:new Set(),regions:new Set(),tags:new Set(),hideVisited:false,onlyVisited:false,hideClosed:true,npsOnly:false,fee:null,sort:"drive",month:-1,mthresh:"top",view:"map",sel:null,mood:null,moodLabel:""};
+const S={q:"",tiers:new Set(),regions:new Set(),tags:new Set(),hideVisited:false,onlyVisited:false,hideClosed:true,hideClosedNow:true,npsOnly:false,fee:null,sort:"drive",month:-1,mthresh:"top",view:"map",sel:null,mood:null,moodLabel:""};
 let visits={}, home=null; // home: {name,lat,lon}
 function ls(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
 visits=ls("wpw.visits")||{};
@@ -186,6 +187,13 @@ function initWeights(){ const box=$("#weights"); if(!box) return; const tot=()=>
   markPreset(); box.querySelectorAll("input").forEach(r=>{ const o=r.onchange; r.onchange=()=>{ o(); markPreset(); }; });
   if(JSON.stringify(W)!==JSON.stringify(W_DEFAULT)) applyWeights(); }
 const dirLink=p=>"https://www.google.com/maps/dir/?api=1"+(home?"&origin="+home.lat+","+home.lon:"")+"&destination="+p.lat+","+p.lon;
+const DAYN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+function closedNow(p){ const sc=p.schedule; if(!sc) return null; const now=new Date(); const dow=(now.getDay()+6)%7; if(sc.closed_days&&sc.closed_days.includes(dow)) return "Closed today ("+sc.label.replace("Closed ","")+")";
+  const hm=now.getHours()*60+now.getMinutes(); const toM=t=>{const [h,m]=t.split(":").map(Number);return h*60+m;};
+  if(sc.open&&sc.close){ if(hm<toM(sc.open)) return "Opens at "+fmtT(sc.open); if(hm>=toM(sc.close)) return "Closed for the day (opens "+fmtT(sc.open)+")"; }
+  else if(sc.daylight){ const h=now.getHours(); if(h<6||h>=19) return "Closed for the day (open sunrise to sunset)"; }
+  return null; }
+function fmtT(t){ const [h,m]=t.split(":").map(Number); return (h%12||12)+(m?":"+String(m).padStart(2,"0"):"")+(h<12?"am":"pm"); }
 function tierOf(min){ if(min==null) return "Unknown"; if(min<=90) return "Day trip"; if(min<=180) return "Long day / overnight"; if(min<=300) return "Weekend"; return "Road trip"; }
 function hav(a,b,c,d){const R=3958.8,t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b);const h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
 
@@ -222,7 +230,7 @@ function filtered(){
   const q=S.q.trim().toLowerCase();
   let topCut=-1; if(S.month>=0&&S.mthresh==="top"){ const sc=PARKS.filter(p=>!(S.hideClosed&&isClosedish(p))).map(p=>p.months.overall[S.month]).sort((a,b)=>b-a); topCut=sc[Math.min(29,sc.length-1)]; }
   let out=PARKS.filter(p=>{
-    if(S.hideClosed&&isClosedish(p)) return false; if(S.npsOnly&&!p.counts) return false; if(S.hideVisited&&isVisited(p)) return false; if(S.onlyVisited&&!isVisited(p)) return false;
+    if(S.hideClosed&&isClosedish(p)) return false; if(S.hideClosedNow&&closedNow(p)) return false; if(S.npsOnly&&!p.counts) return false; if(S.hideVisited&&isVisited(p)) return false; if(S.onlyVisited&&!isVisited(p)) return false;
     if(S.tiers.size&&!S.tiers.has(p.tier)) return false; if(S.fee){ if(p.fee_num==null) return false; if(S.fee==="free"&&p.fee_num!==0) return false; if(S.fee==="under10"&&p.fee_num>=10) return false; if(S.fee==="under20"&&p.fee_num>=20) return false; } if(S.regions.size&&!S.regions.has(p.region)) return false;
     for(const t of S.tags){ if(!p.tags.includes(t)) return false; }
     if(S.mood&&S.mood.length&&!S.mood.some(t=>p.tags.includes(t))) return false;
@@ -285,7 +293,7 @@ const strip=p=>`<div class="strip" aria-label="Month scores">${p.months.overall.
 function cardHtml(p){
   const v=isVisited(p); const ms=S.month>=0?`<span class="score-chip" data-score-band="${band(monthScore(p,S.month))}">${MONTHS[S.month]} ${monthScore(p,S.month).toFixed(1)}</span> `:"";
   const warn=p.tags.filter(t=>t==="CLOSED"||t==="call ahead / restricted"||t==="boat access only");
-  return `<div class="card ${v?'visited':''} ${S.sel===p.id?'sel':''} ${p.image?'has-img':''}" data-id="${p.id}">${p.image?`<img class="thumb" src="${esc(p.image)}" alt="" loading="lazy">`:""}<div class="cbody"><div class="t"><div class="name">${v?'<span class="vis">✓</span>':''}${esc(p.name)}</div><div>${ms}<span class="badge ${TIER_CLASS[p.tier]}">${hrs(p.drive_min)}${p.estimated?"~":""}</span></div></div>
+  return `<div class="card ${v?'visited':''} ${S.sel===p.id?'sel':''} ${p.image?'has-img':''}" data-id="${p.id}">${p.image?`<img class="thumb" src="${esc(p.image)}" alt="" loading="lazy">`:""}<div class="cbody"><div class="t"><div class="name">${v?'<span class="vis">✓</span>':''}${esc(p.name)}</div><div>${ms}${closedNow(p)?`<span class="badge" style="background:var(--clay)" title="${esc(closedNow(p))}">Closed now</span> `:""}<span class="badge ${TIER_CLASS[p.tier]}">${hrs(p.drive_min)}${p.estimated?"~":""}</span></div></div>
   <div class="meta">${esc(p.region)}${p.county?" · "+esc(p.county):""} · ${p.drive_miles??'?'} mi · ${p.fee_num==null?esc((p.fees||"").slice(0,30)):(p.fee_num===0?'Free':'$'+p.fee_num)}</div>
   <div class="tags">${warn.map(t=>`<span class="tag warn">${t}</span>`).join("")}${p.tags.filter(t=>!warn.includes(t)).slice(0,7).map(t=>`<span class="tag">${t}</span>`).join("")}</div>${strip(p)}<div class="meta" style="margin-top:3px">${S.month>=0?esc(whyText(p,S.month).replace(/^[\d.]+\/5 for \w+: ?/,"")):"Best: "+p.best_months.join(", ")}</div></div></div>`;
 }
@@ -303,13 +311,13 @@ function renderDetail(p){
   const d=$("#detail"); $("#list").style.display="none"; d.classList.add("on");
   const v=visits[p.id]||{visited:false,date:"",rating:0,notes:""};
   d.innerHTML=`<div class="top"><button class="back" id="back">← ${S.selFrom==="map"&&window.innerWidth<=1000?"Back to map":"All parks"}</button><h2>${esc(p.name)}</h2><div class="tag-line">${esc(p.tagline)}</div>
-    <div style="margin-top:8px"><span class="badge ${TIER_CLASS[p.tier]}">${p.tier} · ${hrs(p.drive_min)}${p.estimated?" (est.)":""} · ${p.drive_miles??"?"} mi</span> <span class="badge" style="background:#5f6b6c">${esc(p.region)}</span></div></div>
+    <div style="margin-top:8px">${closedNow(p)?`<span class="badge" style="background:var(--clay)">${esc(closedNow(p))}</span> `:""}<span class="badge ${TIER_CLASS[p.tier]}">${p.tier} · ${hrs(p.drive_min)}${p.estimated?" (est.)":""} · ${p.drive_miles??"?"} mi</span> <span class="badge" style="background:#5f6b6c">${esc(p.region)}</span></div></div>
   <div class="body">${p.image?`<img src="${esc(p.image)}" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius-image);margin-bottom:12px">`:""}<div class="visitbox"><div class="row" style="justify-content:space-between"><label style="font-weight:700;font-size:15px"><input type="checkbox" id="vchk" ${v.visited?"checked":""}> Visited</label><input type="date" id="vdate" value="${esc(v.date)}"></div>
       <div class="row"><span class="note">Rating</span><div class="stars" id="stars">${[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${v.rating>=n?'on':''}">★</button>`).join("")}</div></div>
       <textarea id="vnotes" placeholder="Notes: what you did, campsite #, would go back?">${esc(v.notes)}</textarea><div class="btns" style="margin:8px 0 0"><button class="btn good" id="vsave">Save visit</button></div></div>
     ${p.alert?`<div class="sec"><h4>Know before you go</h4><div class="alert">${esc(p.alert)}…</div></div>`:""}
     <div class="btns">${p.url?`<a class="btn primary" href="${p.url}" target="_blank" rel="noopener">Official park page ↗</a>`:""}<a class="btn" data-dir="${p.id}" href="${dirLink(p)}" target="_blank" rel="noopener">Directions ↗</a><a class="btn" href="/${STATE.slug}/${p.slug}/">Full guide</a></div>
-    <div class="kv"><b>Hours</b><span>${esc(p.hours)||"—"}</span><b>Fees</b><span>${esc(p.fees)||"—"}${p.fee_source==="state"?" <small style=\"color:#777\">(statewide rate; confirm at the gate)</small>":""}</span><b>Address</b><span>${esc(p.address)}</span><b>Size</b><span>${Math.round(p.acres).toLocaleString()} acres</span><b>Access</b><span>${esc(p.access)}</span></div>
+    <div class="kv"><b>Hours</b><span>${p.schedule&&p.schedule.label?`<b style="color:var(--clay)">${esc(p.schedule.label)}.</b> `:""}${esc(p.hours)||"—"}</span><b>Fees</b><span>${esc(p.fees)||"—"}${p.fee_source==="state"?" <small style=\"color:#777\">(statewide rate; confirm at the gate)</small>":""}</span><b>Address</b><span>${esc(p.address)}</span><b>Size</b><span>${Math.round(p.acres).toLocaleString()} acres</span><b>Access</b><span>${esc(p.access)}</span></div>
     <div class="sec">${p.why_go?p.intro.split("\n\n").map(x=>`<p style="margin:0 0 8px;line-height:1.5">${esc(x)}</p>`).join(""):`<p style="margin:0;line-height:1.5">${esc(p.intro)}…</p>`}${p.why_go&&p.why_go.length?`<h4 style="margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Why go</h4><ul class="notes-list">${p.why_go.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}${p.good_to_know&&p.good_to_know.length?`<h4 style="margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Good to know</h4><ul class="notes-list">${p.good_to_know.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}</div>
     <div class="sec"><h4>When to go</h4>${S.month>=0?`<p style="margin:0 0 8px;line-height:1.5"><b>${esc(whyText(p,S.month))}</b></p>`:""}${heat(p)}<div class="note" style="margin-top:6px">Best months: <b>${p.best_months.join(", ")}</b>. Scores blend comfort (35%), bugs (25%), activity fit (25%) and crowds (15%) — rules of thumb, not forecasts.</div>${p.season_notes.length?`<ul class="notes-list" style="margin-top:6px">${p.season_notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</div>
     <div class="ad" id="ad-detail">ad</div>
@@ -354,7 +362,7 @@ function initUI(){
   const tc=$("#tags"); Object.keys(tagCount).filter(t=>tagOrder.includes(t)).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:"base"})).forEach(t=>{ const c=document.createElement("span"); c.className="chip"; c.textContent=`${t} · ${tagCount[t]}`; c.onclick=()=>{ S.tags.has(t)?S.tags.delete(t):S.tags.add(t); c.classList.toggle("on"); trk("filter",{kind:"tag",value:t,on:S.tags.has(t)?1:0}); S.fitPending=true; refreshAll(); }; tc.appendChild(c); });
   document.querySelectorAll("#fees .chip").forEach(c=>c.onclick=()=>{ const f=c.dataset.f; const on=S.fee!==f; document.querySelectorAll("#fees .chip").forEach(x=>x.classList.remove("on")); S.fee=on?f:null; if(on)c.classList.add("on"); trk("filter",{kind:"fee",value:f,on:on?1:0}); S.fitPending=true; refreshAll(); });
   document.querySelectorAll("#tiers .chip").forEach(c=>c.onclick=()=>{ const t=c.dataset.t; S.tiers.has(t)?S.tiers.delete(t):S.tiers.add(t); c.classList.toggle("on"); trk("filter",{kind:"tier",value:t,on:S.tiers.has(t)?1:0}); S.fitPending=true; refreshAll(); });
-  $("#q").oninput=e=>{ S.q=e.target.value; S.fitPending=true; refreshAll(); }; $("#hideVisited").onchange=e=>{ S.hideVisited=e.target.checked; S.fitPending=true; refreshAll(); }; $("#onlyVisited").onchange=e=>{ S.onlyVisited=e.target.checked; S.fitPending=true; refreshAll(); }; $("#hideClosed").onchange=e=>{ S.hideClosed=e.target.checked; refreshAll(); }; if(NPS){ $("#npsOnlyRow").hidden=false; $("#npsOnly").onchange=e=>{ S.npsOnly=e.target.checked; S.fitPending=true; refreshAll(); }; } $("#sort").onchange=e=>{ S.sort=e.target.value; refreshAll(); };
+  $("#q").oninput=e=>{ S.q=e.target.value; S.fitPending=true; refreshAll(); }; $("#hideVisited").onchange=e=>{ S.hideVisited=e.target.checked; S.fitPending=true; refreshAll(); }; $("#onlyVisited").onchange=e=>{ S.onlyVisited=e.target.checked; S.fitPending=true; refreshAll(); }; $("#hideClosed").onchange=e=>{ S.hideClosed=e.target.checked; refreshAll(); }; $("#hideClosedNow").onchange=e=>{ S.hideClosedNow=e.target.checked; S.fitPending=true; refreshAll(); trk("filter",{kind:"closednow",on:e.target.checked?1:0}); }; (function(){ const n=PARKS.filter(p=>closedNow(p)).length; $("#nowNote").textContent=n?`(${n} right now)`:""; })(); if(NPS){ $("#npsOnlyRow").hidden=false; $("#npsOnly").onchange=e=>{ S.npsOnly=e.target.checked; S.fitPending=true; refreshAll(); }; } $("#sort").onchange=e=>{ S.sort=e.target.value; refreshAll(); };
   $("#clearF").onclick=()=>{ S.q="";S.tiers.clear();S.regions.clear();S.tags.clear();S.fee=null;S.hideVisited=false;S.onlyVisited=false; $("#q").value=""; document.querySelectorAll(".chip.on").forEach(c=>c.classList.remove("on")); $("#hideVisited").checked=false; $("#onlyVisited").checked=false; S.fitPending=true; refreshAll(); };
   document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>setView(b.dataset.v)); document.querySelectorAll("#mnav button").forEach(b=>b.onclick=()=>showMobile(b.dataset.p));
   $("#exportBtn").onclick=async()=>{ const txt=JSON.stringify(visits); try{ await navigator.clipboard.writeText(txt); toast("Backup copied to clipboard"); }catch(e){ $("#io").classList.add("on"); $("#ioText").value=txt; toast("Copy the text below"); } };

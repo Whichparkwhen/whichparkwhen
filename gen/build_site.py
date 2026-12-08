@@ -9,6 +9,7 @@ from list_content import park_reason, list_intro
 from compare_pages import pairs_for, compare_page, phenomenon_pages
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline"))
 from seasons import ZONES
+from hours import parse as parse_hours
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 DOMAIN = "https://whichparkwhen.com"
@@ -53,6 +54,7 @@ def bbox(feature):
 # ---------------- load states ----------------
 def load_fl():
     parks = json.load(open(os.path.join(ROOT, "data", "parks.json")))
+    for p in parks: p["schedule"] = parse_hours(p.get("hours"))
     content = {}
     cpath = os.path.join(ROOT, "content", "fl.json")
     if os.path.exists(cpath): content = {c["id"]: c for c in json.load(open(cpath))}
@@ -95,7 +97,7 @@ def state_month_why(st, parks):
 def load_state(path):
     d = json.load(open(path))
     parks = d["parks"]
-    for p in parks: p["ref_drive"] = None
+    for p in parks: p["ref_drive"] = None; p["schedule"] = parse_hours(p.get("hours"))
     name = d["name"]
     cities = [(cslug(c["name"]), c["name"], c["lat"], c["lon"]) for c in d.get("cities", [])[:8]]
     home = d.get("default_home_ll")
@@ -351,7 +353,7 @@ def build_state(st):
 {('<h3 style="font-size:16px;margin-top:10px">Why go</h3><ul class="plain">' + ''.join(f'<li>{esc(b)}</li>' for b in c['why_go']) + '</ul>') if c and c.get('why_go') else ''}
 {('<h3 style="font-size:16px;margin-top:10px">Good to know</h3><ul class="plain">' + ''.join(f'<li>{esc(b)}</li>' for b in c['good_to_know']) + '</ul>') if c and c.get('good_to_know') else ''}
 <div class="facts">
-<div><b>Hours</b>{esc(p.get('hours')) or '—'}</div><div><b>Fees</b>{esc(p.get('fees')) or '—'}{' <span class="note">(statewide rate; confirm at the gate)</span>' if p.get('fee_source') == 'state' else ''}</div>{f"<div><b>Address</b>{esc(p['address'])}</div>" if p.get('address') else ''}
+<div><b>Hours</b>{('<b style="color:var(--clay)">' + esc(p['schedule']['label']) + '.</b> ') if p.get('schedule') and p['schedule'].get('label') else ''}{esc(p.get('hours')) or '—'}</div><div><b>Fees</b>{esc(p.get('fees')) or '—'}{' <span class="note">(statewide rate; confirm at the gate)</span>' if p.get('fee_source') == 'state' else ''}</div>{f"<div><b>Address</b>{esc(p['address'])}</div>" if p.get('address') else ''}
 <div><b>Access</b>{esc(p.get('access')) or '—'}</div><div><b>Region</b>{esc(p['region'])}{' · ' + esc(p['county']) + ' County' if p.get('county') else ''}</div>{f"<div><b>Size</b>{acres_txt(p)}</div>" if acres_txt(p) else ''}
 {drive_fact}{f"<div><b>Established</b>{esc(p['inception'])}</div>" if p.get('inception') else ''}
 </div></div>
@@ -449,7 +451,7 @@ def build_state(st):
 <div class="card"><p>{" · ".join(f"<a href={p}>{esc(t)}</a>" for p, t in cmp_links)}</p></div></div>"""
         page(f"/{slug}/compare/", f"{S} state park comparisons: {len(cmp_links)} head-to-head guides", f"Head-to-head comparisons of nearby {S} parks with the same draw: month scores, fees, size and which to choose when.", hubc, st=st)
     # ---- app ----
-    app_fields = ["id","slug","name","county","region","lat","lon","address","url","acres","access","accessibility","tagline","hours","fees","fee_num","fee_source","alert","intro","experiences","amenities","tags","months","best_months","season_notes","counts","image","designation"]
+    app_fields = ["id","slug","name","county","region","lat","lon","address","url","acres","access","accessibility","tagline","hours","fees","fee_num","fee_source","alert","intro","experiences","amenities","tags","months","best_months","season_notes","counts","image","designation","schedule"]
     app_parks = []
     for p in parks:
         rec = {k: p.get(k) for k in app_fields}
