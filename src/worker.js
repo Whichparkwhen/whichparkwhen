@@ -23,10 +23,10 @@ async function partnerApply(request, env) {
   if (d.website_url) return json({ ok: true }); // honeypot
   const business = clean(d.business, 120), email = clean(d.email, 200), contact = clean(d.contact, 120);
   if (!business || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ ok: false, error: "Business name and a valid email are required." }, 400);
-  const fields = ["contact", "phone", "site", "category", "parks", "pitch", "state", "tier", "message", "source"];
+  const fields = ["contact", "phone", "site", "category", "parks", "pitch", "state", "tier", "ref", "message", "source"];
   const lines = [`Business: ${business}`, `Contact: ${contact}`, `Email: ${email}`, ...fields.filter((k) => k !== "contact").map((k) => `${k[0].toUpperCase() + k.slice(1)}: ${clean(d[k], k === "message" ? 2000 : 300)}`),
     ``, `IP country: ${request.headers.get("cf-ipcountry") || "?"}`, `Time: ${new Date().toISOString()}`];
-  const subject = `${String(d.tier||"").startsWith("PAID") ? "PAID partner — listing details" : "Partner application"}: ${business}${d.parks ? " — " + clean(d.parks, 80) : ""}`;
+  const subject = `${String(d.tier||"").startsWith("PAID") ? "PAID partner — listing details" : "Partner application"}${d.ref ? " [rep: " + clean(d.ref, 24) + "]" : ""}: ${business}${d.parks ? " — " + clean(d.parks, 80) : ""}`;
   const to = env.MAIL_TO || "hello@whichparkwhen.com";
   try {
     await env.EMAIL.send(new EmailMessage(FROM, to, mime(to, subject, lines.join("\n"), email)));
