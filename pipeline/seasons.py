@@ -78,8 +78,8 @@ def score(zone, tags, lat):
             act[4] += 1; act[8] += 1
             notes.append("Water is warm enough for swimming mid-June through August")
     if "winter sports" in T:
-        for i in (0,1,2,11): act[i] += 2
-        for i in (0,1,2,11): comfort[i] = max(comfort[i], 3)
+        for i in (0,1,2,11): act[i] += 1
+        for i in (0,1,2,11): comfort[i] = max(comfort[i], 2)
         notes.append("Groomed for skiing, snowshoeing or sledding in winter")
     if "waterfall" in T:
         for i in (2,3,4): act[i] += 1
@@ -108,4 +108,8 @@ def score(zone, tags, lat):
         notes.append("Many facilities and some roads close in winter; check before you go")
     act = [clamp(a) for a in act]
     overall = [round(0.35*comfort[i] + 0.25*bugs[i] + 0.25*act[i] + 0.15*crowds[i], 2) for i in range(12)]
+    # Comfort is a gate, not just a weight: no bugs and no people can't make a month you can't
+    # stand to be outside in a good month. Winter-sports parks keep a little more headroom.
+    cap = {1: 2.6, 2: 3.4} if "winter sports" not in T else {1: 3.0, 2: 3.8}
+    overall = [min(overall[i], cap.get(comfort[i], 5)) for i in range(12)]
     return {"overall": overall, "comfort": comfort, "bugs": bugs, "crowds": crowds, "activity": act}, notes
