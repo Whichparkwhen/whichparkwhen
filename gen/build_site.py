@@ -375,6 +375,15 @@ def build_state(st):
     MW = st["month_why"]
     COLS = build_collections(parks, MONTH_FULL, MW, st)
     PAIRS = pairs_for(parks, CONTENT)
+    # home-page search index: states, every indexable park, and activity/region lists
+    SN = "National parks" if st["abbr"] == "NP" else S
+    SEARCH.append([SN if st["abbr"] == "NP" else S, ("All National Park Service sites" if st["abbr"] == "NP" else f"All {len(live)} state parks"), f"/{slug}/", "s"])
+    for p in parks:
+        if is_thin(st, p): continue
+        SEARCH.append([p["name"], (p.get("designation") or "National Park Service") + (" · " + p["region"] if p.get("region") else "") if st["abbr"] == "NP" else f"{S} · {p['region']}", f"/{slug}/{p['slug']}/", "p", " ".join(p["tags"][:12])])
+    for c in COLS:
+        if c["kind"] in ("feature", "region", "visits") and len(c["parks"]) >= 4:
+            SEARCH.append([c["h1"], f"{len(c['parks'])} parks", f"/{slug}/lists/{c['slug']}/", "l"])
     related = related_links(st, parks, COLS, PAIRS)
     # ---- park pages ----
     for p in parks:
@@ -560,6 +569,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "data", "states", "*.json"))):
     states.append(load_state(f))
 states.sort(key=lambda s: s["name"])
 ALL_STATES = states
+SEARCH = []
 PHEN_LIVE = {ps for ps, tag, *_ in PHENOMENA if sum(1 for st_ in states for p in st_["parks"] if tag in p["tags"] and p.get("counts")) >= 4}
 TPL = open(os.path.join(ROOT, "gen", "app_template.html")).read()
 if os.path.exists(SITE): shutil.rmtree(SITE)
@@ -616,10 +626,77 @@ def whyline(p, m):
     good = [t for v, t in ((c, "comfortable weather"), (b, "few bugs"), (cr, "light crowds"), (a, "its best season")) if v >= 4]
     return (", ".join(good).capitalize() + ".") if good else f"Best months {', '.join(p['best_months'])}."
 CONTOUR = '<svg class="contour" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#788D98" stroke-width=".8" aria-hidden="true"><path d="M0 20c80-10 140-14 220-8s150 14 240 6 170-22 260-14 160 18 250 10 150-14 230-6"/><path d="M0 12c90-8 150-6 230 2s160 10 250 0 170-16 250-8 150 14 240 6 140-8 230-2"/><path d="M0 26c70-4 130-12 210-10s150 8 240 2 170-14 260-10 160 10 250 4 150-6 240 0"/></svg>'
-home_body = f"""<div class="wrap"><section class="home-hero"><div><div class="park-hero__image"><img fetchpriority="high" src="{esc(hero_pick["image"])}" alt="{esc(hero_pick["name"])}"></div><div class="credit">{esc(hero_pick["name"])} · {MONTH_FULL[m_now]} {hero_pick["months"]["overall"][m_now]:.1f}{" · Photo: " + esc(hero_pick.get("image_credit","")) if hero_pick.get("image_credit") else ""}</div></div>
-<div><div class="eyebrow" style="color:var(--clay)">Every place has its season.</div><h1>Your next great day outside.</h1>
-<p class="intro">Discover the right park for the right time of year. {total_parks:,} American parks, scored month by month, with real drive times from your door.</p></div></section>
+# ---- home: search index file ----
+for path, title, desc, pbody in phen:
+    SEARCH.append([title.split(" (")[0], "Natural phenomena, nationwide", path, "l"])
+SEARCH.append(["Wheelchair-accessible parks", "By state", "/accessible/", "l"])
+json.dump(SEARCH, open(os.path.join(SITE, "data", "search.json"), "w"), separators=(",", ":"))
+print("search index:", len(SEARCH), "entries")
+# Booking links (Where to Stay / Book Your Trip) stay hidden until booking partners are live
+SHOW_BOOKING = False
+hero_big = os.path.exists(os.path.join(ROOT, "gen", "assets", "img", "nps", hero_pick["id"] + "-1600.jpg"))
+hero_srcset = f' srcset="{esc(hero_pick["image"])} 960w, {DOMAIN}/assets/img/nps/{hero_pick["id"]}-1600.jpg 1600w" sizes="100vw"' if hero_big else ""
+ICON = {
+ "cal": '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01"/></svg>',
+ "hike": '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="1.8"/><path d="M11 21l2-6 3 2.5V21M9.5 12.5l1.5-5 3.5 1.5 2 3M11 7.5 8 10l-.5 3.5M13 15l-1.5-4"/></svg>',
+ "map": '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/></svg>',
+ "pin": '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+ "bed": '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6v13M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="1.8"/></svg>',
+ "ticket": '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5a2 2 0 0 0 0 4v3.5h16v-3.5a2 2 0 0 0 0-4V5H4z" transform="rotate(-20 12 12)"/></svg>',
+}
+quick = [("cal", "Best time to go", f"/national-parks/lists/best-in-{MONTH_FULL[m_now].lower()}/"), ("hike", "Things to do", "/phenomena/"), ("map", "Trip planner", "#explore"), ("pin", "Browse by state", "#states")]
+if SHOW_BOOKING: quick += [("bed", "Where to stay", "/stay/"), ("ticket", "Book your trip", "/book/")]
+right_now = edit[:4]
+def now_card(p):
+    sc = p["months"]["overall"][m_now]
+    return (f'<a class="nowc" href="/national-parks/{p["slug"]}/"><div class="nowc__img"><img src="{esc(p["image"])}" alt="{esc(p["name"])}" loading="lazy"><span class="score-chip" data-score-band="{band(sc)}">{MONTHS[m_now]} {sc:.1f}</span></div>'
+            f'<div class="nowc__name"><b>{esc(p["name"].replace("National Park of ", "").replace(" National Park", "").replace(" and Preserve", "").replace(" & Preserve", ""))}</b><span aria-hidden="true">→</span></div></a>')
+HOME_CSS = """<style>
+.hhero{position:relative;min-height:540px;display:flex;align-items:center;overflow:hidden;background:#263C36;color:#FAF8F1}
+.hhero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hhero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,30,27,.78) 0%,rgba(20,30,27,.45) 55%,rgba(20,30,27,.1) 100%)}
+.hhero .in{position:relative;z-index:1;width:100%;max-width:var(--container);margin:0 auto;padding:56px var(--gutter)}
+.hhero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1.02;margin:10px 0 14px;max-width:12ch;color:#FAF8F1}
+.hhero .sub{font-size:19px;line-height:1.5;max-width:34em;margin:0 0 24px;color:#F2EFE5}
+.hhero .eyebrow{color:#E7B48F}
+.hsearch{position:relative;max-width:640px}
+.hsearch form{display:flex;background:#FAF8F1;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.25);overflow:hidden}
+.hsearch svg.pin{flex:none;margin:0 2px 0 16px;align-self:center;color:#263C36}
+.hsearch input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:18px;color:#263C36;padding:18px 12px;outline:none}
+.hsearch button{flex:none;border:0;background:var(--clay);color:#fff;width:72px;cursor:pointer;display:grid;place-items:center}
+.hsearch button:hover{background:#963F26}
+.hsearch input:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.hres{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#FAF8F1;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);list-style:none;margin:0;padding:6px 0;z-index:20;max-height:420px;overflow:auto}
+.hres li a{display:flex;justify-content:space-between;gap:12px;padding:9px 16px;color:#263C36;text-decoration:none}
+.hres li a small{color:var(--text-muted);text-align:right;flex:none;max-width:45%}
+.hres li a.on,.hres li a:hover{background:#E8E5DA}
+.hres .none{padding:10px 16px;color:var(--text-muted);font-size:15px}
+.hhero .credit{position:absolute;right:12px;bottom:8px;z-index:1;font-size:11px;color:rgba(250,248,241,.75)}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));background:var(--surface-muted);border-bottom:1px solid var(--rule)}
+.quick a{display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 12px;color:var(--text);text-decoration:none;font-weight:600;font-size:18px;border-right:1px solid var(--rule)}
+.quick a:last-child{border-right:0}.quick a svg{color:var(--clay)}.quick a:hover{background:#DFDBCE}
+.rightnow{display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:24px;align-items:center;margin:36px 0 8px}
+.rightnow h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05;margin:6px 0 8px}
+.nowg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.nowc{display:block;background:var(--surface);border:1px solid var(--rule);border-radius:4px;overflow:hidden;color:var(--text);text-decoration:none}
+.nowc__img{position:relative;aspect-ratio:4/3;background:#E8E5DA}.nowc__img img{width:100%;height:100%;object-fit:cover;display:block}
+.nowc__img .score-chip{position:absolute;top:8px;right:8px}
+.nowc__name{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:17px}
+.nowc:hover .nowc__name span{color:var(--clay)}
+@media (max-width:900px){.rightnow{grid-template-columns:1fr}.nowg{grid-template-columns:repeat(2,1fr)}.quick a{border-right:0;border-bottom:1px solid var(--rule);justify-content:flex-start;padding:16px var(--gutter)}}
+@media (max-width:600px){.hhero:after{background:linear-gradient(180deg,rgba(20,30,27,.55),rgba(20,30,27,.7))}.hhero{min-height:500px}.hhero .in{padding:40px 20px}.hhero .sub{font-size:17px}.hsearch input{font-size:16px;padding:15px 8px}.hsearch button{width:58px}.quick{grid-template-columns:1fr 1fr}.quick a{font-size:15px;gap:10px;padding:14px 16px}.quick a svg{width:24px;height:24px}}
+</style>"""
+home_body = f"""{HOME_CSS}<section class="hhero"><img fetchpriority="high" src="{esc(hero_pick["image"])}"{hero_srcset} alt="{esc(hero_pick["name"])}">
+<div class="in"><div class="eyebrow">The American Park Almanac · every place has its season</div><h1>Plan your next park trip.</h1>
+<p class="sub">The best month to visit {total_parks:,} state and national parks, with real drive times from your door.</p>
+<div class="hsearch"><form id="hs" role="search" action="/" autocomplete="off"><svg class="pin" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><input id="hs-q" type="search" placeholder="Find a park, state or activity…" aria-label="Find a park, state or activity" aria-autocomplete="list" aria-controls="hs-res"><button type="submit" aria-label="Search"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></form><ul class="hres" id="hs-res" role="listbox" hidden></ul></div></div>
+<div class="credit">{esc(hero_pick["name"])} · best this month ({MONTH_FULL[m_now]} {hero_pick["months"]["overall"][m_now]:.1f}){" · Photo: " + esc(hero_pick.get("image_credit","")) if hero_pick.get("image_credit") else ""}</div></section>
+<nav class="quick" aria-label="Quick links">{"".join(f'<a href="{u}">{ICON[i]}<span>{esc(t)}</span></a>' for i, t, u in quick)}</nav>
+<div class="wrap">
+<section class="rightnow" id="edit"><div><div class="eyebrow" style="color:var(--clay)">The seasonal edit · {MONTH_FULL[m_now]}</div><h2 id="edit-h">Best parks right now</h2><p class="note">Scored for {MONTH_FULL[m_now]}: weather, bugs, crowds and what each park is famous for.</p></div>
+<div class="nowg" id="edit-grid">{"".join(now_card(p) for p in right_now)}</div></section>
 <a id="explore"></a>
+<h2 style="margin-top:36px">Trip planner: what's good near you</h2>
 <div class="card engine"><form id="eng">
 <div class="g3">
 <label>Where are you starting from?<div class="row"><input id="eng-home" placeholder="City or ZIP" autocomplete="postal-code"><button type="button" id="eng-loc" title="Use my location" aria-label="Use my location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div></label>
@@ -630,21 +707,35 @@ home_body = f"""<div class="wrap"><section class="home-hero"><div><div class="pa
 <div class="row" style="margin-top:12px"><button class="cta" type="submit" style="margin:0">Show me parks →</button><span id="eng-msg" class="note"></span></div>
 </form></div>
 <p id="resume" class="note"></p>
-<section id="edit" style="margin-top:28px">{CONTOUR}<div class="eyebrow" style="color:var(--clay)">The seasonal edit · {MONTH_FULL[m_now]}</div><h2 id="edit-h">What's extraordinary this month</h2>
-<div class="grid" id="edit-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">{"".join(edit_card(nps, p, m_now) for p in edit)}</div></section>
 <h2 id="states" style="margin-top:40px">Or browse by state</h2>
 <div class="states">{cards}</div>
 <div class="card"><h2>How it works</h2><p>Official park pages tell you what a park has. They don't tell you when it's worth the drive. Which Park When scores every park for every month — comfort, biting insects, crowds, and whether the thing the park is famous for is actually happening — using its climate zone and its features. Then it measures the drive from wherever you live. <a href="/about/">More on the data and the scoring.</a></p></div>
 </div>
 <script>
+(function(){{var q=document.getElementById('hs-q'),ul=document.getElementById('hs-res'),IDX=null,cur=[],sel=0;
+function norm(t){{return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9 ]+/g,' ');}}
+function esc(t){{return String(t||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
+function load(){{if(IDX)return Promise.resolve(IDX);return fetch('/data/search.json').then(function(r){{return r.json();}}).then(function(a){{IDX=a.map(function(e){{return {{l:e[0],s:e[1],u:e[2],t:e[3],n:norm(e[0]),k:norm(e[0]+' '+e[1]+' '+(e[4]||''))}};}});return IDX;}});}}
+var SYN={{kayak:'kayaking paddling',canoe:'paddling kayaking',paddle:'paddling',swim:'swimming',camp:'camping',cabin:'cabins',dog:'dogs pet',dogs:'pet',hike:'hiking trails',hiking:'trails',fish:'fishing',bike:'biking',beach:'beaches',waterfall:'waterfalls',cave:'caves',spring:'springs',lighthouse:'lighthouses',wheelchair:'accessible',ada:'accessible',horse:'horseback',stars:'dark skies',stargazing:'dark skies'}};
+function find(raw){{var w=norm(raw).split(' ').filter(Boolean);if(!w.length)return [];var out=[];IDX.forEach(function(e){{var sc=0;for(var i=0;i<w.length;i++){{var t=w[i],hit=new RegExp('(^| )'+t).test(e.k);if(!hit&&SYN[t]){{hit=SYN[t].split(' ').some(function(x){{return new RegExp('(^| )'+x).test(e.k);}});}}if(!hit)return;}}
+ var nm=w.every(function(t){{return new RegExp('(^| )'+t).test(e.n)||(SYN[t]&&SYN[t].split(' ').some(function(x){{return new RegExp('(^| )'+x).test(e.n);}}));}});
+ sc=(nm?15:0)+(e.n.indexOf(w.join(' '))===0?40:0)+(new RegExp('(^| )'+w[0]).test(e.n)?20:0)+(e.t==='s'?25:e.t==='l'?6:10)-e.l.length/40;out.push([sc,e]);}});
+ out.sort(function(a,b){{return b[0]-a[0];}});return out.slice(0,8).map(function(x){{return x[1];}});}}
+function show(){{var v=q.value.trim();if(!v){{ul.hidden=true;return;}}load().then(function(){{cur=find(v);sel=0;ul.innerHTML=cur.length?cur.map(function(e,i){{return '<li role="option"><a href="'+e.u+'"'+(i===0?' class="on"':'')+'><span>'+esc(e.l)+'</span><small>'+esc(e.s)+'</small></a></li>';}}).join(''):'<li class="none">No match. Try a park name, a state, or an activity like kayaking or camping.</li>';ul.hidden=false;}});}}
+var T;q.addEventListener('input',function(){{clearTimeout(T);T=setTimeout(show,80);}});q.addEventListener('focus',function(){{load();if(q.value)show();}});
+q.addEventListener('keydown',function(e){{var as=ul.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){{if(!as.length)return;e.preventDefault();as[sel]&&as[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as[sel].classList.add('on');}}else if(e.key==='Escape'){{ul.hidden=true;}}}});
+document.getElementById('hs').addEventListener('submit',function(e){{e.preventDefault();load().then(function(){{var r=cur.length&&ul.hidden===false?cur:find(q.value);var i=Math.min(sel,r.length-1);if(r.length){{if(window.wpwTrack)wpwTrack('search',{{kind:'site',q:q.value.slice(0,60),value:r[i].u.slice(0,80)}});location.href=r[i].u;}}else show();}});}});
+document.addEventListener('click',function(e){{if(!e.target.closest('.hsearch'))ul.hidden=true;}});
+ul.addEventListener('click',function(e){{var a=e.target.closest('a');if(a&&window.wpwTrack)wpwTrack('search',{{kind:'site',q:q.value.slice(0,60),value:a.getAttribute('href').slice(0,80)}});}});
+}})();
 (function(){{var SL={json.dumps(slug_map)};var mood="";var mc=document.getElementById('eng-mood');mc.addEventListener('click',function(e){{var c=e.target.closest('.chip');if(!c)return;mc.querySelectorAll('.chip').forEach(function(x){{x.classList.remove('on');}});c.classList.add('on');mood=c.dataset.m;}});
 var msg=document.getElementById('eng-msg');function go(stateName,homeText){{var slug=SL[stateName];if(!slug){{msg.textContent="We cover the 50 states — try a US city or ZIP.";return;}}var q=new URLSearchParams();if(homeText)q.set('home',homeText);var m=document.getElementById('eng-month').value;if(m!=='')q.set('month',m);var t=document.getElementById('eng-tier').value;if(t)q.set('tier',t);if(mood)q.set('mood',mood);location.href='/'+slug+'/map/?'+q.toString();}}
 function geocode(q){{return fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&addressdetails=1&q='+encodeURIComponent(q)).then(function(r){{return r.json();}});}}
 document.getElementById('eng').addEventListener('submit',function(e){{e.preventDefault();var h=document.getElementById('eng-home').value.trim();if(!h){{msg.textContent="Tell us where you're starting from.";document.getElementById('eng-home').focus();return;}}msg.textContent='Finding you…';geocode(h).then(function(r){{if(!r.length){{msg.textContent="Couldn't find that place — try a city and state.";return;}}var st=(r[0].address&&r[0].address.state)||'';go(st,h);}}).catch(function(){{msg.textContent='Could not look that up right now.';}});}});
 document.getElementById('eng-loc').onclick=function(){{if(!navigator.geolocation){{msg.textContent='Location not available.';return;}}msg.textContent='Locating…';navigator.geolocation.getCurrentPosition(function(p){{fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+p.coords.latitude+'&lon='+p.coords.longitude).then(function(r){{return r.json();}}).then(function(j){{var a=j.address||{{}};var town=a.city||a.town||a.village||a.county||'';var st=a.state||'';document.getElementById('eng-home').value=town?(town+', '+st):st;go(st,town?(town+', '+st):st);}}).catch(function(){{msg.textContent='Could not look up your location.';}});}},function(){{msg.textContent='Location permission denied — type a city instead.';}});}};
 try{{var s=JSON.parse(localStorage.getItem('wpw.state')||'null');var hm=JSON.parse(localStorage.getItem('wpw.home')||'null');if(hm&&hm.name)document.getElementById('eng-home').value=hm.name;if(s){{document.getElementById('resume').innerHTML='<a href="/'+s.slug+'/map/">Back to your '+s.name+' map →</a>';
-  var AB={json.dumps({s["slug"]: s["abbr"].lower() for s in summaries})};var ab=AB[s.slug];if(ab&&ab!=='np'){{fetch('/data/'+ab+'.json').then(function(r){{return r.json();}}).then(function(parks){{var m=new Date().getMonth();var ps=parks.filter(function(p){{return p.image&&p.counts;}}).sort(function(a,b){{return b.months.overall[m]-a.months.overall[m];}}).slice(0,6);if(ps.length<3)return;var MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];function band(v){{return Math.max(1,Math.min(5,Math.round(v)));}}function esc(t){{return String(t||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
-  document.getElementById('edit-h').textContent="What's extraordinary in "+s.name+" this month";document.getElementById('edit-grid').innerHTML=ps.map(function(p){{var sc=p.months.overall[m];var g=[];if(p.months.comfort[m]>=4)g.push('comfortable weather');if(p.months.bugs[m]>=4)g.push('few bugs');if(p.months.crowds[m]>=4)g.push('light crowds');if(p.months.activity[m]>=4)g.push('its best season');var why=g.length?g.join(', ').replace(/^./,function(c){{return c.toUpperCase();}})+'.':'Best months '+p.best_months.join(', ')+'.';return '<a class="pk" href="/'+s.slug+'/'+p.slug+'/"><div class="media"><img src="'+esc(p.image)+'" alt="" loading="lazy"></div><span class="score-chip" data-score-band="'+band(sc)+'">'+MO[m]+' '+sc.toFixed(1)+'</span><div class="body"><span class="eyebrow">'+esc(p.region)+'</span><b class="name">'+esc(p.name)+'</b>'+(p.tagline?'<span class="hook">'+esc(p.tagline)+'</span>':'')+'<small>'+esc(why)+'</small></div></a>';}}).join('');}}).catch(function(){{}});}}}}}}catch(e){{}}
+  var AB={json.dumps({s["slug"]: s["abbr"].lower() for s in summaries})};var ab=AB[s.slug];if(ab&&ab!=='np'){{fetch('/data/'+ab+'.json').then(function(r){{return r.json();}}).then(function(parks){{var m=new Date().getMonth();var ps=parks.filter(function(p){{return p.image&&p.counts;}}).sort(function(a,b){{return b.months.overall[m]-a.months.overall[m];}}).slice(0,4);if(ps.length<4)return;var MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];function band(v){{return Math.max(1,Math.min(5,Math.round(v)));}}function esc(t){{return String(t||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
+  document.getElementById('edit-h').textContent="Best in "+s.name+" right now";document.getElementById('edit-grid').innerHTML=ps.map(function(p){{var sc=p.months.overall[m];return '<a class="nowc" href="/'+s.slug+'/'+p.slug+'/"><div class="nowc__img"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy"><span class="score-chip" data-score-band="'+band(sc)+'">'+MO[m]+' '+sc.toFixed(1)+'</span></div><div class="nowc__name"><b>'+esc(p.name.replace(/ State Park$/,''))+'</b><span aria-hidden="true">→</span></div></a>';}}).join('');}}).catch(function(){{}});}}}}}}catch(e){{}}
 }})();
 </script>"""
 # the root is the national landing; old links to /#slug and /?home= are forwarded to the Florida map
