@@ -382,7 +382,7 @@ def build_state(st):
         if is_thin(st, p): continue
         SEARCH.append([p["name"], (p.get("designation") or "National Park Service") + (" · " + p["region"] if p.get("region") else "") if st["abbr"] == "NP" else f"{S} · {p['region']}", f"/{slug}/{p['slug']}/", "p", " ".join(p["tags"][:12])])
     for c in COLS:
-        if c["kind"] in ("feature", "region", "visits") and len(c["parks"]) >= 4:
+        if c["kind"] in ("feature", "region", "visits", "city", "combo") and len(c["parks"]) >= 4:
             SEARCH.append([c["h1"], f"{len(c['parks'])} parks", f"/{slug}/lists/{c['slug']}/", "l"])
     related = related_links(st, parks, COLS, PAIRS)
     # ---- park pages ----
@@ -716,8 +716,9 @@ home_body = f"""{HOME_CSS}<section class="hhero"><img fetchpriority="high" src="
 function norm(t){{return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9 ]+/g,' ');}}
 function esc(t){{return String(t||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}
 function load(){{if(IDX)return Promise.resolve(IDX);return fetch('/data/search.json').then(function(r){{return r.json();}}).then(function(a){{IDX=a.map(function(e){{return {{l:e[0],s:e[1],u:e[2],t:e[3],n:norm(e[0]),k:norm(e[0]+' '+e[1]+' '+(e[4]||''))}};}});return IDX;}});}}
-var SYN={{kayak:'kayaking paddling',canoe:'paddling kayaking',paddle:'paddling',swim:'swimming',camp:'camping',cabin:'cabins',dog:'dogs pet',dogs:'pet',hike:'hiking trails',hiking:'trails',fish:'fishing',bike:'biking',beach:'beaches',waterfall:'waterfalls',cave:'caves',spring:'springs',lighthouse:'lighthouses',wheelchair:'accessible',ada:'accessible',horse:'horseback',stars:'dark skies',stargazing:'dark skies'}};
-function find(raw){{var w=norm(raw).split(' ').filter(Boolean);if(!w.length)return [];var out=[];IDX.forEach(function(e){{var sc=0;for(var i=0;i<w.length;i++){{var t=w[i],hit=new RegExp('(^| )'+t).test(e.k);if(!hit&&SYN[t]){{hit=SYN[t].split(' ').some(function(x){{return new RegExp('(^| )'+x).test(e.k);}});}}if(!hit)return;}}
+var SYN={{kayak:'kayaking paddling',canoe:'paddling kayaking',paddle:'paddling',swim:'swimming',camp:'camping',cabin:'cabins',dog:'dogs pet',dogs:'dog pet',hike:'hiking trails',hiking:'trails',fish:'fishing',bike:'biking',beach:'beaches',waterfall:'waterfalls',cave:'caves',spring:'springs',lighthouse:'lighthouses',wheelchair:'accessible',ada:'accessible',horse:'horseback',stars:'dark skies',stargazing:'dark skies'}};
+var STOP={{near:1,in:1,the:1,of:1,and:1,for:1,with:1,friendly:1,to:1,a:1,best:1,around:1}};
+function find(raw){{var w0=norm(raw).split(' ').filter(Boolean),w=w0.filter(function(t){{return !STOP[t];}});if(!w.length)w=w0;if(!w.length)return [];var out=[];IDX.forEach(function(e){{var sc=0;for(var i=0;i<w.length;i++){{var t=w[i],hit=new RegExp('(^| )'+t).test(e.k);if(!hit&&SYN[t]){{hit=SYN[t].split(' ').some(function(x){{return new RegExp('(^| )'+x).test(e.k);}});}}if(!hit)return;}}
  var nm=w.every(function(t){{return new RegExp('(^| )'+t).test(e.n)||(SYN[t]&&SYN[t].split(' ').some(function(x){{return new RegExp('(^| )'+x).test(e.n);}}));}});
  sc=(nm?15:0)+(e.n.indexOf(w.join(' '))===0?40:0)+(new RegExp('(^| )'+w[0]).test(e.n)?20:0)+(e.t==='s'?25:e.t==='l'?12:10)-e.l.length/40;out.push([sc,e]);}});
  out.sort(function(a,b){{return b[0]-a[0];}});return out.slice(0,8).map(function(x){{return x[1];}});}}
