@@ -132,7 +132,7 @@ function adminJson(data, status = 200) {
 }
 const W = "sampleInterval"; // sample weight column (adaptive sampling)
 function panels(days) {
-  const since = `timestamp >= NOW() - toIntervalDay(${days})`;
+  const since = `timestamp >= NOW() - INTERVAL '${days}' DAY`;
   const pv = `blob1 = 'pageview' AND blob19 != 'bot'`;
   const human = `blob19 != 'bot'`;
   return {
@@ -186,8 +186,13 @@ export default {
         // reports whether the dashboard's query path works (success/failure only, no numbers)
         let sql = env.ANALYTICS_SQL ? "binding" : "missing";
         if (env.ANALYTICS_SQL && url.searchParams.has("sql")) {
-          try { await runSQL(env, `SELECT COUNT(*) AS n FROM ${DS} WHERE timestamp >= NOW() - toIntervalHour(1)`); sql = "ok"; }
-          catch (e) { sql = "error: " + String(e && e.message || e).slice(0, 300); }
+          if (url.searchParams.get("sql") === "panels") {
+            const all = panels(1); sql = {};
+            await Promise.all(Object.keys(all).map(async (k) => { try { await runSQL(env, all[k]); sql[k] = "ok"; } catch (e) { sql[k] = String(e && e.message || e).slice(0, 200); } }));
+          } else {
+            try { await runSQL(env, `SELECT COUNT(*) AS n FROM ${DS} WHERE timestamp >= NOW() - INTERVAL '1' HOUR`); sql = "ok"; }
+            catch (e) { sql = "error: " + String(e && e.message || e).slice(0, 300); }
+          }
         }
         return json({ ok: true, t: Date.now(), sql, admin: !!env.ADMIN_KEY });
       }
