@@ -99,6 +99,10 @@ def load_state(path):
     d = json.load(open(path))
     parks = d["parks"]
     for p in parks: p["ref_drive"] = None; p["schedule"] = parse_hours(p.get("hours"))
+    # nps.gov serves multi-MB originals: use the 960 px copies from pipeline/nps_images.py when present
+    for p in parks:
+        if p.get("image") and "nps.gov" in p["image"] and os.path.exists(os.path.join(ROOT, "gen", "assets", "img", "nps", p["id"] + ".jpg")):
+            p["image"] = f"{DOMAIN}/assets/img/nps/{p['id']}.jpg"
     name = d["name"]
     cities = [(cslug(c["name"]), c["name"], c["lat"], c["lon"]) for c in d.get("cities", [])[:8]]
     home = d.get("default_home_ll")
@@ -393,7 +397,7 @@ def build_state(st):
         hero_img = f'<img class="heroimg" src="{esc(p["image"])}" alt="{esc(p["name"])}" loading="lazy">' if p.get("image") else ""
         body = f"""
 <div class="wrap">
-<section class="park-hero{'' if p.get('image') else ' noimg'}">{f'<div><div class="park-hero__image"><img src="{esc(p["image"])}" alt="{esc(p["name"])}"></div>{f"<div class=credit>Photo: {esc(p.get('image_credit') or ('Wikimedia Commons' if p.get('intro_src')=='wikipedia' else ''))}</div>" if (p.get('image_credit') or p.get('intro_src')=='wikipedia') else ""}</div>' if p.get('image') else ''}
+<section class="park-hero{'' if p.get('image') else ' noimg'}">{f'<div><div class="park-hero__image"><img fetchpriority="high" src="{esc(p["image"])}" alt="{esc(p["name"])}"></div>{f"<div class=credit>Photo: {esc(p.get('image_credit') or ('Wikimedia Commons' if p.get('intro_src')=='wikipedia' else ''))}</div>" if (p.get('image_credit') or p.get('intro_src')=='wikipedia') else ""}</div>' if p.get('image') else ''}
 <div><div class="eyebrow"><a href="/{slug}/" style="color:inherit;text-decoration:none">{"National park sites" if st["abbr"]=="NP" else S + " " + N}</a> · {esc(p['region'])}{(' · ' + esc(p['county']) + ' County') if p.get('county') else ''}</div>
 <h1 class="park-hero__title">{esc(p['name'])}</h1><div class="park-hero__summary" style="font-family:var(--font-display);font-style:italic;font-size:20px">{esc(c['headline'] if c else p.get('tagline',''))}</div>
 <div style="display:flex;gap:18px;align-items:baseline;margin-top:16px"><div><div class="park-hero__score" data-score-band="{band(max(p['months']['overall']))}">{max(p['months']['overall']):.1f}</div><div class="eyebrow">Best month · {MONTH_FULL[p['months']['overall'].index(max(p['months']['overall']))]}</div></div><div class="park-hero__summary">Best months {', '.join(p['best_months'])}{' · ' + acres_txt(p) if acres_txt(p) else ''}<br>{esc(p['fees'].split('.')[0]) if p['fees'] else 'Fee not listed'}</div></div>
@@ -446,7 +450,7 @@ def build_state(st):
     m_now_ = datetime.date.today().month - 1
     photo = sorted([p for p in live if p.get("image")], key=lambda p: -p["months"]["overall"][m_now_])
     hp = photo[0] if photo else None
-    body = f"""<div class="wrap"><section class="park-hero{'' if hp else ' noimg'}">{f'<div><div class="park-hero__image"><img src="{esc(hp["image"])}" alt="{esc(hp["name"])}"></div><div class="credit">{esc(hp["name"])} · best this month ({MONTH_FULL[m_now_]} {hp["months"]["overall"][m_now_]:.1f}){" · Photo: " + esc(hp.get("image_credit","")) if hp.get("image_credit") else ""}</div></div>' if hp else ''}
+    body = f"""<div class="wrap"><section class="park-hero{'' if hp else ' noimg'}">{f'<div><div class="park-hero__image"><img fetchpriority="high" src="{esc(hp["image"])}" alt="{esc(hp["name"])}"></div><div class="credit">{esc(hp["name"])} · best this month ({MONTH_FULL[m_now_]} {hp["months"]["overall"][m_now_]:.1f}){" · Photo: " + esc(hp.get("image_credit","")) if hp.get("image_credit") else ""}</div></div>' if hp else ''}
 <div><div class="eyebrow" style="color:var(--clay)">The American Park Almanac · {S}</div><h1 class="park-hero__title">{f"All {n} {S} {NT}" if st["abbr"] != "NP" else f"All {len(parks)} National Park Service sites"}</h1>
 <div class="park-hero__summary" style="font-family:var(--font-display);font-style:italic;font-size:19px">Every park, scored month by month for comfort, bugs, crowds and what it's best at — and when to visit each.</div>
 <div class="actions"><a class="cta" href="/{slug}/map/">Open the interactive map →</a><a class="cta alt" href="/{slug}/lists/">Lists: by month, activity &amp; city →</a></div></div></section>
@@ -612,7 +616,7 @@ def whyline(p, m):
     good = [t for v, t in ((c, "comfortable weather"), (b, "few bugs"), (cr, "light crowds"), (a, "its best season")) if v >= 4]
     return (", ".join(good).capitalize() + ".") if good else f"Best months {', '.join(p['best_months'])}."
 CONTOUR = '<svg class="contour" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#788D98" stroke-width=".8" aria-hidden="true"><path d="M0 20c80-10 140-14 220-8s150 14 240 6 170-22 260-14 160 18 250 10 150-14 230-6"/><path d="M0 12c90-8 150-6 230 2s160 10 250 0 170-16 250-8 150 14 240 6 140-8 230-2"/><path d="M0 26c70-4 130-12 210-10s150 8 240 2 170-14 260-10 160 10 250 4 150-6 240 0"/></svg>'
-home_body = f"""<div class="wrap"><section class="home-hero"><div><div class="park-hero__image"><img src="{esc(hero_pick["image"])}" alt="{esc(hero_pick["name"])}"></div><div class="credit">{esc(hero_pick["name"])} · {MONTH_FULL[m_now]} {hero_pick["months"]["overall"][m_now]:.1f}{" · Photo: " + esc(hero_pick.get("image_credit","")) if hero_pick.get("image_credit") else ""}</div></div>
+home_body = f"""<div class="wrap"><section class="home-hero"><div><div class="park-hero__image"><img fetchpriority="high" src="{esc(hero_pick["image"])}" alt="{esc(hero_pick["name"])}"></div><div class="credit">{esc(hero_pick["name"])} · {MONTH_FULL[m_now]} {hero_pick["months"]["overall"][m_now]:.1f}{" · Photo: " + esc(hero_pick.get("image_credit","")) if hero_pick.get("image_credit") else ""}</div></div>
 <div><div class="eyebrow" style="color:var(--clay)">Every place has its season.</div><h1>Your next great day outside.</h1>
 <p class="intro">Discover the right park for the right time of year. {total_parks:,} American parks, scored month by month, with real drive times from your door.</p></div></section>
 <a id="explore"></a>
@@ -820,7 +824,7 @@ shutil.copy(os.path.join(ROOT, "gen", "admin_dashboard.html"), os.path.join(SITE
 # build id: lets scripts/indexnow_changed.py wait until this build is live before pinging IndexNow
 import hashlib
 open(os.path.join(SITE, "build.txt"), "w").write(hashlib.sha1(open(LM_PATH, "rb").read()).hexdigest()[:12] + "\n")
-open(os.path.join(SITE, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/data/*\n  Cache-Control: public, max-age=3600\n/badge/*\n  Cache-Control: public, max-age=86400\n  Access-Control-Allow-Origin: *\n")
+open(os.path.join(SITE, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/data/*\n  Cache-Control: public, max-age=3600\n/badge/*\n  Cache-Control: public, max-age=86400\n  Access-Control-Allow-Origin: *\n/assets/img/*\n  Cache-Control: public, max-age=2592000\n")
 REPS = ["cruz"]
 open(os.path.join(SITE, "_redirects"), "w").write("/map/ /florida/map/ 301\n/map /florida/map/ 301\n" + "".join(f"/join/{r} /partners/?ref={r} 302\n/join/{r}/ /partners/?ref={r} 302\n" for r in REPS))
 print(f"built {len(seen)} pages for {len(summaries)} states ({total_parks} parks) → {SITE}")

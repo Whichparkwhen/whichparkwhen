@@ -6,3 +6,5 @@
 /badge/*
   Cache-Control: public, max-age=86400
   Access-Control-Allow-Origin: *
+/assets/img/*
+  Cache-Control: public, max-age=2592000
