@@ -11,5 +11,21 @@
     "tier": "local",
     "founding": true,
     "active": false
+  },
+  {
+    "id": "sunrise-city-adventures",
+    "name": "Sunrise City Adventures",
+    "kind": "Clear kayak tours, kayak & paddleboard rentals",
+    "town": "In the park",
+    "blurb": "The park's paddling concessionaire: clear kayak tours of Tucker Cove and the Indian River Lagoon, plus kayak and paddleboard rentals.",
+    "url": "https://sunrisecityadventures.com",
+    "phone": "(772) 202-8688",
+    "park_ids": [
+      "S00106"
+    ],
+    "tier": "free",
+    "active": true,
+    "added": "2026-12-09",
+    "note": "Unpaid listing; clicks tracked as partner_click for the pitch to Justin Buzzi"
   }
 ]

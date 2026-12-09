@@ -287,7 +287,7 @@ def partner_box(st, p):
     rows = "".join(f'<div class="pt{" feat" if x.get("tier")=="featured" else ""}"><b>{esc(x["name"])}</b> <span class="note">{esc(x.get("kind",""))}</span><p>{esc(x.get("blurb",""))}</p>'
                    f'<p class="note">{f"<a href=\"{esc(x["url"])}\" rel=\"sponsored noopener\" target=\"_blank\" data-partner=\"{esc(x["id"])}\">Website ↗</a>" if x.get("url") else ""}'
                    f'{" · " + esc(x["phone"]) if x.get("phone") else ""}</p></div>' for x in paid)
-    frows = ("".join(f'<li><b>{esc(x["name"])}</b> <span class="note">{esc(x.get("kind",""))}{" · " + esc(x["town"]) if x.get("town") else ""}{" · " + esc(x["phone"]) if x.get("phone") else ""}</span></li>' for x in free))
+    frows = ("".join(f'<li><b>{f"<a href=\"{esc(x["url"])}\" rel=\"nofollow noopener\" target=\"_blank\" data-partner=\"{esc(x["id"])}\">{esc(x["name"])}</a>" if x.get("url") else esc(x["name"])}</b> <span class="note">{esc(x.get("kind",""))}{" · " + esc(x["town"]) if x.get("town") else ""}{" · " + esc(x["phone"]) if x.get("phone") else ""}</span></li>' for x in free))
     free_html = f'<ul class="pt-free">{frows}</ul>' if free else ""
     label = ' <span class="sponsored-label">Sponsored</span>' if paid else ""
     return f'<div class="card partner"><h2>Local businesses near {esc(p["name"])}{label}</h2>{rows}{free_html}{foot}</div>'
