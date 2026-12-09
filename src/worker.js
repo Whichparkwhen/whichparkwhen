@@ -76,7 +76,7 @@ async function visitorId(request, env) {
   const ip = request.headers.get("cf-connecting-ip") || "";
   const ua = request.headers.get("user-agent") || "";
   const day = new Date().toISOString().slice(0, 10);
-  const salt = env.VISITOR_SALT || env.ADMIN_KEY || "wpw-default-salt";
+  const salt = env.VISITOR_SALT || adminKey(env) || "wpw-default-salt";
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}|${day}|${ip}|${ua}`));
   return [...new Uint8Array(buf).slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -121,11 +121,12 @@ async function track(request, env) {
 // Access: the ADMIN_KEY secret (set in the Cloudflare dashboard). Data: Workers Analytics Engine via the
 // Analytics SQL binding (no API token). Nothing here is cached or indexable.
 const DS = 'events.analyticsEngine."wpw_events"';
+const adminKey = (env) => env.ADMIN_KEY || env.ADMINADMIN || "";
 async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); }
 async function authed(request, env) {
-  if (!env.ADMIN_KEY) return false;
+  if (!adminKey(env)) return false;
   const k = request.headers.get("x-admin-key") || "";
-  return (await sha(k)) === (await sha(env.ADMIN_KEY));
+  return (await sha(k)) === (await sha(adminKey(env)));
 }
 function adminJson(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
@@ -163,7 +164,7 @@ async function runSQL(env, sql) {
   throw new Error("No analytics query binding configured");
 }
 async function adminApi(request, env, url) {
-  if (!env.ADMIN_KEY) return adminJson({ ok: false, setup: true, error: "ADMIN_KEY secret is not set on the Worker yet." }, 503);
+  if (!adminKey(env)) return adminJson({ ok: false, setup: true, error: "ADMIN_KEY secret is not set on the Worker yet." }, 503);
   if (!(await authed(request, env))) return adminJson({ ok: false, error: "Wrong key." }, 401);
   const days = Math.max(1, Math.min(90, parseInt(url.searchParams.get("days") || "7", 10) || 7));
   const want = (url.searchParams.get("p") || "").split(",").filter(Boolean);
@@ -194,7 +195,7 @@ export default {
             catch (e) { sql = "error: " + String(e && e.message || e).slice(0, 300); }
           }
         }
-        return json({ ok: true, t: Date.now(), sql, admin: !!env.ADMIN_KEY });
+        return json({ ok: true, t: Date.now(), sql, admin: !!adminKey(env) });
       }
       if (request.method !== "POST") return json({ ok: false, error: "POST only" }, 405);
       if (url.pathname === "/api/partner-apply") return partnerApply(request, env);
