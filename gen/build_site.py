@@ -156,7 +156,7 @@ footer.site{margin-top:48px;padding:22px 0 36px;border-top:1px solid var(--rule)
 HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="google-site-verification" content="AvQ6W6nyFdJJZsQFfB3b9cvjxQdUViKacZWGEDTQn34"><meta name="google-site-verification" content="xtQZgPPXbPG9JVcuIfae9PohkSRRHZ87xTSphTF0L-s"><meta name="msvalidate.01" content="EBF782128B12EFFE58189582CC5DFF15"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{url}">{og_image}
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%23F2EFE5'/><g fill='none' stroke='%23263C36' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.5 6.5 10h3L4.5 17h15l-5-7h3z'/><path d='M12 17v4.5M9.5 21.5h5'/></g></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/brand.css"><style>{css}</style><script>window.WPW_ADSENSE_CLIENT="{adsense}";</script>{ads_head}<script src="/assets/consent.js" defer></script><script src="/assets/wpw.js" defer></script>{extra}</head><body{bodyattr}>
 {masthead}
