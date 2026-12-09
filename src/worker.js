@@ -186,9 +186,7 @@ export default {
         // reports whether the dashboard's query path works (success/failure only, no numbers)
         let sql = env.ANALYTICS_SQL ? "binding" : "missing";
         if (env.ANALYTICS_SQL && url.searchParams.has("sql")) {
-          if (url.searchParams.get("sql") === "try" && url.searchParams.get("q")) {
-            try { const r = await runSQL(env, url.searchParams.get("q").replaceAll("$DS", DS)); sql = "ok rows=" + r.length + " cols=" + Object.keys(r[0] || {}).join(","); } catch (e) { sql = String(e && e.message || e).slice(0, 300); }
-          } else if (url.searchParams.get("sql") === "panels") {
+          if (url.searchParams.get("sql") === "panels") {
             const all = panels(1); sql = {};
             await Promise.all(Object.keys(all).map(async (k) => { try { await runSQL(env, all[k]); sql[k] = "ok"; } catch (e) { sql[k] = String(e && e.message || e).slice(0, 200); } }));
           } else {
