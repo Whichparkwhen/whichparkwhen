@@ -59,7 +59,11 @@ Quick nudge — the {PARK} listing is still open. Reply with a phone number and 
 Send the preview link (/partners/preview/?state=…&park=…&name=…&kind=…&blurb=…&phone=…&url=…). Its "Confirm and start" button goes to Stripe. After payment they land on /partners/welcome/ and you get the details by email.
 
 ## Payment links
-New founding links are being created (Partner $29/mo, Featured $59/mo). The old $19.50 and $39 links are retired; don't send them.
+- Partner, founding ($29/mo for 12 months, then $49): https://buy.stripe.com/aFa7sNfKzbpD468cMP48002?prefilled_promo_code=FOUNDING
+- Featured, founding ($59/mo for 12 months, then $99): https://buy.stripe.com/9B67sNeGv9hvcCE00348003?prefilled_promo_code=FOUNDING
+- Without `?prefilled_promo_code=FOUNDING` the same links charge the standard $49 / $99. The code FOUNDING is first-time customers only.
+- Regional and Sponsor are invoiced by hand (Stripe → Invoices).
+- The old $19.50 and $39 links are deactivated.
 
 ## Order of approach
 1. Businesses you can walk into: Snook Nook, Southern Angler, the kayak rental at Jonathan Dickinson.

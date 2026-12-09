@@ -658,9 +658,11 @@ page("/", f"Which Park When — every state park and national park in the US, an
 
 # ---------------- partners ----------------
 # Founding rate = 40% off standard for the first 12 months (then standard). Empty link = apply first.
-STRIPE_PARTNER = ""    # Partner, founding $29/mo (standard $49)
-STRIPE_FEATURED = ""   # Featured, founding $59/mo (standard $99)
-STRIPE_FOUNDING = STRIPE_PARTNER or "#apply"
+STRIPE_PARTNER = "https://buy.stripe.com/aFa7sNfKzbpD468cMP48002"    # Partner $49/mo
+STRIPE_FEATURED = "https://buy.stripe.com/9B67sNeGv9hvcCE00348003"   # Featured $99/mo
+# FOUNDING promo code = 40% off for 12 months ($29 / $59), prefilled at checkout
+STRIPE_FOUNDING = STRIPE_PARTNER + "?prefilled_promo_code=FOUNDING" if STRIPE_PARTNER else "#apply"
+STRIPE_FOUNDING_FEATURED = STRIPE_FEATURED + "?prefilled_promo_code=FOUNDING" if STRIPE_FEATURED else "#apply"
 partners_body = f"""<div class="wrap"><section class="hero"><h1>Be the local partner on the page people read before they visit the park</h1>
 <div class="tagline">Every one of our {total_parks:,} park pages answers one question: when is this park worth the drive? The business listed on that page is the one they call next.</div></section>
 <div class="card"><h2>Who this is for</h2><p>Outfitters, kayak and bike rentals, guides, campgrounds and RV parks, cabins and lodges, bait shops, restaurants, breweries, gear stores — any business within a short drive of a state or national park whose customers are the people planning a visit.</p>
@@ -677,7 +679,7 @@ partners_body = f"""<div class="wrap"><section class="hero"><h1>Be the local par
 <div><b>Regional</b><span style="font-size:22px;font-family:Fraunces,serif">$399/mo</span><br><span class="note"><b>Founding: $239/mo for 12 months.</b> For operators at several parks: featured at every park you run in a region, named on those parks' best-month lists, one combined click report.</span></div>
 <div><b>Sponsor</b><span style="font-size:22px;font-family:Fraunces,serif">from $1,500/mo</span><br><span class="note"><b>Founding: from $899/mo for 12 months.</b> Your brand across a whole region's pages or a statewide month list, whether or not you operate there. One sponsor per region or month. Built for chains, franchises and tourism boards.</span></div>
 </div>
-<p style="margin-top:10px"><a class="cta" href="{STRIPE_FOUNDING}" rel="nofollow" id="pay-founding">{'Start Partner at the founding rate — $29/mo' if STRIPE_PARTNER else 'Apply for the founding rate'}</a> <span class="note">{'Secure checkout by Stripe, one park per subscription. ' if STRIPE_PARTNER else ''}For a free listing, pay-per-booking, Featured, Regional or Sponsor, apply below and we'll set it up with you.</span></p>
+<p style="margin-top:10px"><a class="cta" href="{STRIPE_FOUNDING}" rel="nofollow" id="pay-founding">{'Start Partner at the founding rate — $29/mo' if STRIPE_PARTNER else 'Apply for the founding rate'}</a>{f' <a class="cta alt" href="{STRIPE_FOUNDING_FEATURED}" rel="nofollow" id="pay-featured">Featured at the founding rate — $59/mo</a>' if STRIPE_FEATURED else ''}</p><p class="note">{'Secure checkout by Stripe, one park per subscription; the founding discount is applied at checkout. ' if STRIPE_PARTNER else ''}For a free listing, pay-per-booking, Regional or Sponsor, apply below and we'll set it up with you.</span></p>
 <p class="note">No contracts. Cancel any month. After the founding year, plans move to the standard price. Paid listings are labeled "sponsored" and never change a park's scores or rankings.</p></div>
 <div class="card" id="apply"><h2>Apply</h2><p class="note">Takes two minutes. We reply within one business day with your park page preview (and a payment link if you chose a paid plan).</p>
 <form id="pf" class="pform">
@@ -709,7 +711,7 @@ preview_body = """<div class="wrap"><section class="hero"><div class="eyebrow" s
 <script>(function(){var q=new URLSearchParams(location.search);function g(k,d){return q.get(k)||d;}var st=g('state','florida'),pk=g('park','');var t=document.getElementById.bind(document);
 t('pv-name').textContent=g('name','Your Business');t('pv-kind').textContent=g('kind','');t('pv-blurb').textContent=g('blurb','Your one-line pitch goes here.');
 var u=g('url','');var a=t('pv-url');if(u){a.href=u;}else{a.style.display='none';}var ph=g('phone','');t('pv-phone').textContent=ph?(u?' · ':'')+ph:'';
-var pn=g('parkname',pk.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}));t('pv-park').firstChild.textContent='Near '+pn+' ';t('pv-link').href='/'+st+'/'+pk+'/';t('pv-h1').textContent=g('name','Your listing')+' on the '+pn+' page';var pay=t('pv-pay');if(pay){var rr=(g('ref','')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);if(rr){try{localStorage.setItem('wpw.ref',JSON.stringify({r:rr,t:Date.now()}));}catch(e){}}var ref=(st+'__'+pk+'__'+g('name','')+(rr?'__ref-'+rr:'')).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,200);pay.href=pay.href+'?client_reference_id='+encodeURIComponent(ref);}})();</script>"""
+var pn=g('parkname',pk.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}));t('pv-park').firstChild.textContent='Near '+pn+' ';t('pv-link').href='/'+st+'/'+pk+'/';t('pv-h1').textContent=g('name','Your listing')+' on the '+pn+' page';var pay=t('pv-pay');if(pay){var rr=(g('ref','')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);if(rr){try{localStorage.setItem('wpw.ref',JSON.stringify({r:rr,t:Date.now()}));}catch(e){}}var ref=(st+'__'+pk+'__'+g('name','')+(rr?'__ref-'+rr:'')).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,200);pay.href=pay.href+(pay.href.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(ref);}})();</script>"""
 
 welcome_body = """<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">Welcome, partner</div><h1>You're in. Tell us what to put on the page.</h1>
 <p class="reading" style="color:var(--text-secondary)">Payment received — thank you. Fill this in once and your listing goes live within one business day. We'll email you the link.</p></section>
@@ -744,7 +746,7 @@ page("/partners/badge/", "Best-time-to-visit badge for your website — Which Pa
 
 page("/partners/welcome/", "Welcome, partner — Which Park When", "Post-payment listing details for Which Park When partners.", welcome_body, st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
 
-page("/partners/preview/", "Partner listing preview — Which Park When", "Preview of a local partner listing on a Which Park When park page.", preview_body.replace("__PAY__", STRIPE_PARTNER or "/partners/#apply").replace("__PAYLABEL__", "Confirm and start — $29/mo" if STRIPE_PARTNER else "Confirm — we'll send your payment link"), st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
+page("/partners/preview/", "Partner listing preview — Which Park When", "Preview of a local partner listing on a Which Park When park page.", preview_body.replace("__PAY__", STRIPE_FOUNDING if STRIPE_PARTNER else "/partners/#apply").replace("__PAYLABEL__", "Confirm and start — $29/mo" if STRIPE_PARTNER else "Confirm — we'll send your payment link"), st={"slug":"florida","name":"Florida"}, index=False, extra='<meta name="robots" content="noindex">')
 
 # ---------------- about / privacy / terms ----------------
 zone_rows = "".join(f"<li><b>{esc(z['label'])}:</b> {esc(z['why'])}</li>" for z in ZONES.values())
