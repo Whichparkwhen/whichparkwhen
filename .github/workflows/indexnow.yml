@@ -1,0 +1,17 @@
+name: IndexNow
+# After each push to main, wait for Cloudflare to deploy it, then tell IndexNow (Bing, Yandex, Seznam, Naver)
+# about the pages whose content actually changed (gen/lastmod.json fingerprints).
+on:
+  push:
+    branches: [main]
+    paths: ["gen/lastmod.json"]
+  workflow_dispatch:
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Submit changed URLs
+        run: python3 scripts/indexnow_changed.py "${{ github.event.before || 'HEAD~1' }}" "${{ github.sha }}"

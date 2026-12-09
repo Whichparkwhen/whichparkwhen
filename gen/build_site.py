@@ -6,10 +6,11 @@ import json, re, math, os, html, datetime, sys, shutil, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collections_pages import build_collections, FL_CITIES, FL_REGION_BLURB, slugify as cslug
 from list_content import park_reason, list_intro
-from compare_pages import pairs_for, compare_page, phenomenon_pages
+from compare_pages import pairs_for, compare_page, phenomenon_pages, PHENOMENA
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline"))
 from seasons import ZONES
 from hours import parse as parse_hours
+from fingerprint import fingerprint
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 DOMAIN = "https://whichparkwhen.com"
@@ -302,6 +303,62 @@ def badge_svg(st, p):
             f'<text x="16" y="66" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#263C36">{html.escape(months)} · {stars}/5</text>'
             f'<text x="284" y="80" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="9" letter-spacing="1" fill="#788D98">WHICHPARKWHEN.COM</text></svg>')
 
+# ---- contextual links on park pages: guides a park appears in, its comparisons, phenomena, other nearby sites ----
+def is_thin(st, p): return st["abbr"] != "FL" and not p.get("intro") and len(p["tags"]) < 4 and not st["content"].get(p["id"])
+def related_links(st, parks, cols, pairs):
+    slug = st["slug"]; out = {}
+    member = {}
+    for col in cols:
+        if len(col["parks"]) < 4: continue          # noindexed small lists are not link targets
+        for i, q in enumerate(col["parks"]): member.setdefault(q["id"], []).append((col, i))
+    cmp = {}
+    for a, b, sig, d in pairs:
+        path = f"/{slug}/compare/{a['slug']}-vs-{b['slug']}/"
+        cmp.setdefault(a["id"], []).append((path, f"{a['name']} vs {b['name']}"))
+        cmp.setdefault(b["id"], []).append((path, f"{a['name']} vs {b['name']}"))
+    others_pool = [q for q in parks if not q["counts"] and not is_thin(st, q)]
+    for p in parks:
+        ms = member.get(p["id"], [])
+        pick = []
+        def take(kind, k, key=lambda x: x[1]):
+            pick.extend(sorted([m for m in ms if m[0]["kind"] == kind], key=key)[:k])
+        take("feature", 4)
+        take("month", 2)
+        take("visits", 2)
+        take("region", 1)
+        take("city", 2, key=lambda m: m[0].get("dists", {}).get(p["id"], 999))
+        lines = []
+        if pick: lines.append("<b>Lists:</b> " + " · ".join(f'<a href="/{slug}/lists/{c["slug"]}/">{esc(c["h1"])}</a>' for c, i in pick))
+        if cmp.get(p["id"]): lines.append("<b>Compare:</b> " + " · ".join(f'<a href="{u}">{esc(t)}</a>' for u, t in cmp[p["id"]]))
+        ph = [(ps, h1) for ps, tag, h1, intro, months in PHENOMENA if ps in PHEN_LIVE and tag in p["tags"] and p["counts"]]
+        if ph: lines.append("<b>Across the country:</b> " + " · ".join(f'<a href="/phenomena/{ps}/">{esc(h1)}</a>' for ps, h1 in ph))
+        guides = f'<div class="card"><h2>More on {esc(p["name"])}</h2>' + "".join(f"<p>{l}</p>" for l in lines) + "</div>" if lines else ""
+        near_o = sorted([(hav(p["lat"], p["lon"], q["lat"], q["lon"]), q) for q in others_pool if q is not p], key=lambda x: x[0])
+        near_o = [(d, q) for d, q in near_o if d <= 120][:5]
+        others = ('<p class="note" style="margin-top:12px">Also nearby: ' + " · ".join(f'<a href="/{slug}/{q["slug"]}/">{esc(q["name"])}</a> ({d:.0f} mi)' for d, q in near_o) + "</p>") if near_o else ""
+        out[p["id"]] = {"guides": guides, "others": others}
+    return out
+
+def other_sites(st, parks):
+    """Hub section linking every indexable page that is not one of the headline parks (NPS monuments, historic sites, trails...)."""
+    slug = st["slug"]; oth = [q for q in parks if not q["counts"] and not is_thin(st, q)]
+    if not oth: return ""
+    groups = {}
+    for q in oth: groups.setdefault(q.get("designation") or q["region"], []).append(q)
+    big = {k: v for k, v in groups.items() if len(v) >= 3}
+    rest = [q for k, v in groups.items() if len(v) < 3 for q in v]
+    if rest: big["Other sites"] = rest
+    def label(k):
+        if k == "Other sites": return k
+        fixed = {"National Park": "Memorials, parks and other units", "Park": "Parks", "National Monument & Preserve": "National Monuments & Preserves",
+                 "Part of Colonial National Historical Park": "Part of Colonial National Historical Park"}
+        if k in fixed: return fixed[k]
+        return k + ("es" if k.endswith(("s","sh","ch")) else "s") if st["abbr"] == "NP" else k
+    head = f"All {len(oth)} other National Park Service sites" if st["abbr"] == "NP" else f"Other {esc(st['agency'])} sites"
+    note = "National monuments, historic sites, battlefields, seashores, trails and recreation areas. Each has its own page with hours, fees and when to go." if st["abbr"] == "NP" else "Trails, preserves and other managed sites with their own pages."
+    secs = "".join(f'<h3 style="font-size:16px;margin-top:14px">{esc(label(k))} <span class="note">({len(v)})</span></h3><p>{" · ".join(f"<a href=/{slug}/{q["slug"]}/>{esc(q["name"])}</a>" for q in sorted(v, key=lambda q: q["name"]))}</p>' for k, v in sorted(big.items(), key=lambda kv: (kv[0] == "Other sites", -len(kv[1]))))
+    return f'<div class="card" style="margin-top:28px"><h2>{head}</h2><p class="note">{note}</p>{secs}</div>'
+
 def build_state(st):
     parks = st["parks"]; S = st["name"]; slug = st["slug"]; CONTENT = st["content"]
     N = st.get("noun","state parks"); N1 = st.get("noun1","state park"); NT = N.title(); NT1 = N1.title()
@@ -312,6 +369,9 @@ def build_state(st):
         slugs.add(s); p["slug"] = s
     live = [p for p in parks if p["counts"]]
     MW = st["month_why"]
+    COLS = build_collections(parks, MONTH_FULL, MW, st)
+    PAIRS = pairs_for(parks, CONTENT)
+    related = related_links(st, parks, COLS, PAIRS)
     # ---- park pages ----
     for p in parks:
         near = sorted([(hav(p["lat"], p["lon"], q["lat"], q["lon"]), q) for q in parks if q is not p and q["counts"]], key=lambda x: x[0])[:6]
@@ -365,9 +425,10 @@ def build_state(st):
 </div>
 
 {visits_box(p)}{access_box(st, p)}
-<div class="card"><h2>Nearby {esc(N)}</h2><div class="grid">{''.join(park_card(st, q, d) for d, q in near)}</div></div>
+<div class="card"><h2>Nearby {esc(N)}</h2><div class="grid">{''.join(park_card(st, q, d) for d, q in near)}</div>{related[p["id"]]["others"]}</div>
+{related[p["id"]]["guides"]}
 </div>"""
-        thin = st["abbr"] != "FL" and not p.get("intro") and len(p["tags"]) < 4 and not c
+        thin = is_thin(st, p)
         faq = ldjson({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
             {"@type":"Question","name":f"When is the best time to visit {p['name']}?","acceptedAnswer":{"@type":"Answer","text":when_text(p)}},
             {"@type":"Question","name":f"How much does it cost to enter {p['name']}?","acceptedAnswer":{"@type":"Answer","text":(p.get('fees') or 'The park has not published an entrance fee; check the official page.')[:300]}},
@@ -391,11 +452,11 @@ def build_state(st):
 <div class="actions"><a class="cta" href="/{slug}/map/">Open the interactive map →</a><a class="cta alt" href="/{slug}/lists/">Lists: by month, activity &amp; city →</a></div></div></section>
 <div class="card"><h2>{S}, month by month</h2><ul class="plain">{''.join(f'<li><b>{MONTH_FULL[i]}:</b> {esc(MW[i])}</li>' for i in range(12))}</ul></div>
 {''.join(f'<h2 style="margin-top:28px">{esc(r)} <span class="note">({len(regions[r])} parks)</span></h2><div class="grid">{"".join(park_card(st, q) for q in sorted(regions[r], key=lambda q: q["name"]))}</div>' for r in order if r in regions)}
+{other_sites(st, parks)}
 </div>"""
     page(f"/{slug}/", f"All {n} {S} {NT}: Best Time to Visit Each One", f"Every {S} {N1} with the best months to go, scored for weather, bugs, crowds and activities. Camping, trails, water, historic sites and more.", body, st=st, extra=crumbs([("Which Park When","/"),(S if st["abbr"] != "NP" else "National parks", f"/{slug}/")]))
 
     # ---- collections ----
-    COLS = build_collections(parks, MONTH_FULL, MW, st)
     for col in COLS:
         if col["mode"] == "dist": cards = "".join(park_card(st, q, col["dists"][q["id"]], reason=park_reason(col, q, st)) for q in col["parks"])
         elif col["mode"] == "month": cards = "".join(park_card(st, q, month=col["month"], reason=park_reason(col, q, st)) for q in col["parks"])
@@ -405,6 +466,16 @@ def build_state(st):
         if col["kind"] == "month":
             extra = f'<div class="card"><h2>Quietest in {MONTH_FULL[col["month"]]}</h2><p class="note">Parks in their off-season this month: fewer people, lower scores, and the ones to pick if solitude is the point.</p><div class="grid">{"".join(park_card(st, q, month=col["month"]) for q in col["worst"])}</div></div>'
             extra += f'<div class="card"><h2>Other months</h2><p>{" · ".join(f"<a href=/{slug}/lists/best-in-{MONTH_FULL[i].lower()}/>{MONTH_FULL[i]}</a>" for i in range(12) if i != col["month"])}</p></div>'
+            lc = next((c2 for c2 in COLS if c2["kind"] == "visits" and c2.get("month") == col["month"]), None)
+            if lc: extra += f'<div class="card"><p>Rather avoid the crowds? <a href="/{slug}/lists/{lc["slug"]}/">{esc(lc["h1"])} →</a></p></div>'
+        if col["kind"] == "visits":
+            vm = [c2 for c2 in COLS if c2["kind"] == "visits" and c2.get("month") is not None and c2 is not col]
+            mv = next((c2 for c2 in COLS if c2["kind"] == "visits" and c2.get("month") is None and c2 is not col), None)
+            links = [f'<a href="/{slug}/lists/{c2["slug"]}/">{MONTH_FULL[c2["month"]]}</a>' for c2 in vm]
+            extra += '<div class="card"><h2>Least crowded, other months</h2><p>' + " · ".join(links) + "</p>"
+            if col.get("month") is not None: extra += f'<p>Best overall in {MONTH_FULL[col["month"]]}: <a href="/{slug}/lists/best-in-{MONTH_FULL[col["month"]].lower()}/">{esc("The best " + N + " in " + MONTH_FULL[col["month"]])} →</a></p>'
+            if mv: extra += f'<p><a href="/{slug}/lists/{mv["slug"]}/">{esc(mv["h1"])} →</a></p>'
+            extra += "</div>"
         if col["kind"] in ("city","combo","hours"):
             extra += f'<div class="card"><p><a class="cta" href="/{slug}/map/?home={html.escape(col["city"])},+{st["abbr"]}{"&tier=" + {1:"day",2:"long",3:"weekend"}[col["hours"]] if col["kind"]=="hours" else ""}">Open the map with {esc(col["city"])} as home for real drive times →</a></p></div>'
             if col["kind"] == "city":
@@ -432,6 +503,7 @@ def build_state(st):
 {hub_group("city","Near a city","Within 75 miles; nearest first.")}
 {hub_group("hours","By drive time from a city","Roughly one, two or three hours out.")}
 {hub_group("region","By region")}
+{hub_group("visits","By visitor numbers","From the National Park Service's own monthly visitor counts.")}
 {f'<div class="card"><h2>Head-to-head</h2><p><a href="/{slug}/compare/">{len(cmp_links)} park comparisons →</a></p></div>' if cmp_links else ''}
 {f'<div class="card"><h2>Near a city, by activity</h2><p>{" · ".join(f"<a href=/{slug}/lists/{c["slug"]}/>{esc(c["h1"])}</a>" for c in combos)}</p></div>' if combos else ''}
 </div>"""
@@ -484,6 +556,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "data", "states", "*.json"))):
     states.append(load_state(f))
 states.sort(key=lambda s: s["name"])
 ALL_STATES = states
+PHEN_LIVE = {ps for ps, tag, *_ in PHENOMENA if sum(1 for st_ in states for p in st_["parks"] if tag in p["tags"] and p.get("counts")) >= 4}
 TPL = open(os.path.join(ROOT, "gen", "app_template.html")).read()
 if os.path.exists(SITE): shutil.rmtree(SITE)
 os.makedirs(os.path.join(SITE, "data"), exist_ok=True)
@@ -594,7 +667,7 @@ partners_body = f"""<div class="wrap"><section class="hero"><h1>Be the local par
 <p class="note">For tour and rental operators that book through FareHarbor. Your "Book" button on the park page sends people straight to your booking page, and you pay the standard FareHarbor referral commission only on bookings we send. Nothing up front, nothing if we send nobody. Apply below and we'll check that your listings are eligible.</p>
 <h3 style="margin-top:14px">Listings</h3>
 <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-<div><b>Basic</b><span style="font-size:22px;font-family:Fraunces,serif">Free</span> <span class="note">(one park per business)</span><br><span class="note">Name, category, town and phone on the page for the park you serve, in exchange for a link to that park page from your website or a pinned social post. We send you a badge that does it in one paste.</span></div>
+<div><b>Basic</b><span style="font-size:22px;font-family:Fraunces,serif">Free</span> <span class="note">(one park per business)</span><br><span class="note">Name, category, town and phone on the page for the park you serve, in exchange for a link to that park page from your website or a pinned social post. We send you a <a href="/partners/badge/">badge</a> that does it in one paste.</span></div>
 <div><b>Partner</b><span style="font-size:22px;font-family:Fraunces,serif">$49/mo per park</span><br><span class="note"><b>Founding: $29/mo for 12 months.</b> Your pitch, a link to your website or booking page, a place above the free listings, and a monthly click report.</span></div>
 <div><b>Featured</b><span style="font-size:22px;font-family:Fraunces,serif">$99/mo per park</span><br><span class="note"><b>Founding: $59/mo for 12 months.</b> The top spot in the box, and <b>only one featured business per category per park</b>: one kayak rental, one campground, one restaurant. Plus a mention in that park's best-month lists.</span></div>
 <div><b>Regional</b><span style="font-size:22px;font-family:Fraunces,serif">$399/mo</span><br><span class="note"><b>Founding: $239/mo for 12 months.</b> For operators at several parks: featured at every park you run in a region, named on those parks' best-month lists, one combined click report.</span></div>
@@ -682,14 +755,14 @@ about = f"""<div class="wrap"><section class="hero"><h1>About Which Park When</h
 <div class="card"><h2>The climate zones</h2><ul class="plain">{zone_rows}</ul></div>
 <div class="card"><h2>Corrections</h2><p>Found something wrong or out of date? Email hello@whichparkwhen.com and it'll be fixed in the next data refresh.</p></div></div>"""
 page("/about/", "About Which Park When — data sources and how the month scores work", "How Which Park When scores every state park by month, where the park data comes from, and how drive times are computed.", about, st={"slug":"florida","name":"Florida"})
-privacy = """<div class="wrap"><section class="hero"><h1>Privacy policy</h1><div class="tagline">Last updated """+TODAY+"""</div></section><div class="card">
-<h2>What we collect</h2><p>Which Park When does not require an account. Parks you mark as visited, your ratings, notes and your chosen home base are stored only in your own browser (localStorage) and are never sent to our servers.</p>
+privacy = """<div class="wrap"><section class="hero"><h1>Privacy policy</h1><div class="tagline">Last updated 2026-12-09</div></section><div class="card">
+<h2>What we collect</h2><p>Which Park When does not require an account. Parks you mark as visited, your ratings and notes are stored only in your own browser (localStorage) and are never sent to our servers. Your chosen home base is stored there too; our analytics receive the town or ZIP you searched for and its location rounded to about 10 km (0.1°), never a street address.</p>
 <h2>Third-party services</h2><p>When you set a home base, the place name you type is sent to OpenStreetMap's Nominatim geocoder and the resulting coordinates to the OSRM routing service, to compute drive times. Map tiles load from OpenFreeMap; fonts from Google Fonts; some park photos load from Wikimedia Commons. These services receive your IP address as part of a normal web request.</p>
-<h2>Cookies, analytics and advertising</h2><p>We may use Google AdSense to show advertising. Google and its partners use cookies to serve ads based on your prior visits to this and other websites; you can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. If you choose "Essential only" in our cookie banner, ads are requested in non-personalized mode. We may use privacy-respecting analytics that do not use cookies. Third-party vendors' use of cookies is governed by their own privacy policies, including <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google's</a>.</p>
+<h2>Cookies, analytics and advertising</h2><p>We may use Google AdSense to show advertising. Google and its partners use cookies to serve ads based on your prior visits to this and other websites; you can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. If you choose "Essential only" in our cookie banner, ads are requested in non-personalized mode. Our own analytics use no cookies. We record which pages are viewed, the site you came from, your device type, a coarse location (country and state, from your network connection) and how the map is used (months, filters and parks picked, links clicked). Your IP address is not stored: to count unique visitors, it is combined with your browser type into a one-way code that changes every day, so a visitor cannot be followed from one day to the next. Third-party vendors' use of cookies is governed by their own privacy policies, including <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google's</a>.</p>
 <h2>Your choices</h2><p>You can clear everything we store by clearing your browser's site data for whichparkwhen.com. You can change your cookie choice by clearing that data, which brings the banner back.</p>
 <h2>Children</h2><p>This site is not directed at children under 13 and we do not knowingly collect information from them.</p>
 <h2>Contact</h2><p>hello@whichparkwhen.com</p></div></div>"""
-terms = """<div class="wrap"><section class="hero"><h1>Terms of use</h1><div class="tagline">Last updated """+TODAY+"""</div></section><div class="card">
+terms = """<div class="wrap"><section class="hero"><h1>Terms of use</h1><div class="tagline">Last updated 2026-12-06</div></section><div class="card">
 <p>Which Park When is a planning aid. Park hours, fees, closures, conditions and drive times change and can be wrong here; confirm with the park before you travel. Month scores are opinions generated from climate and park data, not forecasts or guarantees. Use the site at your own risk; we are not liable for trips planned with it.</p>
 <p>Park names, official descriptions and data belong to their respective agencies. Short descriptions adapted from Wikipedia are available under CC BY-SA and linked to their source. Our original text, scores and design are © Which Park When; you may link to and quote briefly with attribution, but not republish pages wholesale.</p>
 <p>Some links may be affiliate links, meaning we may earn a commission if you book or buy through them at no extra cost to you. Sponsored listings, where present, are labeled.</p>
@@ -709,17 +782,44 @@ for u in seen:
     key = seg if seg and os.path.isdir(os.path.join(SITE, seg)) and os.path.exists(os.path.join(SITE, seg, "map", "index.html")) else "site"
     groups.setdefault(key, []).append(u)
 os.makedirs(os.path.join(SITE, "sitemaps"), exist_ok=True)
-def _urlset(us): return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in us) + "</urlset>"
+# lastmod = the last date a page's *content* changed (gen/fingerprint.py), not the build date.
+# gen/lastmod.json carries {path: [fingerprint, date]} between builds and is committed with the site;
+# gen/changed.txt lists this build's changed URLs for scripts/indexnow_changed.py.
+LM_PATH = os.path.join(ROOT, "gen", "lastmod.json")
+LM = json.load(open(LM_PATH)) if os.path.exists(LM_PATH) else {}
+changed = []
+lastmod = {}
+for u in seen:
+    path = u[len(DOMAIN):] or "/"
+    f = os.path.join(SITE, path.strip("/"), "index.html")
+    if not os.path.exists(f): lastmod[u] = TODAY; continue
+    fp = fingerprint(open(f, encoding="utf-8").read(), path)
+    old = LM.get(path)
+    if not old or old[0] != fp:
+        LM[path] = [fp, TODAY]; changed.append(u)
+    lastmod[u] = LM[path][1]
+if not want:  # partial builds (one state) must not drop the other states' records
+    LM = {k: v for k, v in LM.items() if DOMAIN + k in lastmod}
+json.dump(dict(sorted(LM.items())), open(LM_PATH, "w"), separators=(",", ":"))
+open(os.path.join(ROOT, "gen", "changed.txt"), "w").write("".join(u + "\n" for u in changed))
+print(f"lastmod: {len(changed)} pages changed content this build")
+def _urlset(us): return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{lastmod[u]}</lastmod></url>" for u in us) + "</urlset>"
 for key, us in groups.items():
     open(os.path.join(SITE, "sitemaps", f"{key}.xml"), "w").write(_urlset(us))
-open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<sitemap><loc>{DOMAIN}/sitemaps/{k}.xml</loc><lastmod>{TODAY}</lastmod></sitemap>" for k in sorted(groups)) + "</sitemapindex>")
+open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<sitemap><loc>{DOMAIN}/sitemaps/{k}.xml</loc><lastmod>{max(lastmod[u] for u in groups[k])}</lastmod></sitemap>" for k in sorted(groups)) + "</sitemapindex>")
 print(f"sitemap index: {len(groups)} child sitemaps, {len(seen)} urls")
 if os.path.exists(os.path.join(ROOT, "gen", "404.html")): open(os.path.join(SITE, "404.html"), "w").write(open(os.path.join(ROOT, "gen", "404.html")).read())
 # IndexNow key file (Bing/Yandex/etc. verify ownership by fetching /<key>.txt)
 _IK = open(os.path.join(os.path.dirname(__file__), "indexnow_key.txt")).read().strip()
 open(os.path.join(SITE, _IK + ".txt"), "w").write(_IK)
 open(os.path.join(SITE, "ads.txt"), "w").write(("google.com, " + ADSENSE_CLIENT.replace("ca-", "") + ", DIRECT, f08c47fec0942fa0\n") if ADSENSE_CLIENT else "")
-open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: {DOMAIN}/sitemap.xml\n")
+# private analytics dashboard (served by the Worker behind ADMIN_KEY; never in the sitemap)
+os.makedirs(os.path.join(SITE, "admin"), exist_ok=True)
+shutil.copy(os.path.join(ROOT, "gen", "admin_dashboard.html"), os.path.join(SITE, "admin", "index.html"))
+# build id: lets scripts/indexnow_changed.py wait until this build is live before pinging IndexNow
+import hashlib
+open(os.path.join(SITE, "build.txt"), "w").write(hashlib.sha1(open(LM_PATH, "rb").read()).hexdigest()[:12] + "\n")
 open(os.path.join(SITE, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/data/*\n  Cache-Control: public, max-age=3600\n/badge/*\n  Cache-Control: public, max-age=86400\n  Access-Control-Allow-Origin: *\n")
 REPS = ["cruz"]
 open(os.path.join(SITE, "_redirects"), "w").write("/map/ /florida/map/ 301\n/map /florida/map/ 301\n" + "".join(f"/join/{r} /partners/?ref={r} 302\n/join/{r}/ /partners/?ref={r} 302\n" for r in REPS))
