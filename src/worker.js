@@ -148,14 +148,14 @@ function panels(days) {
     planner: `SELECT blob2 AS state, countIf(blob1 = 'pageview') AS opens, countIf(blob1 = 'search') AS home_set, countIf(blob1 = 'month') AS month_picks, countIf(blob1 = 'filter') AS filters, countIf(blob1 = 'view') AS park_views, countIf(blob1 = 'directions') AS directions, countIf(blob1 = 'noresults') AS no_results FROM ${DS} WHERE ${since} AND ${human} AND endsWith(blob10, '/map/') = 1 GROUP BY state ORDER BY opens DESC LIMIT 60`,
     planner_events: `SELECT blob1 AS event, COUNT(*) AS n FROM ${DS} WHERE ${since} AND ${human} AND endsWith(blob10, '/map/') = 1 GROUP BY event ORDER BY n DESC LIMIT 20`,
     filters: `SELECT blob6 AS filter, blob7 AS value, COUNT(*) AS n FROM ${DS} WHERE ${since} AND ${human} AND blob1 = 'filter' AND double4 = 1 GROUP BY filter, value ORDER BY n DESC LIMIT 40`,
-    months: `SELECT double1 AS mo, COUNT(*) AS n FROM ${DS} WHERE ${since} AND ${human} AND blob1 = 'month' GROUP BY double1 ORDER BY double1 LIMIT 13`,
+    months: `SELECT double1 AS mo, COUNT(*) AS n FROM ${DS} WHERE ${since} AND ${human} AND blob1 = 'month' GROUP BY double1 LIMIT 13`,
     moods: `SELECT blob4 AS mood, blob5 AS tier, COUNT(*) AS n FROM ${DS} WHERE ${since} AND ${human} AND blob1 = 'search' AND blob10 = '/' GROUP BY mood, tier ORDER BY n DESC LIMIT 20`,
     parks: `SELECT blob2 AS state, blob3 AS park, COUNT(*) AS n FROM ${DS} WHERE ${since} AND ${human} AND (blob1 = 'view' OR blob1 = 'directions') GROUP BY state, park ORDER BY n DESC LIMIT 40`,
     homes: `SELECT blob13 AS place, COUNT(*) AS n FROM ${DS} WHERE ${since} AND ${human} AND blob1 = 'search' AND blob13 != '' GROUP BY place ORDER BY n DESC LIMIT 25`,
     outbound: `SELECT blob6 AS kind, blob7 AS host, COUNT(*) AS n FROM ${DS} WHERE ${since} AND ${human} AND blob1 = 'outbound' GROUP BY kind, host ORDER BY n DESC LIMIT 40`,
     vendor: `SELECT blob1 AS event, blob6 AS kind, blob8 AS partner, blob3 AS park, COUNT(*) AS n FROM ${DS} WHERE ${since} AND ${human} AND (blob1 = 'partner_click' OR blob1 = 'vendor') GROUP BY event, kind, partner, park ORDER BY n DESC LIMIT 40`,
     partner_pages: `SELECT blob10 AS page, COUNT(*) AS pageviews FROM ${DS} WHERE ${since} AND ${pv} AND startsWith(blob10, '/partners') = 1 GROUP BY page ORDER BY pageviews DESC LIMIT 20`,
-    vitals: `SELECT blob6 AS vital, blob19 AS device, COUNT(*) AS samples, quantileWeighted(0.75, double13, ${W}) AS p75, quantileWeighted(0.5, double13, ${W}) AS p50 FROM ${DS} WHERE ${since} AND ${human} AND blob1 = 'vital' AND double13 >= 0 GROUP BY blob6, blob19 ORDER BY blob6 LIMIT 40`,
+    vitals: `SELECT blob6 AS vital, blob19 AS device, COUNT(*) AS samples, quantileWeighted(0.75, double13, ${W}) AS p75, quantileWeighted(0.5, double13, ${W}) AS p50 FROM ${DS} WHERE ${since} AND ${human} AND blob1 = 'vital' AND double13 >= 0 GROUP BY blob6, blob19 LIMIT 40`,
   };
 }
 async function runSQL(env, sql) {

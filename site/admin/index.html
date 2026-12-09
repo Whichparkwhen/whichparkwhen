@@ -80,7 +80,7 @@ function load(){var k=key();if(!k)return gate();
     if(st===401){try{localStorage.removeItem(KEY);}catch(e){}return gate("That key didn't match. Try again.");}
     if(!j.ok)return gate(j.error||"Dashboard unavailable.");
     $("#gate").hidden=true;$("#app").hidden=false;
-    var P=j.panels,g=function(n){return P[n]&&P[n].rows;},er=function(n){return P[n]&&P[n].error?'<p class="err">Query error: '+esc(P[n].error)+"</p>":"";};
+    ["months","vitals"].forEach(function(k){var r=j.panels[k]&&j.panels[k].rows;if(r)r.sort(function(a,b){return k==="months"?(+a.mo)-(+b.mo):String(a.vital+a.device).localeCompare(b.vital+b.device);});});var P=j.panels,g=function(n){return P[n]&&P[n].rows;},er=function(n){return P[n]&&P[n].error?'<p class="err">Query error: '+esc(P[n].error)+"</p>":"";};
     $("#gen").textContent="Last "+(days===1?"24 hours":days+" days")+" · generated "+new Date(j.generated).toLocaleString();
     var t=(g("totals")||[{}])[0]||{};
     $("#kpis").innerHTML=[["visitor_days","Visitors (per-day uniques)"],["sessions","Sessions"],["pageviews","Pageviews"],["park_views","Parks opened in planner"],["outbound","Outbound clicks"],["vendor","Vendor interactions"]].map(function(x){return '<div class="kpi"><b>'+num(t[x[0]])+"</b><small>"+x[1]+"</small></div>";}).join("")+er("totals");
