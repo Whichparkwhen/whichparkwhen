@@ -59,9 +59,9 @@ Quick nudge — the {PARK} listing is still open. Reply with a phone number and 
 Send the preview link (/partners/preview/?state=…&park=…&name=…&kind=…&blurb=…&phone=…&url=…). Its "Confirm and start" button goes to Stripe. After payment they land on /partners/welcome/ and you get the details by email.
 
 ## Payment links
-- Partner, founding ($29/mo for 12 months, then $49): https://buy.stripe.com/aFa7sNfKzbpD468cMP48002?prefilled_promo_code=FOUNDING
-- Featured, founding ($59/mo for 12 months, then $99): https://buy.stripe.com/9B67sNeGv9hvcCE00348003?prefilled_promo_code=FOUNDING
-- Without `?prefilled_promo_code=FOUNDING` the same links charge the standard $49 / $99. The code FOUNDING is first-time customers only.
+- Partner, founding ($29/mo for 12 months, then $49): https://buy.stripe.com/aFa7sNfKzbpD468cMP48002?prefilled_promo_code=FOUNDING29
+- Featured, founding ($59/mo for 12 months, then $99): https://buy.stripe.com/9B67sNeGv9hvcCE00348003?prefilled_promo_code=FOUNDING59
+- Without the `?prefilled_promo_code=…` part the same links charge the standard $49 / $99. Codes: FOUNDING29 ($20 off Partner) and FOUNDING59 ($40 off Featured), 12 months, first-time customers only.
 - Regional and Sponsor are invoiced by hand (Stripe → Invoices).
 - The old $19.50 and $39 links are deactivated.
 

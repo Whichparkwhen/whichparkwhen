@@ -660,9 +660,9 @@ page("/", f"Which Park When — every state park and national park in the US, an
 # Founding rate = 40% off standard for the first 12 months (then standard). Empty link = apply first.
 STRIPE_PARTNER = "https://buy.stripe.com/aFa7sNfKzbpD468cMP48002"    # Partner $49/mo
 STRIPE_FEATURED = "https://buy.stripe.com/9B67sNeGv9hvcCE00348003"   # Featured $99/mo
-# FOUNDING promo code = 40% off for 12 months ($29 / $59), prefilled at checkout
-STRIPE_FOUNDING = STRIPE_PARTNER + "?prefilled_promo_code=FOUNDING" if STRIPE_PARTNER else "#apply"
-STRIPE_FOUNDING_FEATURED = STRIPE_FEATURED + "?prefilled_promo_code=FOUNDING" if STRIPE_FEATURED else "#apply"
+# founding codes, prefilled at checkout: FOUNDING29 = $20 off Partner, FOUNDING59 = $40 off Featured, each for 12 months
+STRIPE_FOUNDING = STRIPE_PARTNER + "?prefilled_promo_code=FOUNDING29" if STRIPE_PARTNER else "#apply"
+STRIPE_FOUNDING_FEATURED = STRIPE_FEATURED + "?prefilled_promo_code=FOUNDING59" if STRIPE_FEATURED else "#apply"
 partners_body = f"""<div class="wrap"><section class="hero"><h1>Be the local partner on the page people read before they visit the park</h1>
 <div class="tagline">Every one of our {total_parks:,} park pages answers one question: when is this park worth the drive? The business listed on that page is the one they call next.</div></section>
 <div class="card"><h2>Who this is for</h2><p>Outfitters, kayak and bike rentals, guides, campgrounds and RV parks, cabins and lodges, bait shops, restaurants, breweries, gear stores — any business within a short drive of a state or national park whose customers are the people planning a visit.</p>
