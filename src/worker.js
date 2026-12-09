@@ -182,7 +182,15 @@ export default {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
       if (request.method === "OPTIONS") return new Response(null, { status: 204 });
-      if (url.pathname === "/api/health") return json({ ok: true, t: Date.now() });
+      if (url.pathname === "/api/health") {
+        // reports whether the dashboard's query path works (success/failure only, no numbers)
+        let sql = env.ANALYTICS_SQL ? "binding" : "missing";
+        if (env.ANALYTICS_SQL && url.searchParams.has("sql")) {
+          try { await runSQL(env, `SELECT COUNT(*) AS n FROM ${DS} WHERE timestamp >= NOW() - toIntervalHour(1)`); sql = "ok"; }
+          catch (e) { sql = "error: " + String(e && e.message || e).slice(0, 300); }
+        }
+        return json({ ok: true, t: Date.now(), sql, admin: !!env.ADMIN_KEY });
+      }
       if (request.method !== "POST") return json({ ok: false, error: "POST only" }, 405);
       if (url.pathname === "/api/partner-apply") return partnerApply(request, env);
       if (url.pathname === "/api/contact") return contact(request, env);
