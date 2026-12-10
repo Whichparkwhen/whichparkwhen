@@ -6,7 +6,7 @@ import json, re, math, os, html, datetime, sys, shutil, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collections_pages import build_collections, FL_CITIES, FL_REGION_BLURB, slugify as cslug
 from list_content import park_reason, list_intro
-from compare_pages import pairs_for, compare_page, phenomenon_pages, PHENOMENA
+from compare_pages import pairs_for, compare_page, phenomenon_pages, PHENOMENA, PHEN_IMAGES, PHEN_META, PHERO_CSS
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline"))
 from seasons import ZONES
 from hours import parse as parse_hours
@@ -580,9 +580,10 @@ total_parks = sum(s["n"] for s in summaries)
 # ---------------- phenomena ----------------
 phen = phenomenon_pages(summaries, band, park_card)
 for path, title, desc, pbody in phen:
-    page(path, title, desc, pbody, st={"slug":"florida","name":"Florida"}, extra=crumbs([("Which Park When","/"),("Phenomena","/phenomena/"),(title.split(" (")[0], path)]))
-phen_hub = f"""<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">Natural phenomena</div><h1>Where and when to see it</h1><p class="reading" style="color:var(--text-secondary)">Manatees, fall color, wildflowers, waterfalls, dark skies, hot springs: the parks across the country where each is worth the trip, ranked by their peak month.</p></section>
-<div class="card"><p>{" · ".join(f"<a href={p}>{esc(t.split(' (')[0])}</a>" for p, t, d, b in phen)}</p></div></div>"""
+    _im = PHEN_IMAGES.get(PHEN_META[path]["slug"], {}).get("img", "")
+    page(path, title, desc, pbody, st={"slug":"florida","name":"Florida"}, og_image=(DOMAIN + _im if _im.startswith("/") else _im), extra=crumbs([("Which Park When","/"),("Phenomena","/phenomena/"),(title.split(" (")[0], path)]))
+phen_hub = f"""<style>{PHERO_CSS}</style><div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">Natural phenomena</div><h1>Where and when to see it</h1><p class="reading" style="color:var(--text-secondary)">Manatees, fall color, wildflowers, waterfalls, dark skies, hot springs: the parks across the country where each is worth the trip, ranked by their peak month.</p></section>
+<div class="ptiles">{"".join(f'<a class="ptile" href="{p}"><img src="{esc(PHEN_IMAGES.get(PHEN_META[p]["slug"],{}).get("card",""))}" alt="{esc(PHEN_IMAGES.get(PHEN_META[p]["slug"],{}).get("alt",""))}" loading="lazy"><b>{esc(t.split(" (")[0])}</b><span>Best {esc(PHEN_META[p]["season"])} · {PHEN_META[p]["n"]} parks</span><small>{esc(PHEN_IMAGES.get(PHEN_META[p]["slug"],{}).get("park",""))} · Photo: {esc(PHEN_IMAGES.get(PHEN_META[p]["slug"],{}).get("credit",""))}</small></a>' for p, t, d, b in phen)}</div></div>"""
 page("/phenomena/", "Natural phenomena in America's parks: where and when to see them", "Manatees, fall color, wildflowers, waterfalls, dark skies and hot springs, ranked by park and peak month.", phen_hub, st={"slug":"florida","name":"Florida"})
 
 # ---------------- accessibility hub ----------------

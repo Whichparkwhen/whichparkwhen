@@ -1,0 +1,58 @@
+{
+ "fall-color": {
+  "img": "/assets/img/phen/fall-color.jpg",
+  "card": "/assets/img/phen/fall-color-800.jpg",
+  "credit": "NPS Photo / Tim Fenner",
+  "park": "Cuyahoga Valley National Park",
+  "alt": "Two people stand at the edge of a gray rock cliff; in the distance, sunset and trees in fall colors."
+ },
+ "dark-skies": {
+  "img": "/assets/img/phen/dark-skies.jpg",
+  "card": "/assets/img/phen/dark-skies-800.jpg",
+  "credit": "NPS Photo by Kelsey Graczyk",
+  "park": "Acadia National Park",
+  "alt": "Along a small, wooded cove with reflections in water, stars and the Milky Way fill the night sky"
+ },
+ "waterfalls": {
+  "img": "/assets/img/phen/waterfalls.jpg",
+  "card": "/assets/img/phen/waterfalls-800.jpg",
+  "credit": "NPS Photo",
+  "park": "Devils Postpile National Monument",
+  "alt": "Waterfall with faint rainbow"
+ },
+ "wildflowers": {
+  "img": "/assets/img/phen/wildflowers.jpg",
+  "card": "/assets/img/phen/wildflowers-800.jpg",
+  "credit": "NPS Photo",
+  "park": "Crater Lake National Park",
+  "alt": "wildflowers on Wizard Island"
+ },
+ "hot-springs": {
+  "img": "/assets/img/phen/hot-springs.jpg",
+  "card": "/assets/img/phen/hot-springs-800.jpg",
+  "credit": "NPS/Jim Peaco",
+  "park": "Yellowstone National Park",
+  "alt": "Brilliant blues and greens of a hot spring ringed by oranges, yellows, reds, and browns."
+ },
+ "caves": {
+  "img": "/assets/img/phen/caves.jpg",
+  "card": "/assets/img/phen/caves-800.jpg",
+  "credit": "NPS / Eymard Bangcoro",
+  "park": "Carlsbad Caverns National Park",
+  "alt": "Photo of the Chandelier and Caveman formations in the Big Room"
+ },
+ "winter-sports": {
+  "img": "/assets/img/phen/winter-sports.jpg",
+  "card": "/assets/img/phen/winter-sports-800.jpg",
+  "credit": "NPS Photo / Lida Wise",
+  "park": "Denali National Park & Preserve",
+  "alt": "A team of several huskies pulls a sled across a vast, snowy, winter landscape."
+ },
+ "manatees": {
+  "img": "/assets/img/phen/manatees.jpg",
+  "card": "/assets/img/phen/manatees-800.jpg",
+  "credit": "Keith Ramos / USFWS",
+  "park": "Crystal River National Wildlife Refuge",
+  "alt": "A Florida manatee swimming in a clear spring"
+ }
+}

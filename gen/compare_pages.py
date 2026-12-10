@@ -89,6 +89,18 @@ PHENOMENA = [
     ("caves", "cave", "Show caves and caverns in state and national parks", "Underground it is the same temperature all year, so these are the best hot-day and rainy-day parks in the country.", list(range(12))),
     ("winter-sports", "winter sports", "State parks for cross-country skiing, snowshoeing and sledding", "Parks that groom or promote winter trails, ranked by their December–March score.", [11,0,1,2]),
 ]
+import json as _json, os as _os
+_PI = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "data", "phenomena_images.json")
+PHEN_META = {}
+PHEN_IMAGES = _json.load(open(_PI)) if _os.path.exists(_PI) else {}
+PHERO_CSS = ".phero{margin:20px 0 0;position:relative;border-radius:4px;overflow:hidden;background:#263C36}.phero img{display:block;width:100%;height:clamp(220px,38vw,440px);object-fit:cover}.phero figcaption{position:absolute;right:0;bottom:0;background:rgba(20,30,27,.6);color:#F2EFE5;font-size:11px;padding:3px 8px}.ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:20px 0}.ptile{display:block;background:var(--surface);border:1px solid var(--rule);border-radius:4px;overflow:hidden;color:var(--text);text-decoration:none}.ptile img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.ptile b{display:block;font-family:var(--font-display);font-size:20px;line-height:1.2;padding:12px 14px 2px}.ptile span{display:block;padding:0 14px 14px;color:var(--text-secondary);font-size:14px}.ptile:hover b{color:var(--clay)}.ptile small{display:block;padding:0 14px 10px;color:var(--text-muted);font-size:11px}"
+def season_label(months):
+    ms = sorted(set(months))
+    if len(ms) >= 12: return "any time of year"
+    # start = first month whose previous month is not in the set
+    start = next(m for m in ms if (m - 1) % 12 not in ms)
+    end = (start + len(ms) - 1) % 12
+    return MONTH_FULL[start] if len(ms) == 1 else f"{MONTH_FULL[start]} to {MONTH_FULL[end]}"
 def phenomenon_pages(summaries, band, park_card_fn):
     out = []
     for slug, tag, h1, intro, months in PHENOMENA:
@@ -105,9 +117,12 @@ def phenomenon_pages(summaries, band, park_card_fn):
         for sc, pk, s, p in rows: by_state[s["name"]] = by_state.get(s["name"], 0) + 1
         states_txt = ", ".join(f"{k} ({v})" for k, v in sorted(by_state.items(), key=lambda x: -x[1])[:8])
         cards = "".join(park_card_fn(s["st"], p, month=pk, reason=f"Peak month {MONTH_FULL[pk]} · {s['name']}") for sc, pk, s, p in top)
-        body = f"""<div class="wrap"><section class="hero"><div class="eyebrow" style="color:var(--clay)">Natural phenomena</div><h1>{esc(h1)}</h1>
+        im = PHEN_IMAGES.get(slug)
+        fig = (f'<figure class="phero"><img src="{esc(im["img"])}" alt="{esc(im["alt"])}" fetchpriority="high"><figcaption>{esc(im["park"])} · Photo: {esc(im["credit"])}</figcaption></figure>') if im else ""
+        body = f"""<style>{PHERO_CSS}</style><div class="wrap">{fig}<section class="hero"><div class="eyebrow" style="color:var(--clay)">Natural phenomena · best {season_label(months)}</div><h1>{esc(h1)}</h1>
 <p class="reading" style="font-size:17px;line-height:1.6;color:var(--text-secondary)">{esc(intro)} {len(rows)} parks across the country carry this feature; the most by state: {esc(states_txt)}.</p></section>
 <div class="card"><div class="grid">{cards}</div></div>
 <p class="note">Each card shows the park's score in its own peak month for this phenomenon. Scores blend comfort, bugs, crowds and activity fit (1 = off-season, 5 = ideal); see <a href="/about/">how they work</a>.</p></div>"""
         out.append((f"/phenomena/{slug}/", f"{h1} ({len(rows)} parks, ranked by season)", intro[:150], body))
+        PHEN_META[f"/phenomena/{slug}/"] = {"slug": slug, "n": len(rows), "season": season_label(months), "h1": h1}
     return out
