@@ -68,7 +68,7 @@ def load_fl():
         p["amenities"] = [a for a in p["amenities"] if a != "Accessible Amenities"]
         p["accessibility"] = acc.get(p["id"])
         if p["accessibility"] and "accessible" not in p["tags"]: p["tags"].append("accessible")
-        if fli.get(p["id"], {}).get("image"): p["image"] = fli[p["id"]]["image"]; p["image_credit"] = "Wikimedia Commons"
+        if fli.get(p["id"], {}).get("image"): p["image"] = fli[p["id"]]["image"]; p["image_credit"] = fli[p["id"]].get("credit") or "Wikimedia Commons"
         p["ref_drive"] = {"from": "Jensen Beach, FL", "miles": p["drive_miles"], "min": p["drive_min"]}
         p.setdefault("zone_label", "Florida")
     return {"slug": "florida", "abbr": "FL", "name": "Florida", "agency": "Florida State Parks (Florida DEP)",
