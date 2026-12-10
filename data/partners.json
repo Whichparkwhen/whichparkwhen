@@ -27,5 +27,35 @@
     "active": true,
     "added": "2026-12-09",
     "note": "Unpaid listing; clicks tracked as partner_click for the pitch to Justin Buzzi"
+  },
+  {
+    "id": "timberline-kissimmee-prairie",
+    "name": "Timberline Glamping Kissimmee Prairie",
+    "kind": "Glamping: furnished safari tents",
+    "town": "In the park",
+    "blurb": "Five furnished safari tents with A/C inside Florida's first Dark Sky Park.",
+    "url": "https://kissimmee.tlglamping.com/",
+    "park_ids": [
+      "S00252"
+    ],
+    "tier": "free",
+    "active": true,
+    "added": "2026-12-10",
+    "note": "Unpaid listing; clicks tracked for a pitch to the operator"
+  },
+  {
+    "id": "timberline-jupiter",
+    "name": "Timberline Glamping Jupiter",
+    "kind": "Glamping: furnished safari tents",
+    "town": "Pine Grove Campground, in the park",
+    "blurb": "Furnished safari tents in Jonathan Dickinson's Pine Grove Campground.",
+    "url": "https://jupiter.tlglamping.com/",
+    "park_ids": [
+      "S00043"
+    ],
+    "tier": "free",
+    "active": true,
+    "added": "2026-12-10",
+    "note": "Unpaid listing; franchise owners Zachary Graeve and Amanda Kyle (Stuart Magazine)"
   }
 ]
